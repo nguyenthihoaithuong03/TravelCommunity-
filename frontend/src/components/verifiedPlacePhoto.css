@@ -1,0 +1,42 @@
+.explore-page .nearby-place-card.photo-nearby-card {padding:0;gap:0;overflow:hidden;background:#fff;border:1px solid #e4edf1;border-radius:14px;box-shadow:0 3px 10px rgba(20,36,60,.05)}
+.explore-page .nearby-place-card.photo-nearby-card:hover {background:#fff;border-color:#a6d8d3}
+.explore-page .photo-nearby-content {display:flex;flex-direction:column;gap:6px;padding:12px 14px;flex:1}
+.explore-page .photo-nearby-content strong {font-size:14px;line-height:1.45;color:#14243c}
+.explore-page .nearby-map-link {color:#008d8c;font-size:12px;font-weight:600;text-decoration:none;margin-top:auto}
+.verified-place-photo {position:relative;min-height:0;overflow:hidden;line-height:0}
+.verified-place-photo.has-verified-photo img {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.verified-photo-credit {padding:5px 8px;background:#fff;color:#526577;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.verified-photo-credit a {color:inherit;text-decoration:underline}
+.verified-photo-unavailable {display:block;padding:5px 10px;color:#64748b;line-height:1.4}
+.explore-page .verified-hero-container {min-height:120px;position:relative;isolation:isolate;overflow:hidden}
+.explore-page .verified-hero-container:has(.has-verified-photo) {height:clamp(200px,21vw,300px)}
+.verified-hero-container .verified-place-hero {position:absolute;inset:0;z-index:0}
+.verified-hero-container .verified-place-hero.has-verified-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.verified-hero-container:has(.has-verified-photo)::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,35,45,.8),rgba(0,35,45,.18) 65%,transparent);pointer-events:none;z-index:1}
+.verified-hero-container .verified-photo-credit {position:absolute;right:8px;bottom:6px;max-width:60%;z-index:4;background:rgba(255,255,255,.92);border-radius:6px}
+.verified-hero-container .verified-place-hero {z-index:auto}
+.verified-hero-container .destination-hero-caption {z-index:2;pointer-events:none}
+
+/* Final detail layout: scoped to this modal only. */
+body .explore-page .verified-hero-container { display:flex; flex:none; height:auto; min-height:0; margin:0 0 14px; align-items:flex-end; }
+body .explore-page .verified-hero-container:has(.has-verified-photo) { height:clamp(220px,22vw,300px); }
+.explore-page .nearby-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.explore-page .nearby-heading h3 { margin:0; }
+.explore-page .nearby-place-card.photo-nearby-card { min-height:0; display:flex; flex-direction:column; justify-content:flex-start; }
+.verified-photo-fallback { display:flex; align-items:center; gap:7px; padding:8px 12px; background:#edf6f6; color:#526c75; font-size:11px; line-height:1.4; }
+.verified-photo-fallback svg { width:18px; height:18px; flex:none; }
+.explore-page .destination-guide-sidebar .home-weather { padding:12px 16px; }
+/* Strict photo identity: the image, credit and clickable card are separate. */
+.explore-page .destination-image.strict-destination-cover {position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#e4f4f1,#b8dce0);isolation:isolate}
+.strict-destination-cover .verified-place-cover {position:absolute;inset:0;overflow:hidden}
+.strict-destination-cover .verified-place-cover img {width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.strict-destination-cover .strict-destination-open {position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:pointer;width:100%;height:100%;border-radius:inherit}
+.strict-destination-cover .destination-photo-title {z-index:2;pointer-events:none}
+.strict-destination-cover .destination-trip-badge {z-index:2;pointer-events:none}
+.strict-destination-cover .verified-photo-credit {position:absolute;top:6px;left:6px;right:auto;max-width:85%;z-index:3;background:rgba(255,255,255,.94);border-radius:6px;line-height:1.4}
+.strict-destination-cover .strict-destination-open:focus-visible {outline:3px solid #008d8c;outline-offset:-4px}
+
+.explore-page .verified-hero-container:not(:has(.has-verified-photo)):not(:has(.destination-community-hero)) {background:#fff;}
+.explore-page .verified-hero-container:not(:has(.has-verified-photo)):not(:has(.destination-community-hero)) .destination-hero-caption {position:relative;padding:16px 20px;color:var(--tc-ink-900);}
+.explore-page .verified-hero-container:not(:has(.has-verified-photo)):not(:has(.destination-community-hero)) .destination-hero-caption h2 {font-family:var(--tc-font-family);font-size:24px;line-height:1.35;color:var(--tc-ink-900);text-shadow:none;}
+.explore-page .verified-hero-container:not(:has(.has-verified-photo)):not(:has(.destination-community-hero)) .destination-hero-caption p {color:var(--tc-ink-600);}

@@ -1,7 +1,9 @@
+import TranslatedText from "./TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
 import {
   useEffect,
   useState,
-  type FormEvent,
+  useRef,
 } from "react";
 
 import axiosClient from "../api/axiosClient";
@@ -12,6 +14,8 @@ interface SearchUserData {
   email: string;
   avatarUrl?: string;
   hometown?: string;
+  invitationId?: string;
+  isMember?: boolean;
 }
 
 interface SearchUsersResponse {
@@ -22,25 +26,36 @@ interface SearchUsersResponse {
 interface InviteTripMemberModalProps {
   tripId: string;
   existingMemberIds: string[];
+  initialKeyword?: string;
   onClose: () => void;
 }
 
 function InviteTripMemberModal({
   tripId,
   existingMemberIds,
+  initialKeyword = "",
   onClose,
 }: InviteTripMemberModalProps) {
-  const [keyword, setKeyword] = useState("");
+  const { ui, language } = useSiteLanguage();
+  const sending = useRef(new Set<string>());
+  const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
+  const mutationVersion = useRef(0);
+  const localChanges = useRef(new Map<string, { version: number; invitationId?: string }>());
+  const memberIdsRef = useRef(existingMemberIds);
+  memberIdsRef.current = existingMemberIds;
+  const memberKey = [...existingMemberIds].sort().join(",");
+  useEffect(() => {
+    const members = new Set(memberKey.split(","));
+    setUsers(current => current.map(user => members.has(user._id) ? { ...user, isMember: true } : user));
+  }, [memberKey]);
+  const searchVersion = useRef(0);
+  const [keyword, setKeyword] = useState(initialKeyword);
   const [users, setUsers] = useState<
     SearchUserData[]
   >([]);
-  const [selectedUser, setSelectedUser] =
-    useState<SearchUserData | null>(null);
-  const [invitationMessage, setInvitationMessage] =
-    useState("");
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [openDrafts, setOpenDrafts] = useState<Record<string, boolean>>({});
   const [isSearching, setIsSearching] =
-    useState(false);
-  const [isSending, setIsSending] =
     useState(false);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] =
@@ -83,101 +98,60 @@ function InviteTripMemberModal({
     );
   };
 
-  const handleSearch = async (
-    event: FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
+  useEffect(() => {
+    const version = ++searchVersion.current;
+    const mutation = mutationVersion.current;
+    const controller = new AbortController();
+    const text = keyword.trim();
+    setUsers([]); setErrorMessage(""); setMessage("");
+    setIsSearching(Boolean(text));
+    if (!text) return;
+    const timer = window.setTimeout(async () => {
+      try {
+        const [result, sent] = await Promise.all([
+          axiosClient.get<SearchUsersResponse>("/users/search", { params: { keyword: text, tripId, includeMembers: true }, signal: controller.signal }),
+          axiosClient.get<{ invitations: { _id: string; recipient: { _id: string } | null; status: string }[] }>(`/trip-invitations/trips/${tripId}/sent`, { signal: controller.signal }),
+        ]);
+        if (controller.signal.aborted || version !== searchVersion.current) return;
+        const pending = new Map(sent.data.invitations.filter(item => item.status === "pending").map(item => [item.recipient?._id, item._id]));
+        setUsers(result.data.users.slice(0, 10).map(user => ({ ...user, invitationId: (localChanges.current.get(user._id)?.version ?? 0) > mutation ? localChanges.current.get(user._id)?.invitationId : pending.get(user._id), isMember: user.isMember || memberIdsRef.current.includes(user._id) })));
 
-    const trimmedKeyword = keyword.trim();
-
-    if (trimmedKeyword.length < 2) {
-      setErrorMessage(
-        "Hãy nhập ít nhất 2 ký tự"
-      );
-      setUsers([]);
-      return;
-    }
-
-    try {
-      setIsSearching(true);
-      setErrorMessage("");
-      setMessage("");
-      setSelectedUser(null);
-
-      const response =
-        await axiosClient.get<SearchUsersResponse>(
-          "/users/search",
-          {
-            params: {
-              keyword: trimmedKeyword,
-            },
-          }
-        );
-
-      const availableUsers =
-        response.data.users.filter(
-          (user) =>
-            !existingMemberIds.includes(user._id)
-        );
-
-      setUsers(availableUsers);
-
-      if (availableUsers.length === 0) {
-        setMessage(
-          "Không tìm thấy tài khoản phù hợp hoặc người này đã tham gia chuyến đi"
-        );
+      } catch {
+        if (!controller.signal.aborted && version === searchVersion.current) setErrorMessage(language === "vi" ? "Kh\u00f4ng th\u1ec3 t\u00ecm ki\u1ebfm. Vui l\u00f2ng th\u1eed l\u1ea1i." : "Unable to search. Please try again.");
+      } finally {
+        if (!controller.signal.aborted && version === searchVersion.current) setIsSearching(false);
       }
-    } catch (error: any) {
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Không thể tìm kiếm tài khoản"
-      );
-    } finally {
-      setIsSearching(false);
-    }
-  };
+    }, 300);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [keyword, tripId, language]);
 
-  const handleSendInvitation = async () => {
-    if (!selectedUser) {
-      setErrorMessage(
-        "Hãy chọn người bạn muốn mời"
-      );
-      return;
-    }
-
+  const handleInvitation = async (user: SearchUserData) => {
+    if (user.isMember || memberIdsRef.current.includes(user._id) || sending.current.has(user._id)) return;
+    sending.current.add(user._id); setBusyIds(new Set(sending.current));
+    setErrorMessage(""); setMessage("");
     try {
-      setIsSending(true);
-      setErrorMessage("");
-      setMessage("");
-
-      await axiosClient.post(
-        `/trip-invitations/trips/${tripId}`,
-        {
-          recipientId: selectedUser._id,
-          message: invitationMessage.trim(),
-        }
-      );
-
-      setMessage(
-        `Đã gửi lời mời đến ${selectedUser.fullName}`
-      );
-
-      setUsers((currentUsers) =>
-        currentUsers.filter(
-          (user) =>
-            user._id !== selectedUser._id
-        )
-      );
-
-      setSelectedUser(null);
-      setInvitationMessage("");
-    } catch (error: any) {
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Không thể gửi lời mời"
-      );
+      let invitationId: string | undefined;
+      if (user.invitationId) {
+        await axiosClient.delete(`/trip-invitations/${user.invitationId}`);
+      } else {
+        const { data } = await axiosClient.post<{ invitation: { _id: string } }>(`/trip-invitations/trips/${tripId}`, {
+          recipientId: user._id, message: (drafts[user._id] ?? "").trim(),
+        });
+        invitationId = data.invitation._id;
+      }
+      if (!user.invitationId) {
+        setOpenDrafts(current => ({ ...current, [user._id]: false }));
+        setDrafts(current => ({ ...current, [user._id]: "" }));
+      }
+      mutationVersion.current++;
+      localChanges.current.set(user._id, { version: mutationVersion.current, invitationId });
+      setUsers(current => current.map(item => item._id === user._id ? { ...item, invitationId } : item));
+    } catch (error: unknown) {
+      const detail = (error as { response?: { data?: { message?: string } } }).response?.data?.message;
+      setErrorMessage(detail || (language === "vi" ? "Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt l\u1eddi m\u1eddi. Vui l\u00f2ng th\u1eed l\u1ea1i." : "Unable to update invitation. Please try again."));
     } finally {
-      setIsSending(false);
+      sending.current.delete(user._id); setBusyIds(new Set(sending.current));
+
     }
   };
 
@@ -187,77 +161,58 @@ function InviteTripMemberModal({
       onMouseDown={onClose}
     >
       <section
-        className="invite-member-modal"
+        className="invite-member-modal invite-members-dialog"
         onMouseDown={(event) =>
           event.stopPropagation()
         }
       >
         <header className="invite-member-header">
           <div>
-            <h2>Mời thành viên</h2>
-            <p>
-              Tìm kiếm tài khoản bằng tên hoặc email.
-            </p>
+            <h2>{ui("Mời thành viên")}</h2>
+            <p>{ui("Tìm kiếm tài khoản bằng tên hoặc email.")}            </p>
           </div>
 
           <button
             type="button"
-            aria-label="Đóng"
+            aria-label={ui("Đóng")}
             onClick={onClose}
-          >
-            ×
-          </button>
+          >{ui("×")}          </button>
         </header>
 
         <form
           className="invite-search-form"
-          onSubmit={handleSearch}
+          onSubmit={event => event.preventDefault()}
         >
           <input
             value={keyword}
-            onChange={(event) =>
-              setKeyword(event.target.value)
-            }
-            placeholder="Nhập tên hoặc email..."
+            onChange={(event) => {
+              searchVersion.current++;
+              setUsers([]); setIsSearching(Boolean(event.target.value.trim()));
+              setKeyword(event.target.value);
+            }}
+            placeholder={ui("Nhập tên hoặc email...")}
           />
 
-          <button
-            type="submit"
-            disabled={isSearching}
-          >
-            {isSearching
-              ? "Đang tìm..."
-              : "Tìm kiếm"}
-          </button>
+
         </form>
 
         {errorMessage && (
           <div className="invite-message error">
-            {errorMessage}
+            {<TranslatedText ui text={errorMessage} />}
           </div>
         )}
 
         {message && (
           <div className="invite-message success">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
+        <p role="status">{isSearching ? (language === "vi" ? "\u0110ang t\u00ecm..." : "Searching...")
+          : keyword.trim() && !errorMessage && users.length === 0 ? (language === "vi" ? "Kh\u00f4ng t\u00ecm th\u1ea5y ng\u01b0\u1eddi d\u00f9ng" : "No users found") : ""}</p>
         <div className="invite-user-list">
           {users.map((user) => (
-            <button
-              className={
-                selectedUser?._id === user._id
-                  ? "invite-user-item selected"
-                  : "invite-user-item"
-              }
-              type="button"
-              key={user._id}
-              onClick={() => {
-                setSelectedUser(user);
-                setErrorMessage("");
-              }}
-            >
+            <div className="invite-user-item" key={user._id}>
               <div className="invite-user-avatar">
                 {user.avatarUrl ? (
                   <img
@@ -275,64 +230,40 @@ function InviteTripMemberModal({
 
                 {user.hometown && (
                   <small>
-                    📍 {user.hometown}
+                    📍 {<TranslatedText text={user.hometown} />}
                   </small>
                 )}
               </div>
 
-              <span className="invite-select-icon">
-                {selectedUser?._id === user._id
-                  ? "✓"
-                  : ""}
-              </span>
-            </button>
+              <button type="button" className="send-invitation-button" disabled={user.isMember || busyIds.has(user._id)}
+                data-invited={Boolean(user.invitationId)}
+                onClick={() => user.invitationId ? void handleInvitation(user) : setOpenDrafts(current => ({ ...current, [user._id]: true }))}>
+                {busyIds.has(user._id) ? (language === "vi" ? "\u0110ang x\u1eed l\u00fd..." : "Processing...")
+                  : user.isMember ? (language === "vi" ? "\u0110\u00e3 tham gia" : "Joined")
+                  : user.invitationId ? (language === "vi" ? "H\u1ee7y l\u1eddi m\u1eddi" : "Cancel invitation")
+                  : (language === "vi" ? "G\u1eedi l\u1eddi m\u1eddi" : "Send invitation")}
+              </button>
+              {openDrafts[user._id] && !user.invitationId && !user.isMember && (
+                <div className="invitation-message-field">
+                  <label htmlFor={`invitation-message-${user._id}`}>{language === "vi" ? "L\u1eddi nh\u1eafn" : "Message"} - {user.fullName}</label>
+                  <textarea id={`invitation-message-${user._id}`} rows={3} maxLength={300}
+                    disabled={busyIds.has(user._id)} value={drafts[user._id] ?? ""}
+                    
+                    onChange={event => setDrafts(current => ({ ...current, [user._id]: event.target.value }))}
+                    placeholder={language === "vi" ? "L\u1eddi nh\u1eafn (kh\u00f4ng b\u1eaft bu\u1ed9c)" : "Optional invitation message"} />
+                  <small>{(drafts[user._id] ?? "").length}/300</small>
+                  <div className="invite-member-actions">
+                    <button type="button" disabled={busyIds.has(user._id)} onClick={() => setOpenDrafts(current => ({ ...current, [user._id]: false }))}>{language === "vi" ? "H\u1ee7y" : "Cancel"}</button>
+                    <button type="button" className="send-invitation-button" disabled={busyIds.has(user._id)} onClick={() => void handleInvitation(user)}>
+                      {busyIds.has(user._id) ? (language === "vi" ? "\u0110ang g\u1eedi..." : "Sending...") : (language === "vi" ? "X\u00e1c nh\u1eadn g\u1eedi" : "Confirm send")}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </div>
 
-        {selectedUser && (
-          <div className="invitation-message-field">
-            <label htmlFor="invitation-message">
-              Lời nhắn
-            </label>
-
-            <textarea
-              id="invitation-message"
-              rows={3}
-              maxLength={300}
-              value={invitationMessage}
-              onChange={(event) =>
-                setInvitationMessage(
-                  event.target.value
-                )
-              }
-              placeholder={`Mời ${selectedUser.fullName} tham gia chuyến đi...`}
-            />
-
-            <small>
-              {invitationMessage.length}/300
-            </small>
-          </div>
-        )}
-
-        <footer className="invite-member-actions">
-          <button
-            type="button"
-            onClick={onClose}
-          >
-            Đóng
-          </button>
-
-          <button
-            className="send-invitation-button"
-            type="button"
-            disabled={!selectedUser || isSending}
-            onClick={handleSendInvitation}
-          >
-            {isSending
-              ? "Đang gửi..."
-              : "Gửi lời mời"}
-          </button>
-        </footer>
       </section>
     </div>
   );

@@ -1,5 +1,7 @@
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
 import "../styles/auth.css";
 
@@ -17,7 +19,9 @@ interface LoginResponse {
 }
 
 function LoginPage() {
+  const { ui } = useSiteLanguage();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,7 +49,15 @@ function LoginPage() {
         JSON.stringify(response.data.user)
       );
 
-      navigate("/home");
+      const returnTo = new URLSearchParams(location.search).get("returnTo");
+      let destination = "/home";
+      if (returnTo?.startsWith("/") && !returnTo.startsWith("//")) {
+        const target = new URL(returnTo, window.location.origin);
+        if (target.origin === window.location.origin && target.pathname !== "/login") {
+          destination = target.pathname + target.search + target.hash;
+        }
+      }
+      navigate(destination, { replace: true });
     } catch (error: any) {
       setMessage(
         error.response?.data?.message ||
@@ -61,16 +73,11 @@ function LoginPage() {
     <div className="auth-container">
       <h1 className="auth-logo">Travel Community</h1>
 
-      <h2 className="auth-title">Đăng nhập</h2>
-
-      <p className="auth-description">
-        Đăng nhập để kết nối bạn bè và khám phá những
-        hành trình mới.
-      </p>
+      <h2 className="auth-title">{ui("Đăng nhập")}</h2>
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">{ui("Email")}</label>
 
           <input
             id="email"
@@ -79,13 +86,13 @@ function LoginPage() {
             onChange={(event) =>
               setEmail(event.target.value)
             }
-            placeholder="Nhập địa chỉ email"
+            placeholder={ui("Nhập địa chỉ email")}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="password">Mật khẩu</label>
+          <label htmlFor="password">{ui("Mật khẩu")}</label>
 
           <input
             id="password"
@@ -94,13 +101,13 @@ function LoginPage() {
             onChange={(event) =>
               setPassword(event.target.value)
             }
-            placeholder="Nhập mật khẩu"
+            placeholder={ui("Nhập mật khẩu")}
             required
           />
         </div>
 
         {message && (
-          <div className="auth-message">{message}</div>
+          <div className="auth-message">{<TranslatedText ui text={message} />}</div>
         )}
 
         <button
@@ -108,13 +115,12 @@ function LoginPage() {
           type="submit"
           disabled={isLoading}
         >
-          {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+          {isLoading ? ui("Đang đăng nhập...") : ui("Đăng nhập")}
         </button>
       </form>
 
-      <p className="auth-switch">
-        Chưa có tài khoản?{" "}
-        <Link to="/register">Đăng ký ngay</Link>
+      <p className="auth-switch">{ui("Chưa có tài khoản?")}{" "}
+        <Link to="/register">{ui("Đăng ký ngay")}</Link>
       </p>
     </div>
   </div>

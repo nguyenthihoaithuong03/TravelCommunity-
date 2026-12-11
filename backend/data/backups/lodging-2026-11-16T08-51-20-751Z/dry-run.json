@@ -1,0 +1,98 @@
+{
+  "database": "test",
+  "source": "C:\\MERNProjects\\TravelCommunity\\backend\\data\\osm\\vietnam-latest.osm.pbf",
+  "sourceFileModifiedAt": "2026-11-16T08:20:16.463Z",
+  "center": {
+    "lat": 11.3828837,
+    "lon": 106.1722873
+  },
+  "radius": 20000,
+  "candidates": 17,
+  "inserts": [],
+  "skipped": [
+    {
+      "id": "osm-node-6440346641",
+      "reason": "duplicate",
+      "existingId": "osm-node-6440346641"
+    },
+    {
+      "id": "osm-node-4583439989",
+      "reason": "duplicate",
+      "existingId": "osm-node-4583439989"
+    },
+    {
+      "id": "osm-node-13394314213",
+      "reason": "duplicate",
+      "existingId": "osm-node-13394314213"
+    },
+    {
+      "id": "osm-node-10753465495",
+      "reason": "duplicate",
+      "existingId": "osm-node-10753465495"
+    },
+    {
+      "id": "osm-node-12100266844",
+      "reason": "duplicate",
+      "existingId": "osm-node-12100266844"
+    },
+    {
+      "id": "osm-node-12363453301",
+      "reason": "duplicate",
+      "existingId": "osm-node-12363453301"
+    },
+    {
+      "id": "osm-node-4437215289",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437215289"
+    },
+    {
+      "id": "osm-node-6575801860",
+      "reason": "duplicate",
+      "existingId": "osm-node-6575801860"
+    },
+    {
+      "id": "osm-node-4437215191",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437215191"
+    },
+    {
+      "id": "osm-node-12785993785",
+      "reason": "duplicate",
+      "existingId": "osm-node-12785993785"
+    },
+    {
+      "id": "osm-node-4437215190",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437215190"
+    },
+    {
+      "id": "osm-node-4437215189",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437215189"
+    },
+    {
+      "id": "osm-node-6093040186",
+      "reason": "duplicate",
+      "existingId": "osm-node-6093040186"
+    },
+    {
+      "id": "osm-way-664546727",
+      "reason": "coordinates_require_review"
+    },
+    {
+      "id": "osm-node-4437179791",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437179791"
+    },
+    {
+      "id": "osm-node-4437215192",
+      "reason": "duplicate",
+      "existingId": "osm-node-4437215192"
+    },
+    {
+      "id": "osm-node-6404659885",
+      "reason": "duplicate",
+      "existingId": "osm-node-6404659885"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+/* PHẦN NHÓM NÚT THEO DÕI / KẾT BẠN */
+.public-profile-social-actions,
+.friendship-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.friendship-actions button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid #d6e2de;
+  border-radius: var(--tc-radius-sm);
+  background: #edf3f1;
+  color: #173d34;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.friendship-actions .friendship-primary {
+  border-color: #07896b;
+  background: #07896b;
+  color: #ffffff;
+}
+
+.friendship-actions button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.friendship-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .public-profile-social-actions {
+    width: 100%;
+  }
+}
+
+.friendship-menu-anchor {
+  position: relative;
+}
+.friendship-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: 220px;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #dfe8e4;
+  border-radius: var(--tc-radius-sm);
+  box-shadow: 0 6px 20px rgb(25 55 45 / 12%);
+}
+.friendship-menu-status {
+  padding: 10px 14px;
+  font-size: var(--tc-text-secondary);
+  color: #64756e;
+}
+.friendship-actions .friendship-menu button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  font-weight: 500;
+}
+.friendship-actions .friendship-menu button:hover:not(:disabled) {
+  background: #edf6f2;
+  filter: none;
+}
+.friendship-menu hr {
+  border: 0;
+  border-top: 1px solid var(--tc-line);
+  margin: 5px 8px;
+}
+.friendship-actions .friendship-menu .friendship-danger {
+  color: #b44242;
+}
+
+.friendship-actions .friendship-message-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tc-space-2);
+  background: #07896b;
+  border-color: #07896b;
+  color: #fff;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.friendship-message-button svg {
+  flex-shrink: 0;
+}
+
+.friendship-actions .friendship-message-button:hover:not(:disabled) {
+  background: #06765c;
+  border-color: #06765c;
+  filter: none;
+}
+
+/* Profile relationship actions only; dropdown items retain their own styles. */
+.public-profile-page .public-profile-social-actions,
+.public-profile-page .friendship-actions {
+  gap: 11px;
+}
+.public-profile-page .friendship-actions .profile-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tc-space-2);
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid #c9e4da;
+  border-radius: var(--tc-radius-sm);
+  background: #fff;
+  color: #096c57;
+  font-size: var(--tc-text-button);
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.public-profile-page .friendship-actions .profile-action:hover:not(:disabled) {
+  background: #f0f8f4;
+  border-color: #afd6c7;
+  filter: none;
+}
+.public-profile-page .friendship-actions .profile-action.friendship-primary {
+  background: #07896b;
+  border-color: #07896b;
+  color: #fff;
+}
+.public-profile-page .friendship-actions .profile-action.friendship-primary:hover:not(:disabled) {
+  background: #087e63;
+  border-color: #087e63;
+}
+.public-profile-page .friendship-actions .profile-action.profile-action-status {
+  background: #eaf6f0;
+  border-color: #bcdece;
+  color: #09634f;
+}
+.public-profile-page .friendship-actions .profile-action.profile-action-status:hover:not(:disabled) {
+  background: #e1f1e8;
+}
+.public-profile-page .friendship-actions .profile-action:focus-visible {
+  outline: 2px solid #07896b;
+  outline-offset: 2px;
+}

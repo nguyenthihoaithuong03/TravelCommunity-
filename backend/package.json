@@ -28,6 +28,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.2.0",
     "@types/node": "^26.1.2",
+    "osm-pbf-parser-node": "^1.1.4",
     "tsx": "^4.23.10",
     "typescript": "^7.0.2"
   }

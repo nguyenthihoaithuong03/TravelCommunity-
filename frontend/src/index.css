@@ -1,3 +1,7 @@
+@import "./styles/fonts.css";
+@import "./styles/design-system.css";
+
+
 * {
   box-sizing: border-box;
 }
@@ -13,12 +17,30 @@ body,
 
 body {
   min-width: 320px;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #1f2937;
-  background-color: #f5f7fa;
+  font-family: var(--tc-font-family);
+  color: var(--tc-ink-900);
+  background-color: var(--tc-background);
 }
 
 button,
 input {
   font: inherit;
 }
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Override map text typography without changing its symbol controls. */
+body .leaflet-container {
+  font-family: var(--tc-font-family);
+}
+
+/* Shared typography; component rules keep their existing weights and colors. */
+body { font-size: var(--tc-text-body); line-height: var(--tc-leading); }
+h1, h2 { font-size: var(--tc-text-heading); line-height: 1.4; overflow-wrap: anywhere; }
+h3, h4, h5, h6 { font-size: var(--tc-text-subheading); line-height: 1.4; overflow-wrap: anywhere; }
+button { font-size: var(--tc-text-button); line-height: 1.4; }
+input, textarea, select { font-size: var(--tc-text-control); line-height: 1.5; min-width: 0; max-width: 100%; }
+small, time { font-size: var(--tc-text-secondary); }
+p { overflow-wrap: anywhere; }

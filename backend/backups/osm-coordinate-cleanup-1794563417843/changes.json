@@ -1,0 +1,4622 @@
+[
+  {
+    "id": "osm-node-560066160",
+    "name": "Núi Pù Mát",
+    "oldAddress": "18.982151, 104.512231",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-667740860",
+    "name": "Phu Ngoan",
+    "oldAddress": "12.834870, 109.362075",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-697280309",
+    "name": "Sun Spa Resort",
+    "oldAddress": "17.479747, 106.633681",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-767010759",
+    "name": "Thuỳ Dương",
+    "oldAddress": "10.388815, 107.262063",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-767010917",
+    "name": "Peaceful Resort",
+    "oldAddress": "10.717308, 108.001396",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-849300563",
+    "name": "Lầu Bảo Đại",
+    "oldAddress": "12.210308, 109.215366",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-897309847",
+    "name": "Khách sạn Bưu điện",
+    "oldAddress": "9.625782, 106.562309",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-897310174",
+    "name": "Khách sạn Rừng Dương",
+    "oldAddress": "9.622426, 106.560350",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-994727593",
+    "name": "Đảo Xanh",
+    "oldAddress": "20.732292, 107.058729",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1016630582",
+    "name": "Vịnh Mốc Tunnels Museum",
+    "oldAddress": "17.074670, 107.112798",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1016630735",
+    "name": "Thành Phát",
+    "oldAddress": "17.018538, 107.111270",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1276258120",
+    "name": "HỒ CÓC",
+    "oldAddress": "10.498524, 107.470804",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1336276437",
+    "name": "Núi Rào Cỏ",
+    "oldAddress": "18.157768, 105.412654",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1336349389",
+    "name": "Pa Lông",
+    "oldAddress": "22.122706, 102.412206",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1336401464",
+    "name": "Mỹ A",
+    "oldAddress": "13.157987, 109.292198",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1376535015",
+    "name": "Khách sạn Cao Nguyễn",
+    "oldAddress": "19.449719, 105.807102",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1412288821",
+    "name": "Happy House",
+    "oldAddress": "12.235043, 109.196782",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1433203448",
+    "name": "Lang Co Beach Resort",
+    "oldAddress": "16.246401, 108.076722",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1433516781",
+    "name": "Thanh Tam Hotel",
+    "oldAddress": "16.245098, 108.077387",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1438029708",
+    "name": "Nirvana Spa & Resort",
+    "oldAddress": "16.280482, 108.054383",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1501606547",
+    "name": "波内山",
+    "oldAddress": "21.729932, 107.197831",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1501607016",
+    "name": "交蛙山",
+    "oldAddress": "21.797056, 107.098149",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1501607160",
+    "name": "公母山 Núi Công Mẫu",
+    "oldAddress": "21.846251, 107.004265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1501607480",
+    "name": "馗下卡",
+    "oldAddress": "21.930186, 107.047896",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1527934285",
+    "name": "Tượng Đài Chiến Thắng",
+    "oldAddress": "13.769729, 109.234665",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1527934304",
+    "name": "Khách sạn Sài Gòn Quy Nhơn",
+    "oldAddress": "13.770954, 109.234249",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1552566836",
+    "name": "Sa Huỳnh",
+    "oldAddress": "14.665931, 109.079572",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1588982896",
+    "name": "Kaoh Thmei Resort",
+    "oldAddress": "10.454556, 103.789963",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1623183663",
+    "name": "Son Tra Resort & Spa",
+    "oldAddress": "16.106017, 108.294902",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1629551668",
+    "name": "La Mancha",
+    "oldAddress": "12.235768, 109.196219",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1631209381",
+    "name": "Azura hotel",
+    "oldAddress": "12.233692, 109.196652",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1636134793",
+    "name": "Trại Phong Quy Hòa",
+    "oldAddress": "13.723958, 109.217588",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1636139793",
+    "name": "Trại Phong Quy Hòa",
+    "oldAddress": "13.726708, 109.217578",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1637390061",
+    "name": "Hông Ngoc",
+    "oldAddress": "21.060073, 107.429009",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1650630493",
+    "name": "Nhà Hàng Paradiso",
+    "oldAddress": "10.059119, 104.036812",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1747794983",
+    "name": "Hoang Huy",
+    "oldAddress": "13.748125, 109.213963",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1753228002",
+    "name": "Bamboo",
+    "oldAddress": "10.307833, 103.864677",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-1808974177",
+    "name": "Khu nghỉ dưỡng Eureka Linh Trường",
+    "oldAddress": "19.856679, 105.941712",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2057120285",
+    "name": "Sea Lion Resort",
+    "oldAddress": "10.939856, 108.190857",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2068752767",
+    "name": "Blue Star",
+    "oldAddress": "12.235824, 109.196545",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2069606483",
+    "name": "Hai Canh",
+    "oldAddress": "12.235911, 109.195995",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2069606507",
+    "name": "Perfume Grass Inn",
+    "oldAddress": "12.235979, 109.196114",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2070423201",
+    "name": "Omar's Indian Restaurant",
+    "oldAddress": "12.228045, 109.199368",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2122324522",
+    "name": "Mai Phuong Beach Resort",
+    "oldAddress": "10.305895, 103.861558",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2147600360",
+    "name": "Monkey Island Resort",
+    "oldAddress": "20.729304, 107.078449",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2162475652",
+    "name": "KFC",
+    "oldAddress": "12.247820, 109.195834",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2217387212",
+    "name": "An Bang Beach Club",
+    "oldAddress": "15.914178, 108.339655",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874388",
+    "name": "Phong",
+    "oldAddress": "10.337327, 107.091432",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874389",
+    "name": "Thanh nam",
+    "oldAddress": "10.334380, 107.089557",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874391",
+    "name": "Phung ha",
+    "oldAddress": "10.334030, 107.089736",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874392",
+    "name": "Mekong",
+    "oldAddress": "10.333988, 107.089645",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874393",
+    "name": "Asia hotel",
+    "oldAddress": "10.333611, 107.089542",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874421",
+    "name": "Tuyet nhi",
+    "oldAddress": "10.333533, 107.089501",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2267874469",
+    "name": "Hoang Mai",
+    "oldAddress": "10.333457, 107.089472",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2273284563",
+    "name": "Mũi Kê Gà",
+    "oldAddress": "10.699914, 107.992972",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2297186510",
+    "name": "Cây Bàng",
+    "oldAddress": "10.936760, 108.187488",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2318288310",
+    "name": "Hòn Trẹm",
+    "oldAddress": "10.142611, 104.628309",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2389314595",
+    "name": "硕龙假日酒店",
+    "oldAddress": "22.825859, 106.813596",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2498162797",
+    "name": "Highland Cafe",
+    "oldAddress": "10.343199, 107.094597",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2587538140",
+    "name": "Loteria",
+    "oldAddress": "12.247831, 109.195575",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2588669956",
+    "name": "E-Land Four Seasons",
+    "oldAddress": "12.242894, 109.196643",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2588669957",
+    "name": "Pho Burn",
+    "oldAddress": "12.243659, 109.196200",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2588669959",
+    "name": "SV cafe",
+    "oldAddress": "12.245374, 109.196138",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2629885564",
+    "name": "Casino Hotel",
+    "oldAddress": "11.973628, 106.538320",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2691081348",
+    "name": "White Sands Resort",
+    "oldAddress": "10.932566, 108.166951",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2707025319",
+    "name": "Vịnh Hạ Long",
+    "oldAddress": "20.908438, 107.068278",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2884075984",
+    "name": "礼山",
+    "oldAddress": "21.815731, 107.038729",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-2947365333",
+    "name": "Can Gio Resort",
+    "oldAddress": "10.387523, 106.920030",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3093677429",
+    "name": "Fairy Bay Hotel",
+    "oldAddress": "12.280282, 109.202299",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3145039979",
+    "name": "Tây Phương Lĩnh",
+    "oldAddress": "21.968531, 106.698504",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3251861466",
+    "name": "Viet Trung Hotel",
+    "oldAddress": "21.001598, 107.268413",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3261106443",
+    "name": "Srey Ngin Bungalows",
+    "oldAddress": "10.437869, 104.321447",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3273033548",
+    "name": "ផ្ទះសំណាក់ ភូមិយើង",
+    "oldAddress": "11.641127, 105.825092",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3319583925",
+    "name": "Mango Bay Resort",
+    "oldAddress": "10.258509, 103.935964",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3323108365",
+    "name": "Resort Vịnh Mũi Né",
+    "oldAddress": "10.920993, 108.291498",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3323108536",
+    "name": "The Sailing Bay Resort",
+    "oldAddress": "10.923807, 108.293823",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3323109874",
+    "name": "Dv Du Lịch Gành Mũi Né",
+    "oldAddress": "10.923023, 108.293735",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3323114170",
+    "name": "Muine Bay Resort",
+    "oldAddress": "10.921482, 108.292661",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3354982040",
+    "name": "Yeay Meng Restaurant & Guesthouse",
+    "oldAddress": "10.440381, 104.321678",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3448354850",
+    "name": "Novotel",
+    "oldAddress": "12.237802, 109.196474",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3448354851",
+    "name": "Palm Beach",
+    "oldAddress": "12.236245, 109.196202",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3448354854",
+    "name": "Galaxy",
+    "oldAddress": "12.237917, 109.196137",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3482735047",
+    "name": "Kim Cuong Seafood",
+    "oldAddress": "10.181036, 104.049218",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3482735052",
+    "name": "Trúc Lâm Hộ Quốc Zen Monastery",
+    "oldAddress": "10.110708, 104.028516",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525217160",
+    "name": "Khách sạn bộ Xây Dựng",
+    "oldAddress": "19.737555, 105.901966",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525259312",
+    "name": "Công Ty TNHH Thương Mại Và Du Lịch Ngân Hoa",
+    "oldAddress": "19.729314, 105.899209",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525262400",
+    "name": "Khách Sạn Hoa Hồng 1",
+    "oldAddress": "19.733242, 105.900249",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525270752",
+    "name": "Doanh Nghiệp Tư Nhân Khách Sạn Và Du Lịch Hoàng Long",
+    "oldAddress": "19.731263, 105.898876",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525272164",
+    "name": "Khách sạn Thuỳ Dương 3",
+    "oldAddress": "19.733970, 105.900432",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525274394",
+    "name": "Thai Lan Hotel",
+    "oldAddress": "19.736050, 105.900088",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525277479",
+    "name": "Huong Bien Hotel",
+    "oldAddress": "19.737989, 105.900743",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3525279803",
+    "name": "Hotel Mai Trang",
+    "oldAddress": "19.738504, 105.902116",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3729055273",
+    "name": "Phou Lo Lut",
+    "oldAddress": "17.242281, 106.173217",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3842213668",
+    "name": "Palm Beach",
+    "oldAddress": "12.235856, 109.195880",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3850502771",
+    "name": "Gió biển",
+    "oldAddress": "13.762678, 109.223265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3864394198",
+    "name": "Sunny Sea",
+    "oldAddress": "12.235255, 109.196426",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869480195",
+    "name": "Phou Gnanak",
+    "oldAddress": "16.912605, 106.492766",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869480198",
+    "name": "Phou Saria",
+    "oldAddress": "16.977714, 106.494676",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869569806",
+    "name": "Co Tun Tang",
+    "oldAddress": "17.386687, 106.051843",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869579771",
+    "name": "Phou Lammak",
+    "oldAddress": "17.607931, 105.830470",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869579774",
+    "name": "Phou Tie",
+    "oldAddress": "17.603861, 105.839675",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869579775",
+    "name": "Pou Pha Denne",
+    "oldAddress": "17.567083, 105.888813",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869579776",
+    "name": "Pou Ta Keun",
+    "oldAddress": "17.607583, 105.847636",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869591118",
+    "name": "Phou A Mong",
+    "oldAddress": "17.313708, 106.098630",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3869591120",
+    "name": "Phou Thong",
+    "oldAddress": "17.285395, 106.130602",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-3889096567",
+    "name": "Monument Alexander Yersin",
+    "oldAddress": "12.258953, 109.198761",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4082426393",
+    "name": "Sea Light",
+    "oldAddress": "12.237833, 109.196149",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4097163200",
+    "name": "Hotel Ming Dang",
+    "oldAddress": "10.337831, 107.090546",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4119717537",
+    "name": "Bún Cá NGỌC LIÊN",
+    "oldAddress": "13.765148, 109.224460",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4124936891",
+    "name": "Langa Cape",
+    "oldAddress": "11.165617, 108.704766",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4124950393",
+    "name": "Gỏi cá mai Biển Nhớ",
+    "oldAddress": "11.191389, 108.644843",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4142508489",
+    "name": "Galangal",
+    "oldAddress": "12.235997, 109.196676",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4146245689",
+    "name": "Nha Trang View",
+    "oldAddress": "12.256981, 109.198030",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4146662989",
+    "name": "TTC Michelia",
+    "oldAddress": "12.253301, 109.195523",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4158620489",
+    "name": "Hidden Beach",
+    "oldAddress": "15.905560, 108.353039",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4160839990",
+    "name": "Nhà Mát",
+    "oldAddress": "9.204170, 105.744361",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4172034499",
+    "name": "Non Nuoc Beach",
+    "oldAddress": "16.020534, 108.261744",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4172081938",
+    "name": "Bãi Xép",
+    "oldAddress": "13.190636, 109.302014",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4198624799",
+    "name": "Khim Vouch Lay",
+    "oldAddress": "10.437027, 104.321141",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4220603977",
+    "name": "Sapaco Ta Loeung",
+    "oldAddress": "11.070212, 106.155468",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4225072693",
+    "name": "Woodstock Beach Camp",
+    "oldAddress": "20.750179, 106.997748",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4228690498",
+    "name": "Lien Ka's",
+    "oldAddress": "15.913950, 108.340041",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4259837989",
+    "name": "Gazebos",
+    "oldAddress": "13.744963, 109.214591",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4271144490",
+    "name": "Cuppa coffee",
+    "oldAddress": "12.235808, 109.195976",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4274752293",
+    "name": "VU QUY 1 (**)",
+    "oldAddress": "12.219320, 109.204273",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4281430501",
+    "name": "Bé Man",
+    "oldAddress": "16.081809, 108.247276",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4290014490",
+    "name": "Bãi Dũng Bầu",
+    "oldAddress": "13.274434, 109.309042",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4299626122",
+    "name": "Big Bang Restaurant",
+    "oldAddress": "12.246772, 109.196295",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4307150607",
+    "name": "Hoang Son",
+    "oldAddress": "12.231605, 109.197540",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4308159692",
+    "name": "Thanh Thao",
+    "oldAddress": "12.231572, 109.197376",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4329632092",
+    "name": "Thanh Vinh",
+    "oldAddress": "18.973079, 105.618235",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4330722989",
+    "name": "Vinpearl Ha Long resort",
+    "oldAddress": "20.941167, 107.025361",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4347925793",
+    "name": "Truong Son Tung 5",
+    "oldAddress": "16.058683, 108.246000",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4364922693",
+    "name": "simbas hotel",
+    "oldAddress": "15.926243, 108.323220",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4374974793",
+    "name": "Bình An",
+    "oldAddress": "10.289436, 106.779983",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4378204809",
+    "name": "Vinh Hy resort",
+    "oldAddress": "11.721868, 109.196903",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4379228004",
+    "name": "Lucky Star",
+    "oldAddress": "12.227376, 109.199015",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4391695193",
+    "name": "Huong Bien Hotel",
+    "oldAddress": "14.565667, 109.065370",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4467462296",
+    "name": "vietgrand",
+    "oldAddress": "12.234909, 109.196543",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4472600793",
+    "name": "Vịnh Vũng Rô",
+    "oldAddress": "12.871245, 109.414301",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4472642290",
+    "name": "Mũi Yến",
+    "oldAddress": "13.226646, 109.304734",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4479374159",
+    "name": "Le Ahn Hotel",
+    "oldAddress": "21.059854, 107.428268",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4513286689",
+    "name": "Quán ân PHÚÓNG THÁO",
+    "oldAddress": "12.238082, 109.196220",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4546702889",
+    "name": "Cây dương quán",
+    "oldAddress": "10.469379, 107.427125",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4566245992",
+    "name": "Alley Cafe",
+    "oldAddress": "12.235131, 109.196229",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4568163889",
+    "name": "A 1",
+    "oldAddress": "11.874764, 109.191289",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4571339996",
+    "name": "Windmills",
+    "oldAddress": "12.241005, 109.194915",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4600449293",
+    "name": "Trai Tim",
+    "oldAddress": "20.130015, 106.314362",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4635356189",
+    "name": "Viet no.1 restaurant",
+    "oldAddress": "10.937419, 108.188301",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4655099828",
+    "name": "ផ្ទះសំណាក់ រស្មីព្រែកចាក",
+    "oldAddress": "10.429901, 104.451090",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4658288460",
+    "name": "Три Сестры",
+    "oldAddress": "12.233865, 109.196595",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4678313436",
+    "name": "Pha Satang",
+    "oldAddress": "17.990980, 105.445638",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4682352221",
+    "name": "Phnom Den",
+    "oldAddress": "10.590682, 104.905003",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4683680191",
+    "name": "Hòn Chông",
+    "oldAddress": "12.272105, 109.205878",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4683715895",
+    "name": "Three Sisters",
+    "oldAddress": "12.233526, 109.196572",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4690419390",
+    "name": "Ha Long",
+    "oldAddress": "14.561126, 109.066484",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4694827742",
+    "name": "ភ្នំលក",
+    "oldAddress": "10.446731, 104.446698",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917367",
+    "name": "ផ្ទះសំណាក់ ហៈ សីហា",
+    "oldAddress": "10.431610, 104.450371",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917377",
+    "name": "ជាតុឡាយ 999",
+    "oldAddress": "10.430925, 104.450380",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917378",
+    "name": "ផ្ទះសំណាក់ ឡាយ រចនា",
+    "oldAddress": "10.430589, 104.450930",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917384",
+    "name": "សុភមង្គល",
+    "oldAddress": "10.429505, 104.451393",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917386",
+    "name": "លាប សុង",
+    "oldAddress": "10.429674, 104.451641",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917387",
+    "name": "ចែ គឹម កាហ្វេឆ្ងាញ់",
+    "oldAddress": "10.429759, 104.451571",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4698917592",
+    "name": "ជាយដែនជួបមិត្ត",
+    "oldAddress": "10.432748, 104.448805",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4706195791",
+    "name": "Homestay",
+    "oldAddress": "12.870207, 109.413241",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4712809819",
+    "name": "Núi Trường Lệ",
+    "oldAddress": "19.723458, 105.896698",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4713142090",
+    "name": "Bai Tu Long Bay",
+    "oldAddress": "20.926064, 107.255210",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4714421892",
+    "name": "Phú Quý",
+    "oldAddress": "14.495475, 109.089360",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4714488390",
+    "name": "Nhà Nghỉ Lợi Đông",
+    "oldAddress": "14.546362, 109.070424",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4714500190",
+    "name": "Nhà Nghỉ Bính Long",
+    "oldAddress": "14.546624, 109.071010",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4723478690",
+    "name": "Biển nhớ",
+    "oldAddress": "15.442607, 108.695661",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4725423972",
+    "name": "Cá Gỗ - Làng Chài Bãi Xếp",
+    "oldAddress": "13.686043, 109.230924",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4741642219",
+    "name": "Public beach",
+    "oldAddress": "16.249772, 108.075414",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4745244524",
+    "name": "Nhà Nghỉ Tú Tài",
+    "oldAddress": "20.025336, 106.219720",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4747179692",
+    "name": "Haven",
+    "oldAddress": "13.685863, 109.231265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4757336124",
+    "name": "Sinh Tố",
+    "oldAddress": "12.265607, 109.199861",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4838089758",
+    "name": "Chuyen trang",
+    "oldAddress": "20.944914, 107.550917",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4844972822",
+    "name": "Ninhvana",
+    "oldAddress": "12.389569, 109.309146",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4860986221",
+    "name": "Alan coffee 14a trần phú",
+    "oldAddress": "12.219982, 109.203601",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4860989321",
+    "name": "TS house",
+    "oldAddress": "12.219809, 109.203725",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4884705621",
+    "name": "Hòn Chồng",
+    "oldAddress": "12.271956, 109.205982",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4887405521",
+    "name": "Fennel 86A Trần Phú",
+    "oldAddress": "12.230946, 109.198477",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4889179427",
+    "name": "Beach Waves Restaurant",
+    "oldAddress": "15.905638, 108.353102",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4890960521",
+    "name": "Thien thanh 32 pham van dong",
+    "oldAddress": "12.280691, 109.202442",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4898430958",
+    "name": "Bãi tắm Thủy Tiên",
+    "oldAddress": "10.371436, 107.124294",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4901323521",
+    "name": "Cafe nha nghi hong chong 06 pham van dong",
+    "oldAddress": "12.273047, 109.203031",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4915862421",
+    "name": "Dong duong 14 hung vuong",
+    "oldAddress": "12.240211, 109.194936",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4915896421",
+    "name": "Cafe sv 30 tran phu",
+    "oldAddress": "12.245687, 109.196326",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4918415222",
+    "name": "Cafe my 12 cu huan",
+    "oldAddress": "12.264102, 109.199408",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4923255321",
+    "name": "Hai san bai duong",
+    "oldAddress": "12.269168, 109.205600",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4924323121",
+    "name": "Fishing Village and Fleet",
+    "oldAddress": "16.101754, 108.258963",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4943490723",
+    "name": "Sinh tố cafe 96 trần phú",
+    "oldAddress": "12.228430, 109.199316",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4943492321",
+    "name": "Lam my 96 trần phú",
+    "oldAddress": "12.228929, 109.199079",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4959124022",
+    "name": "Bãi Na",
+    "oldAddress": "12.639969, 109.434417",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4987772021",
+    "name": "MC",
+    "oldAddress": "12.282155, 109.202498",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-4988294021",
+    "name": "Hennes",
+    "oldAddress": "12.230918, 109.198072",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5023953150",
+    "name": "派迁山",
+    "oldAddress": "21.602081, 107.369728",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5024041492",
+    "name": "百弍级顶",
+    "oldAddress": "21.855504, 107.013380",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5075316722",
+    "name": "Mango Bay Restaurant",
+    "oldAddress": "10.258482, 103.935740",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5091041222",
+    "name": "nhà hàng cây bàng view đẹp",
+    "oldAddress": "10.936764, 108.187889",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5093315522",
+    "name": "Sala Motel",
+    "oldAddress": "8.680914, 106.605340",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5110602146",
+    "name": "Thuy Van",
+    "oldAddress": "10.334227, 107.089755",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5126106123",
+    "name": "Son coffee",
+    "oldAddress": "12.292435, 109.209100",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5126106824",
+    "name": "Quyet Thang Restaurant",
+    "oldAddress": "12.549352, 109.230027",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5147203123",
+    "name": "Hang Tiên Ông",
+    "oldAddress": "20.815894, 107.122644",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5177481926",
+    "name": "鸭脚山",
+    "oldAddress": "23.177341, 105.558078",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5177481930",
+    "name": "农保山",
+    "oldAddress": "23.187016, 105.553057",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5177481931",
+    "name": "各达山",
+    "oldAddress": "23.190429, 105.546706",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5188185622",
+    "name": "Highlands Coffee",
+    "oldAddress": "12.242061, 109.195462",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5228553651",
+    "name": "Нина",
+    "oldAddress": "12.280221, 109.202321",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5233871122",
+    "name": "Hang rái",
+    "oldAddress": "11.677990, 109.182502",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5234321826",
+    "name": "Nam Son Lâu",
+    "oldAddress": "10.867659, 108.053302",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5236480071",
+    "name": "Tree Coconut",
+    "oldAddress": "15.915679, 108.337960",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5251370122",
+    "name": "Hoan Hai",
+    "oldAddress": "12.228320, 109.199260",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5307613521",
+    "name": "Đảo Hoa Vàng",
+    "oldAddress": "11.847497, 109.176457",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5308870821",
+    "name": "Dai long",
+    "oldAddress": "12.113290, 109.195000",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5312703621",
+    "name": "Khách Sạn Phương Nam",
+    "oldAddress": "10.377862, 106.891065",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5316382623",
+    "name": "hòn gà chọi",
+    "oldAddress": "20.897488, 107.031796",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5325163021",
+    "name": "Beach",
+    "oldAddress": "13.288431, 109.296713",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5336416675",
+    "name": "Công viên Thiếu Nhi",
+    "oldAddress": "13.758333, 109.219835",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5361071925",
+    "name": "Cau Dinh Vu - Cat Hai",
+    "oldAddress": "20.806673, 106.828305",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5417788821",
+    "name": "New Sky Hotel",
+    "oldAddress": "12.233776, 109.196363",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5420707122",
+    "name": "Hanana hotel",
+    "oldAddress": "12.265735, 109.200556",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5422390221",
+    "name": "Zenta Hotel",
+    "oldAddress": "16.048769, 108.248420",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5451508921",
+    "name": "Banh Mi",
+    "oldAddress": "12.238610, 109.196086",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5459127522",
+    "name": "Hanh Trinh Di San",
+    "oldAddress": "20.769902, 107.068908",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5551741922",
+    "name": "Nha Trang Sea Star",
+    "oldAddress": "12.235114, 109.196817",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5554525633",
+    "name": "Khách sạn Điện lực",
+    "oldAddress": "10.330405, 107.087223",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5586173125",
+    "name": "nhà hàng sao biển",
+    "oldAddress": "20.393976, 106.584241",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5599070841",
+    "name": "Quán 27",
+    "oldAddress": "10.337142, 107.089633",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5599070845",
+    "name": "Lan Hương",
+    "oldAddress": "10.337396, 107.089764",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5599418866",
+    "name": "Khu Nhà Rông",
+    "oldAddress": "10.362822, 107.111010",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5611411602",
+    "name": "Cơm tấm",
+    "oldAddress": "10.375605, 107.071123",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330511",
+    "name": "Tiết Nga",
+    "oldAddress": "10.336679, 107.090538",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330517",
+    "name": "Ngọc Thuỷ",
+    "oldAddress": "10.336616, 107.090507",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330527",
+    "name": "Cây Dừa",
+    "oldAddress": "10.337309, 107.089778",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330533",
+    "name": "Motel Hải Phong",
+    "oldAddress": "10.337258, 107.089829",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330537",
+    "name": "Motel 16",
+    "oldAddress": "10.337245, 107.089906",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5613330539",
+    "name": "Nhật Hải",
+    "oldAddress": "10.336828, 107.090615",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5614527659",
+    "name": "Trí Đức",
+    "oldAddress": "10.336900, 107.090696",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5614527663",
+    "name": "Tháng Mười",
+    "oldAddress": "10.339329, 107.091847",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5614799760",
+    "name": "Haihuyen Hotel",
+    "oldAddress": "21.059990, 107.427966",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5616924527",
+    "name": "Phó Bien",
+    "oldAddress": "13.752030, 109.215628",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5638781532",
+    "name": "Rù Rì",
+    "oldAddress": "10.350695, 107.066656",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5792111781",
+    "name": "犁壁滩",
+    "oldAddress": "21.585875, 107.924774",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5826260261",
+    "name": "Mũi Cá Mập",
+    "oldAddress": "8.640750, 106.613498",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5878127286",
+    "name": "Làng hải sản Châu me",
+    "oldAddress": "14.619370, 109.072040",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5937352852",
+    "name": "Núi Do Xuyên",
+    "oldAddress": "19.406207, 105.790817",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5984618285",
+    "name": "Bờ kè Xóm Rớ",
+    "oldAddress": "13.071712, 109.337924",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-5984618286",
+    "name": "Nhất Tự Sơn",
+    "oldAddress": "13.420807, 109.225103",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6021543759",
+    "name": "Dolphin Backpackers",
+    "oldAddress": "20.732032, 107.058314",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6036842540",
+    "name": "Long Son Mui Ne Exotic Restaurants & Bar",
+    "oldAddress": "10.973060, 108.340512",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6036842568",
+    "name": "Khu Du Lịch Dã Ngoại Thiên Trang",
+    "oldAddress": "10.965040, 108.339004",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6036849511",
+    "name": "Longson Muine Beach Campground Resort",
+    "oldAddress": "10.972860, 108.340530",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6059870185",
+    "name": "Quan Huong noi",
+    "oldAddress": "12.226074, 109.200456",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6069264818",
+    "name": "Quynh Vien Resort",
+    "oldAddress": "18.459664, 105.939853",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6076276485",
+    "name": "mui ne cape",
+    "oldAddress": "10.916421, 108.284442",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6084021486",
+    "name": "Coral Island",
+    "oldAddress": "13.380295, 109.281175",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6084023486",
+    "name": "Sandbank Islands you can walk between",
+    "oldAddress": "12.703366, 109.288783",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6108619185",
+    "name": "Mama Moo",
+    "oldAddress": "12.252897, 109.195432",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6125276059",
+    "name": "Temple Da Nang",
+    "oldAddress": "16.074127, 108.245931",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6261115386",
+    "name": "Hąnh Phúóng",
+    "oldAddress": "15.957837, 108.504644",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6269114790",
+    "name": "Lach Nam",
+    "oldAddress": "19.738850, 105.902912",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6274092945",
+    "name": "Du lịch Sinh thái Mỏ Ó",
+    "oldAddress": "9.438344, 106.182567",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6293770430",
+    "name": "Monkey Island Summit",
+    "oldAddress": "20.729968, 107.078406",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6303318585",
+    "name": "Local SeaFood Market&Restaurant",
+    "oldAddress": "16.101474, 108.258207",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6304871408",
+    "name": "Hòn Cặp Ré",
+    "oldAddress": "20.948501, 107.094118",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6314254009",
+    "name": "Đồi Con Heo",
+    "oldAddress": "10.328060, 107.086597",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6332534540",
+    "name": "Elena",
+    "oldAddress": "16.048874, 108.248382",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6332534542",
+    "name": "Ruby Hotel",
+    "oldAddress": "16.049180, 108.248285",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6332534544",
+    "name": "Sunrise Hotel",
+    "oldAddress": "16.049637, 108.248124",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6335105268",
+    "name": "Coffee 240",
+    "oldAddress": "13.767485, 109.229600",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6337531551",
+    "name": "Jollibee",
+    "oldAddress": "13.763801, 109.223086",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6358477319",
+    "name": "Song Lê",
+    "oldAddress": "10.180728, 104.049381",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6387228594",
+    "name": "Caleen",
+    "oldAddress": "12.273842, 109.202451",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6424142886",
+    "name": "Москва",
+    "oldAddress": "12.227352, 109.198767",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6430102085",
+    "name": "Kem bo, Aloo",
+    "oldAddress": "13.764702, 109.223913",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6435134985",
+    "name": "Starbucks",
+    "oldAddress": "12.233394, 109.197405",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6445886190",
+    "name": "Beache's Four",
+    "oldAddress": "13.929426, 109.248650",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6513385823",
+    "name": "各马山",
+    "oldAddress": "22.798925, 102.480171",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6514973433",
+    "name": "Giáo Quát Đường Lương Tử",
+    "oldAddress": "22.445970, 102.168586",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6515153344",
+    "name": "Núi Mo Tho Cò",
+    "oldAddress": "22.762661, 102.528075",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6533525866",
+    "name": "NOVENA HOTEL",
+    "oldAddress": "10.329446, 107.087177",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6612438289",
+    "name": "Nhà Nghỉ Linh Thủy",
+    "oldAddress": "20.691004, 106.795987",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6654440751",
+    "name": "Núi Pu Đen Đinh",
+    "oldAddress": "22.627350, 102.824508",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6656437585",
+    "name": "Surf Bar",
+    "oldAddress": "13.770173, 109.235544",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6660100585",
+    "name": "Wild Beach Restaurant",
+    "oldAddress": "15.905430, 108.353338",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6816894511",
+    "name": "Tượng đài Việt Quốc Công",
+    "oldAddress": "10.927479, 108.116776",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6851043665",
+    "name": "Woodstock Beach Cafe",
+    "oldAddress": "20.750166, 106.997616",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6861462485",
+    "name": "Park of Marital Stones",
+    "oldAddress": "12.270782, 109.205638",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6892187773",
+    "name": "Khu du lịch Đèo Nước Ngọt",
+    "oldAddress": "10.382196, 107.257526",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6892187910",
+    "name": "Tropicana Beach Resort",
+    "oldAddress": "10.406575, 107.278195",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6892187911",
+    "name": "Melody of the Sea",
+    "oldAddress": "10.410036, 107.280754",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6895853386",
+    "name": "Maison Long Hai",
+    "oldAddress": "10.385676, 107.259692",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6899807874",
+    "name": "Elvis Coffee",
+    "oldAddress": "10.400631, 107.272520",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6920066813",
+    "name": "Lê Minh",
+    "oldAddress": "10.469252, 107.426750",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6969643685",
+    "name": "Ba Doan",
+    "oldAddress": "8.681033, 106.604883",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6969643787",
+    "name": "Hotel My Phuong",
+    "oldAddress": "10.010843, 105.072600",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-6982029886",
+    "name": "Rory's beach bar Phu Quoc",
+    "oldAddress": "10.252688, 104.080424",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7003803586",
+    "name": "Nha Hang Pho Bien",
+    "oldAddress": "19.237660, 105.770487",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7005393785",
+    "name": "Snorkeling spot",
+    "oldAddress": "10.256850, 103.936218",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7021707468",
+    "name": "Côn Sơn Cafe",
+    "oldAddress": "8.682129, 106.609007",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7027674985",
+    "name": "Muoi Bien",
+    "oldAddress": "16.047783, 108.249782",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7043123585",
+    "name": "Bamboo Cottages",
+    "oldAddress": "10.307458, 103.864481",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7088117187",
+    "name": "Cây Sung",
+    "oldAddress": "16.073127, 108.244747",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7112048385",
+    "name": "Tuan's Vietnamese Cuisine",
+    "oldAddress": "12.233350, 109.196461",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7123826687",
+    "name": "BenOnTrack Viewpoint",
+    "oldAddress": "13.894020, 109.293240",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7130126788",
+    "name": "Saint-Hardy (Madonna Rock)",
+    "oldAddress": "12.170729, 109.313331",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7142747685",
+    "name": "Bai Om",
+    "oldAddress": "13.413096, 109.299824",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7144614985",
+    "name": "Bien Cat",
+    "oldAddress": "12.256906, 109.197315",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7158211754",
+    "name": "Pine Garden",
+    "oldAddress": "15.908135, 108.349195",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7176665785",
+    "name": "Nhà Hàng Chez Dugong",
+    "oldAddress": "10.053753, 104.034898",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7248892885",
+    "name": "Emerald bay & spa",
+    "oldAddress": "12.235692, 109.196502",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7257912485",
+    "name": "Nhà Hàng",
+    "oldAddress": "12.280186, 109.202214",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7294191186",
+    "name": "Highlands Coffee",
+    "oldAddress": "12.233750, 109.197159",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7365658899",
+    "name": "La Sirena",
+    "oldAddress": "10.343624, 107.095012",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7368201817",
+    "name": "Ibis Styles",
+    "oldAddress": "10.336365, 107.090253",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7368201857",
+    "name": "Lửa Hồng",
+    "oldAddress": "10.336977, 107.090718",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7373925817",
+    "name": "Nhà hàng New Wave",
+    "oldAddress": "10.339852, 107.093502",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7388134198",
+    "name": "Hoa Mai",
+    "oldAddress": "10.330385, 107.088156",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7388387089",
+    "name": "Nhà điều dưỡng người có công",
+    "oldAddress": "10.333098, 107.088926",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7388387185",
+    "name": "Nguyên Vũ 43",
+    "oldAddress": "10.330848, 107.088431",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7388387186",
+    "name": "Nhà nghỉ 43",
+    "oldAddress": "10.330799, 107.088417",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7388387187",
+    "name": "Ánh Hồng",
+    "oldAddress": "10.330763, 107.088405",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7475286885",
+    "name": "Queen 7 Hotel",
+    "oldAddress": "12.231524, 109.197291",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7540666285",
+    "name": "Thạch Kỳ Điếu Tẩu",
+    "oldAddress": "15.204444, 108.922346",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7645040502",
+    "name": "Đá Đen",
+    "oldAddress": "21.437534, 107.977476",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7647344676",
+    "name": "Allezboo Beach Resort & Spa",
+    "oldAddress": "10.939076, 108.189807",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7712584625",
+    "name": "The Code",
+    "oldAddress": "16.095289, 108.251941",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7790246498",
+    "name": "Khăm",
+    "oldAddress": "22.074149, 102.441616",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7899798785",
+    "name": "Cực nam Tổ quốc",
+    "oldAddress": "8.562959, 104.831505",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7968148655",
+    "name": "Hậu Long Sơn",
+    "oldAddress": "23.371371, 105.291714",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7972607480",
+    "name": "Tiên Đầu Lương Tử",
+    "oldAddress": "23.364812, 105.257778",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7972607505",
+    "name": "Hắc Sơn",
+    "oldAddress": "23.268764, 105.231444",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-7983710445",
+    "name": "巴恩山",
+    "oldAddress": "22.872836, 106.320880",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8036452173",
+    "name": "Núi Hà Chú Ha",
+    "oldAddress": "23.257459, 105.124671",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8226951017",
+    "name": "ក្រាំងលាវ (ភូមិ)",
+    "oldAddress": "10.983932, 105.600775",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8247619717",
+    "name": "老木棉",
+    "oldAddress": "22.822039, 106.780608",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8422278717",
+    "name": "Hòn Nước",
+    "oldAddress": "14.248880, 109.193175",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8581608679",
+    "name": "Di tích Cầu Tàu 914",
+    "oldAddress": "8.681698, 106.608940",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-8893170586",
+    "name": "Pisey Café",
+    "oldAddress": "10.959680, 105.072337",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9107994481",
+    "name": "鸳鸯潭",
+    "oldAddress": "21.586344, 107.925251",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9132011117",
+    "name": "Highlands Ca Phe",
+    "oldAddress": "12.258777, 109.197749",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9159845744",
+    "name": "Phu Mu Su Cằng",
+    "oldAddress": "22.768715, 102.517162",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9166788371",
+    "name": "狮子山",
+    "oldAddress": "23.301608, 105.440383",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9412029952",
+    "name": "九龙潭漂流景区",
+    "oldAddress": "21.626528, 107.699345",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9436202017",
+    "name": "Nhà bè Tình Yêu",
+    "oldAddress": "10.369840, 103.929111",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9694344769",
+    "name": "业秀园",
+    "oldAddress": "22.468283, 106.577915",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-9913660555",
+    "name": "Ly Heng Guest House",
+    "oldAddress": "11.066291, 106.146044",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10133138818",
+    "name": "Plage de da nhai",
+    "oldAddress": "17.655376, 106.518813",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528458",
+    "name": "Huân Bình",
+    "oldAddress": "17.374610, 106.726337",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528459",
+    "name": "Hòa Vân",
+    "oldAddress": "17.374489, 106.726480",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528460",
+    "name": "Hương Quê",
+    "oldAddress": "17.374374, 106.726582",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528461",
+    "name": "Kỳ Diệu",
+    "oldAddress": "17.374035, 106.726928",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528462",
+    "name": "Hoài Bão",
+    "oldAddress": "17.374953, 106.726034",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528463",
+    "name": "Cây Bàng",
+    "oldAddress": "17.375138, 106.725853",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528464",
+    "name": "Đồi Gió",
+    "oldAddress": "17.375557, 106.725075",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528465",
+    "name": "Quỳnh Lan",
+    "oldAddress": "17.374789, 106.726194",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10205528467",
+    "name": "Song Ngư",
+    "oldAddress": "17.374160, 106.726214",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10223608917",
+    "name": "snorkeling spot",
+    "oldAddress": "8.732161, 106.618609",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10314394512",
+    "name": "Kyoto Sushi",
+    "oldAddress": "16.066287, 108.246020",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10314394610",
+    "name": "Esco Beach",
+    "oldAddress": "16.065962, 108.246028",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10314394709",
+    "name": "Radisson",
+    "oldAddress": "16.073884, 108.244668",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10585518131",
+    "name": "Hạnh Phúc",
+    "oldAddress": "10.421190, 107.290140",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10635540903",
+    "name": "G. X. Ti Tốp",
+    "oldAddress": "20.859021, 107.080909",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10648062554",
+    "name": "Hải Sản Huy Hoàng Lăng Cô",
+    "oldAddress": "16.249630, 108.075297",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10648062555",
+    "name": "Nhà Hàng Hải Sản Bé Lài Lăng Cô",
+    "oldAddress": "16.249371, 108.075483",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10665124205",
+    "name": "Lotus Home",
+    "oldAddress": "10.220296, 104.072071",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10744549784",
+    "name": "Coconut Street Cafe",
+    "oldAddress": "11.765588, 109.213237",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10758119407",
+    "name": "Pêcheurs",
+    "oldAddress": "13.186656, 109.301068",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10793078957",
+    "name": "Điểm cơ sở A6",
+    "oldAddress": "9.974001, 109.083868",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10821152105",
+    "name": "Hòn Đỉnh Hương",
+    "oldAddress": "20.900491, 107.015961",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10855442410",
+    "name": "NHÀ VIỆT Bánh Mì & Coffee",
+    "oldAddress": "16.065410, 108.244871",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10873054332",
+    "name": "Núi Khang Su Văn",
+    "oldAddress": "22.753505, 103.440150",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10873083305",
+    "name": "Núi Chung Nhía Vũ",
+    "oldAddress": "22.613322, 103.503869",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10988967691",
+    "name": "Bia chủ quyền đảo Đá Tây A",
+    "oldAddress": "8.866486, 112.256431",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-10992348136",
+    "name": "Quán ăn Hải sản Cô Muội",
+    "oldAddress": "10.412042, 106.972820",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11038368905",
+    "name": "Đà Lạt Buffet BBQ",
+    "oldAddress": "12.247799, 109.196107",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11105108805",
+    "name": "Fleur De Lys Hotel Quy Nhon",
+    "oldAddress": "13.771128, 109.236212",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11140223636",
+    "name": "二级观瀑台",
+    "oldAddress": "22.856190, 106.723779",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11140223637",
+    "name": "三级观瀑台",
+    "oldAddress": "22.856261, 106.723330",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11140224953",
+    "name": "六号观景台",
+    "oldAddress": "22.853947, 106.727961",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11140224954",
+    "name": "五号观景台",
+    "oldAddress": "22.854964, 106.726446",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11140224955",
+    "name": "四号观景台",
+    "oldAddress": "22.855284, 106.726226",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040480",
+    "name": "Nhà hàng Hoa Biển Hòn Dấu",
+    "oldAddress": "20.679918, 106.806443",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040481",
+    "name": "Nhà san Hải Sơn",
+    "oldAddress": "20.679652, 106.806834",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040485",
+    "name": "Quán cóc vỉa hè",
+    "oldAddress": "20.694547, 106.798019",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040488",
+    "name": "Nhà Hàng Hồng Bàng",
+    "oldAddress": "20.691513, 106.796266",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040489",
+    "name": "Quán Lá Khu 2",
+    "oldAddress": "20.692513, 106.797217",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040491",
+    "name": "Nhà hàng Biển Đông 1",
+    "oldAddress": "20.686615, 106.794625",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040502",
+    "name": "Khách sạn Biển Nhớ",
+    "oldAddress": "20.689837, 106.795308",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040503",
+    "name": "Nhà nghỉ Song Khôi",
+    "oldAddress": "20.690211, 106.794937",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040504",
+    "name": "Nhà Nghỉ Hải Hà",
+    "oldAddress": "20.690385, 106.795612",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040505",
+    "name": "Nhà Nghỉ 54 Hải Dương",
+    "oldAddress": "20.690354, 106.795517",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040506",
+    "name": "Nhà Nghỉ ĐỨC CƯỜNG",
+    "oldAddress": "20.689020, 106.793857",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040507",
+    "name": "Nhà Nghỉ Hòa Bình",
+    "oldAddress": "20.689061, 106.794449",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040508",
+    "name": "Nhà nghỉ Hồng Hà",
+    "oldAddress": "20.689088, 106.794583",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11332040510",
+    "name": "Nhà Hàng Phú Hương",
+    "oldAddress": "20.687905, 106.794319",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11345713169",
+    "name": "Thiên Minh Lữ quán",
+    "oldAddress": "12.229548, 109.198125",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11353713058",
+    "name": "Núi Chùa Hang",
+    "oldAddress": "10.140109, 104.644536",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11353713061",
+    "name": "Núi Bà Tài",
+    "oldAddress": "10.171667, 104.601878",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11358233675",
+    "name": "两条半鱼庄",
+    "oldAddress": "22.508072, 103.972399",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11377558248",
+    "name": "Pho nhat",
+    "oldAddress": "12.288309, 109.204638",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11383252465",
+    "name": "Leo Arabica",
+    "oldAddress": "12.295873, 109.214443",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11387521567",
+    "name": "Cemetery for Medical Celebrities",
+    "oldAddress": "13.724367, 109.216881",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11425582714",
+    "name": "Sunset",
+    "oldAddress": "10.936236, 108.185122",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11443521788",
+    "name": "老山支前参战陈列馆",
+    "oldAddress": "22.926649, 104.802222",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11485704954",
+    "name": "Nhà hàng Hiệu Chi",
+    "oldAddress": "20.706475, 106.792716",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509196997",
+    "name": "Nhà Nghỉ Ánh Quang",
+    "oldAddress": "20.711685, 106.796437",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509196998",
+    "name": "Nhà Nghỉ Tuấn Long",
+    "oldAddress": "20.711607, 106.796414",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509196999",
+    "name": "Nhà Nghỉ Phúc Thái Lợi",
+    "oldAddress": "20.711329, 106.796300",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509197000",
+    "name": "Nhà Nghỉ Giang Bình",
+    "oldAddress": "20.711523, 106.796377",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509197001",
+    "name": "Nhà Nghỉ Thanh Lịch",
+    "oldAddress": "20.711416, 106.796339",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509197002",
+    "name": "Nhà Hàng Phương Nam",
+    "oldAddress": "20.713246, 106.797517",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11509197003",
+    "name": "Nhà Hàng Anh Dũng",
+    "oldAddress": "20.713701, 106.797783",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11564228977",
+    "name": "KFC",
+    "oldAddress": "12.272220, 109.203719",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11613570997",
+    "name": "Aaron Hotel in Nha Trang",
+    "oldAddress": "12.233679, 109.196563",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11625311033",
+    "name": "Núi Pờ Ma Lung",
+    "oldAddress": "22.626955, 103.485873",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11663253395",
+    "name": "Café Restaurant",
+    "oldAddress": "16.447275, 107.806750",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11670580470",
+    "name": "Long Vi Hotel",
+    "oldAddress": "10.545535, 108.956199",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11670602269",
+    "name": "Sea La Vie Inspiring Phu Quy",
+    "oldAddress": "10.553383, 108.944027",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11690319259",
+    "name": "Nhà Mình Homestay",
+    "oldAddress": "15.186054, 108.893340",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11742904069",
+    "name": "Tuans",
+    "oldAddress": "12.233758, 109.196709",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11781567847",
+    "name": "Núi Phu Đen Đin",
+    "oldAddress": "18.941042, 104.557249",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11782335861",
+    "name": "Italian Bistro",
+    "oldAddress": "12.248594, 109.194923",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11834067669",
+    "name": "Gió lộng coffee",
+    "oldAddress": "10.403455, 106.965886",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11834068769",
+    "name": "Gió lộng coffee",
+    "oldAddress": "10.405522, 106.965768",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11849971235",
+    "name": "Quán Thống Đen - Chòi ẩm thực ngoài biển",
+    "oldAddress": "10.377305, 103.852482",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-11984986520",
+    "name": "越聚小镇",
+    "oldAddress": "22.508493, 103.960824",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12011701244",
+    "name": "Donla coffe and restaurant",
+    "oldAddress": "14.706331, 107.550705",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12014040535",
+    "name": "Miss Bamboo Buffet",
+    "oldAddress": "12.230275, 109.198140",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12104269169",
+    "name": "将军岭",
+    "oldAddress": "22.859864, 106.721749",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12104269170",
+    "name": "仙姑峰",
+    "oldAddress": "22.859276, 106.725268",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12104269171",
+    "name": "天空之戒",
+    "oldAddress": "22.860240, 106.720687",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12104285788",
+    "name": "观月台",
+    "oldAddress": "22.859210, 106.721477",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12105535245",
+    "name": "一号观景台",
+    "oldAddress": "22.856652, 106.725044",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12105554156",
+    "name": "三号观景台",
+    "oldAddress": "22.855592, 106.726151",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12105554157",
+    "name": "二号观景台",
+    "oldAddress": "22.855986, 106.726089",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12140323602",
+    "name": "voco - Ma Belle Danang",
+    "oldAddress": "16.074217, 108.244652",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12167891417",
+    "name": "Arrive Apartment",
+    "oldAddress": "16.062187, 108.245457",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12167891418",
+    "name": "An House",
+    "oldAddress": "16.061901, 108.245201",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12167891419",
+    "name": "K House",
+    "oldAddress": "16.061560, 108.245259",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12167891421",
+    "name": "Galina",
+    "oldAddress": "16.059700, 108.246253",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12167891422",
+    "name": "T20",
+    "oldAddress": "16.058830, 108.246467",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12168408860",
+    "name": "Caribow",
+    "oldAddress": "16.055159, 108.247638",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12168408861",
+    "name": "Herbal Pizza",
+    "oldAddress": "16.054759, 108.247719",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12168408864",
+    "name": "Pasta House",
+    "oldAddress": "16.053095, 108.248132",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12168408866",
+    "name": "Lang Ghe Bien",
+    "oldAddress": "16.052389, 108.247930",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12169494670",
+    "name": "河口星光酒店",
+    "oldAddress": "22.509708, 103.959152",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12170223347",
+    "name": "Mad Platter",
+    "oldAddress": "16.066505, 108.246014",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12170223348",
+    "name": "Otxanh Ocean",
+    "oldAddress": "16.066719, 108.246009",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12170223349",
+    "name": "4U Restaurant",
+    "oldAddress": "16.067086, 108.246000",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12170223350",
+    "name": "For You Steakhouse and Seafood",
+    "oldAddress": "16.067361, 108.245993",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12171117110",
+    "name": "Mangata",
+    "oldAddress": "16.078865, 108.245795",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12171117112",
+    "name": "Sands",
+    "oldAddress": "16.085997, 108.248161",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12171117113",
+    "name": "Grand Gold",
+    "oldAddress": "16.093832, 108.251435",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361113",
+    "name": "Oliver",
+    "oldAddress": "12.228605, 109.199135",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361116",
+    "name": "Juno",
+    "oldAddress": "12.225644, 109.200627",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361117",
+    "name": "Masova",
+    "oldAddress": "12.225723, 109.200592",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361118",
+    "name": "Manchester",
+    "oldAddress": "12.227781, 109.199626",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361119",
+    "name": "Rembrandt",
+    "oldAddress": "12.233678, 109.196984",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361121",
+    "name": "Sea Pearl",
+    "oldAddress": "12.227082, 109.199934",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361122",
+    "name": "The Coffee House",
+    "oldAddress": "12.240983, 109.195969",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361123",
+    "name": "Oriental Nha",
+    "oldAddress": "12.228351, 109.199241",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361124",
+    "name": "Lammy",
+    "oldAddress": "12.228486, 109.199177",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361125",
+    "name": "Blue Pearl",
+    "oldAddress": "12.229315, 109.198733",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361126",
+    "name": "BaLaBaLa Restaurant",
+    "oldAddress": "12.236186, 109.196829",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361127",
+    "name": "Hyatt Regency",
+    "oldAddress": "12.240993, 109.195629",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361128",
+    "name": "Vinpearl Beachfront",
+    "oldAddress": "12.233358, 109.197249",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361130",
+    "name": "Alana",
+    "oldAddress": "12.233307, 109.196744",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12189361136",
+    "name": "Merpearl Beach",
+    "oldAddress": "12.229921, 109.198591",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12313206801",
+    "name": "Cosian Bay Phu Quoc Resort",
+    "oldAddress": "10.239470, 104.078133",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12320266039",
+    "name": "Thanh Lan",
+    "oldAddress": "14.650306, 109.064821",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12336780888",
+    "name": "Sen Vang Resort",
+    "oldAddress": "18.977328, 105.616968",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12372814701",
+    "name": "Bé Ni 2",
+    "oldAddress": "16.066791, 108.244952",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12373856497",
+    "name": "Nhà hàng Kỳ Co",
+    "oldAddress": "13.851741, 109.291226",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12382639867",
+    "name": "Nhà tưởng niệm liệt sĩ Đoàn tàu không số cảng Vũng Rô",
+    "oldAddress": "12.876777, 109.422056",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12400062555",
+    "name": "Hotel Hoang Yen",
+    "oldAddress": "15.438914, 108.697022",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12429380097",
+    "name": "Highlands Coffee",
+    "oldAddress": "12.239273, 109.195188",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12441407001",
+    "name": "Domino's Pizza",
+    "oldAddress": "12.247783, 109.195581",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12452661001",
+    "name": "KOKORO",
+    "oldAddress": "12.276488, 109.200916",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12464386601",
+    "name": "Rùa Beach Coffee & Bar Restaurant",
+    "oldAddress": "15.915686, 108.337374",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12480444201",
+    "name": "Bird watching",
+    "oldAddress": "10.481031, 104.525064",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12483905101",
+    "name": "Окопы времён войны.",
+    "oldAddress": "10.517995, 108.963644",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12483918301",
+    "name": "BBQ Bai Can.",
+    "oldAddress": "10.528757, 108.957142",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12550891201",
+    "name": "Le Soleil",
+    "oldAddress": "12.237838, 109.196195",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12567311892",
+    "name": "Black Gold",
+    "oldAddress": "8.684445, 106.611842",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12591828101",
+    "name": "Quán Chay Tịnh Liên",
+    "oldAddress": "12.265083, 109.199610",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12594547601",
+    "name": "Vegetarian food",
+    "oldAddress": "12.265169, 109.199609",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12608819101",
+    "name": "Sea coffee",
+    "oldAddress": "12.291562, 109.207706",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12617709801",
+    "name": "Homestay Nhà Muội",
+    "oldAddress": "13.764417, 109.224325",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12617745001",
+    "name": "Flower",
+    "oldAddress": "13.761120, 109.220682",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12619926532",
+    "name": "Hiếu Sang 68",
+    "oldAddress": "10.012443, 105.070618",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12622197901",
+    "name": "Khanh Nhung",
+    "oldAddress": "12.231506, 109.197261",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12622950175",
+    "name": "Richen",
+    "oldAddress": "9.798911, 104.631083",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12622955889",
+    "name": "Vân Tiến",
+    "oldAddress": "9.798873, 104.630433",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12622963070",
+    "name": "Thùy Dương",
+    "oldAddress": "9.799365, 104.629367",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12622976772",
+    "name": "Coffee the bike",
+    "oldAddress": "9.799426, 104.628292",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12625597218",
+    "name": "Ngọc Nhi",
+    "oldAddress": "9.798478, 104.631183",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12647043301",
+    "name": "cà phê võng TIN",
+    "oldAddress": "11.579624, 109.130558",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12712334201",
+    "name": "Quán Sinh Dôi - bánh xéo mực",
+    "oldAddress": "13.766548, 109.291313",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12733455142",
+    "name": "Non Nuoc",
+    "oldAddress": "16.007566, 108.267389",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12736464457",
+    "name": "Tuy Hoa City",
+    "oldAddress": "13.096912, 109.322201",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12818429487",
+    "name": "Biển vô cực",
+    "oldAddress": "20.553121, 106.600653",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12828171057",
+    "name": "White House",
+    "oldAddress": "16.062590, 108.245228",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575017",
+    "name": "Luc Thien Mon",
+    "oldAddress": "16.056385, 108.246140",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575019",
+    "name": "Lang Ca",
+    "oldAddress": "16.056503, 108.246500",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575020",
+    "name": "43 Town",
+    "oldAddress": "16.056157, 108.246799",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575022",
+    "name": "My Khe 2",
+    "oldAddress": "16.057294, 108.246205",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575023",
+    "name": "Cua Do",
+    "oldAddress": "16.057614, 108.246714",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575024",
+    "name": "My Khe",
+    "oldAddress": "16.060384, 108.245846",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12830575025",
+    "name": "Yon Kot",
+    "oldAddress": "16.062054, 108.245483",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12843891478",
+    "name": "The Light",
+    "oldAddress": "16.048818, 108.248403",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12848915702",
+    "name": "The Thon",
+    "oldAddress": "13.980919, 109.247885",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12853200234",
+    "name": "Ocean Terrace",
+    "oldAddress": "16.058016, 108.246630",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12857894329",
+    "name": "Rin Rin",
+    "oldAddress": "16.059434, 108.245504",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12857894331",
+    "name": "My Hanh Seafood",
+    "oldAddress": "16.065317, 108.246041",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787922",
+    "name": "Seven Sea",
+    "oldAddress": "16.075271, 108.244810",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787931",
+    "name": "Mandila Beach",
+    "oldAddress": "16.067470, 108.244903",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787932",
+    "name": "Chicland",
+    "oldAddress": "16.068029, 108.244886",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787933",
+    "name": "Nalod",
+    "oldAddress": "16.071977, 108.244794",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787934",
+    "name": "Le’Garden",
+    "oldAddress": "16.074470, 108.244602",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787936",
+    "name": "Haechi",
+    "oldAddress": "16.079321, 108.245995",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787939",
+    "name": "Phuoc My",
+    "oldAddress": "16.075964, 108.244903",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787940",
+    "name": "Awaken",
+    "oldAddress": "16.075739, 108.244596",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12860787941",
+    "name": "Seavitel",
+    "oldAddress": "16.075006, 108.244768",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12925128659",
+    "name": "Haidilao Hot Pot",
+    "oldAddress": "12.248283, 109.196013",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12982901627",
+    "name": "Nhà Hàng Khách Sạn Mỹ Khê",
+    "oldAddress": "15.190809, 108.894407",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-12992438016",
+    "name": "Nazare",
+    "oldAddress": "16.065536, 108.245986",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13033624864",
+    "name": "观瀑稻田咖啡时光集",
+    "oldAddress": "22.855564, 106.725421",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13033717498",
+    "name": "边寨美食馆",
+    "oldAddress": "22.855208, 106.729396",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13097094296",
+    "name": "Ixora Ho Tram By Fusion",
+    "oldAddress": "10.488242, 107.457632",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13097100002",
+    "name": "Happy Stay Resort",
+    "oldAddress": "10.535467, 107.536959",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13182720401",
+    "name": "Amore Garden",
+    "oldAddress": "12.250827, 109.194541",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13183662296",
+    "name": "Sky lounge",
+    "oldAddress": "12.248119, 109.195125",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13188663101",
+    "name": "Regalia hotel",
+    "oldAddress": "12.226639, 109.200108",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13357180828",
+    "name": "天宝大酒店",
+    "oldAddress": "22.509054, 103.960075",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13357234308",
+    "name": "吉庆大酒店",
+    "oldAddress": "22.508364, 103.961118",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13369410556",
+    "name": "边寨大酒店",
+    "oldAddress": "22.855160, 106.729255",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13376524270",
+    "name": "Bún Chả Hà Nội",
+    "oldAddress": "12.239948, 109.195074",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13399378683",
+    "name": "Nice Coffee",
+    "oldAddress": "11.075602, 106.171330",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13413392566",
+    "name": "Ca Phe Win (Cafe Win)",
+    "oldAddress": "8.674953, 106.599449",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13414677712",
+    "name": "Bar 200",
+    "oldAddress": "8.679674, 106.603134",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13418177101",
+    "name": "Great street coffee",
+    "oldAddress": "16.087060, 108.248453",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13420414198",
+    "name": "Viewpoint Mũi Chim Chim",
+    "oldAddress": "8.691599, 106.651808",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13420733801",
+    "name": "Seafood King",
+    "oldAddress": "16.086559, 108.248277",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13420734501",
+    "name": "Haizo",
+    "oldAddress": "16.087428, 108.247638",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13423570318",
+    "name": "The Lounge",
+    "oldAddress": "16.072552, 108.244790",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13423570578",
+    "name": "Highlands",
+    "oldAddress": "16.072795, 108.244778",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13441772704",
+    "name": "McDonald's",
+    "oldAddress": "10.339193, 107.091870",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13441772901",
+    "name": "Holy Beans",
+    "oldAddress": "10.323898, 107.084504",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13442684301",
+    "name": "Highlands Coffee",
+    "oldAddress": "10.332092, 107.089035",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13455574101",
+    "name": "Que Toi",
+    "oldAddress": "13.466440, 109.228238",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13467982359",
+    "name": "Oasis Home",
+    "oldAddress": "12.235140, 109.196722",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13476332475",
+    "name": "Big Tree Bistro",
+    "oldAddress": "13.685898, 109.231329",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13505854889",
+    "name": "1968",
+    "oldAddress": "12.254871, 109.196048",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13516003522",
+    "name": "Nắng Coffee",
+    "oldAddress": "20.983393, 107.242528",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13516003551",
+    "name": "Núi Voi",
+    "oldAddress": "20.983486, 107.244047",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13516003832",
+    "name": "Nhà Hàng Ngọc Trường",
+    "oldAddress": "20.983099, 107.242500",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13516003889",
+    "name": "Coffee Sun",
+    "oldAddress": "20.983541, 107.242650",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13516003942",
+    "name": "Núi Sư Tử",
+    "oldAddress": "20.982573, 107.244281",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13518456402",
+    "name": "Khu nghỉ dưỡng Hòn Sơn Ecohouse",
+    "oldAddress": "9.801032, 104.653344",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13566332701",
+    "name": "Hang Heo",
+    "oldAddress": "12.329430, 109.210192",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13586263202",
+    "name": "左辅山",
+    "oldAddress": "21.975790, 106.713378",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13587412403",
+    "name": "CƠM THÓC",
+    "oldAddress": "13.769645, 109.231159",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13608703047",
+    "name": "Ciela",
+    "oldAddress": "16.074297, 108.244630",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13624732330",
+    "name": "口岸餐厅",
+    "oldAddress": "22.818174, 106.822500",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13657735001",
+    "name": "Sunrise viewpoint",
+    "oldAddress": "10.927709, 108.295446",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13658715879",
+    "name": "Coco Beach House",
+    "oldAddress": "10.038894, 104.031693",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13658715880",
+    "name": "Draft Beer Bai Khem",
+    "oldAddress": "10.036423, 104.030681",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13676323505",
+    "name": "PH Rooftop Bar & Lounge",
+    "oldAddress": "10.018099, 104.015265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13714108127",
+    "name": "醒木餐厅",
+    "oldAddress": "21.538891, 107.962282",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13714108133",
+    "name": "醒木咖啡馆",
+    "oldAddress": "21.538899, 107.962071",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13734330001",
+    "name": "Navada",
+    "oldAddress": "12.275958, 109.201918",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13734336001",
+    "name": "Highlands Coffee",
+    "oldAddress": "12.276522, 109.201960",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13737197201",
+    "name": "Thung Chai",
+    "oldAddress": "15.908202, 108.348915",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13800462101",
+    "name": "Buddha",
+    "oldAddress": "12.224792, 109.244303",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13811818402",
+    "name": "Tuan anh",
+    "oldAddress": "12.226212, 109.199840",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13816848483",
+    "name": "Phở Thìn Hà Nội",
+    "oldAddress": "12.247925, 109.195304",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13816848484",
+    "name": "The Coffee House (Việt Nam)",
+    "oldAddress": "12.247843, 109.194941",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13825065401",
+    "name": "Nhà Hàng Nga",
+    "oldAddress": "12.278702, 109.202227",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13834536836",
+    "name": "Comodo",
+    "oldAddress": "12.231043, 109.198048",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13834536838",
+    "name": "Thanh binh",
+    "oldAddress": "12.231683, 109.197909",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13843662201",
+    "name": "Hoang ha",
+    "oldAddress": "14.649210, 109.064336",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13845438496",
+    "name": "龙门山",
+    "oldAddress": "23.149263, 105.571551",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13845438497",
+    "name": "马弄",
+    "oldAddress": "23.138563, 105.567741",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13845438498",
+    "name": "弄红山",
+    "oldAddress": "23.072721, 105.708213",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13883697868",
+    "name": "凤孵蛋",
+    "oldAddress": "21.930830, 107.053551",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13883697869",
+    "name": "母猫山",
+    "oldAddress": "21.927461, 107.053777",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13883697876",
+    "name": "岽峙",
+    "oldAddress": "21.903792, 107.059138",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13897125817",
+    "name": "Mixue",
+    "oldAddress": "12.239611, 109.196440",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13904911221",
+    "name": "扣黎",
+    "oldAddress": "21.752260, 107.172323",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13904911222",
+    "name": "扣班山",
+    "oldAddress": "21.755987, 107.161096",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13904911223",
+    "name": "叫比",
+    "oldAddress": "21.757519, 107.159845",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13904911224",
+    "name": "马鞍山",
+    "oldAddress": "21.804724, 107.094291",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13908931101",
+    "name": "DTX Hotel Nha Trang",
+    "oldAddress": "12.234907, 109.196394",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13958363785",
+    "name": "Diamond Bay Hotel",
+    "oldAddress": "12.248346, 109.196071",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13958363786",
+    "name": "Starbucks",
+    "oldAddress": "12.247779, 109.196150",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13971602078",
+    "name": "Coffee Maker Roastery",
+    "oldAddress": "12.277929, 109.200844",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13979166286",
+    "name": "Starbucks",
+    "oldAddress": "12.247852, 109.195248",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13979166287",
+    "name": "McDonald's",
+    "oldAddress": "12.247865, 109.195029",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-13994183870",
+    "name": "Cafe Start to mountain",
+    "oldAddress": "12.291853, 109.207123",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14028555101",
+    "name": "AN THOI SEAFOOD",
+    "oldAddress": "16.051344, 108.248047",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14060594688",
+    "name": "Leon Homestay",
+    "oldAddress": "16.099162, 108.253936",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14068778545",
+    "name": "HIGHLANDS COFFEE",
+    "oldAddress": "16.061202, 108.246189",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14068778547",
+    "name": "Nesta Celia Danang Hotel",
+    "oldAddress": "16.061155, 108.246014",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14074599201",
+    "name": "Cá Chuồn Space",
+    "oldAddress": "16.102427, 108.284403",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14098330201",
+    "name": "Кофейня Katinat",
+    "oldAddress": "13.763368, 109.223467",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14110347668",
+    "name": "奔别",
+    "oldAddress": "21.615918, 107.391077",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14110347670",
+    "name": "渠其",
+    "oldAddress": "21.633801, 107.404504",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14110347671",
+    "name": "马梅山",
+    "oldAddress": "21.643618, 107.398077",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14110347672",
+    "name": "叫棉",
+    "oldAddress": "21.642910, 107.381985",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14110347673",
+    "name": "枯棒",
+    "oldAddress": "21.641490, 107.363308",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14255055501",
+    "name": "Havelli",
+    "oldAddress": "16.050085, 108.247850",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14264081601",
+    "name": "Phi Nung",
+    "oldAddress": "20.722568, 107.047651",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14264794202",
+    "name": "Forest beach club",
+    "oldAddress": "20.722248, 107.046271",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14272375501",
+    "name": "Tuyen beo",
+    "oldAddress": "20.732954, 107.058938",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14272375601",
+    "name": "trường phát",
+    "oldAddress": "20.733775, 107.059265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14307864326",
+    "name": "Lemongrass Ho Tram",
+    "oldAddress": "10.485888, 107.455968",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14307987997",
+    "name": "Sand Garden Resort",
+    "oldAddress": "10.939470, 108.189279",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14309347580",
+    "name": "The Grand Bistro",
+    "oldAddress": "10.485561, 107.454950",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14309385072",
+    "name": "Ginger Vietnamese Cuisine",
+    "oldAddress": "10.484911, 107.455123",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14309450718",
+    "name": "Coral Café",
+    "oldAddress": "10.485813, 107.455979",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14309456235",
+    "name": "Ju Bao Xuan",
+    "oldAddress": "10.485821, 107.455175",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14309519441",
+    "name": "Churchhill's",
+    "oldAddress": "10.484640, 107.455178",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14333043544",
+    "name": "Ba ba ba",
+    "oldAddress": "12.272026, 109.203847",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-node-14346321817",
+    "name": "Oceania Italian Restaurant",
+    "oldAddress": "12.225016, 109.233456",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-118666391",
+    "name": "Doan 27 Da Nang",
+    "oldAddress": "16.055752, 108.246460",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-149699484",
+    "name": "Công viên Biển Đông",
+    "oldAddress": "16.068174, 108.245865",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-160320840",
+    "name": "White Sand Doclet Resort & Spa",
+    "oldAddress": "12.547031, 109.228813",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-162825701",
+    "name": "Viễn Đông Hotel",
+    "oldAddress": "12.242511, 109.195086",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-163974935",
+    "name": "khách sạn trà cổ",
+    "oldAddress": "21.476885, 108.018571",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-207742945",
+    "name": "Yasaka Saigon Nhatrang",
+    "oldAddress": "12.248732, 109.195771",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-207879141",
+    "name": "Havama hotel Nha Trang",
+    "oldAddress": "12.244351, 109.195747",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-220753348",
+    "name": "Cafe Suối Bên Biển",
+    "oldAddress": "10.350715, 107.066126",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-221906200",
+    "name": "Victory Hotel",
+    "oldAddress": "10.337811, 107.091070",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-222004462",
+    "name": "Công viên Nghinh Phong",
+    "oldAddress": "10.324218, 107.086377",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-231784647",
+    "name": "MIA Resort",
+    "oldAddress": "12.134382, 109.212618",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-235097274",
+    "name": "Công viên Tao Phùng",
+    "oldAddress": "10.324570, 107.085632",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-243516739",
+    "name": "Khách sạn Hòn Đá Bạc",
+    "oldAddress": "9.179085, 104.800496",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-259375905",
+    "name": "Công viên Thỏ Trắng",
+    "oldAddress": "10.352050, 107.100941",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-261042761",
+    "name": "Khách sạn Park Diamond",
+    "oldAddress": "10.925851, 108.114596",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-261042873",
+    "name": "Công viên Đồi Dương",
+    "oldAddress": "10.924527, 108.114605",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-263508390",
+    "name": "Đồi Dương",
+    "oldAddress": "10.924601, 108.113539",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-263508393",
+    "name": "Bình Minh",
+    "oldAddress": "10.925212, 108.114197",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-287728325",
+    "name": "កាស៊ីណូក្រោនបាវិត",
+    "oldAddress": "11.074274, 106.170869",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-385568776",
+    "name": "Luxury Nha Trang Hotel",
+    "oldAddress": "12.246587, 109.195802",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012605",
+    "name": "Titan Casino",
+    "oldAddress": "11.071587, 106.163691",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012611",
+    "name": "Las Vegas Sun",
+    "oldAddress": "11.074087, 106.165761",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012613",
+    "name": "Macau Casino Hotel",
+    "oldAddress": "11.073247, 106.167434",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012617",
+    "name": "Casino VIP",
+    "oldAddress": "11.070613, 106.159714",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012620",
+    "name": "Tan Hoang Bao Casino",
+    "oldAddress": "11.074849, 106.167030",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403012622",
+    "name": "New World Casino Hotel",
+    "oldAddress": "11.073175, 106.166556",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403015661",
+    "name": "Bao Mai Casino",
+    "oldAddress": "11.074500, 106.169936",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403015662",
+    "name": "Emperor Hotel & Casino",
+    "oldAddress": "11.074288, 106.169527",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-403015663",
+    "name": "Roxy Casino",
+    "oldAddress": "11.074228, 106.169670",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-406136497",
+    "name": "Central Park",
+    "oldAddress": "12.229233, 109.199364",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-406214420",
+    "name": "GM Doc Let beach resort & SPA",
+    "oldAddress": "12.514122, 109.236490",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-406214421",
+    "name": "Some Days of Silence Resort & Spa",
+    "oldAddress": "12.566849, 109.232784",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407639008",
+    "name": "Orchid Beach Resort",
+    "oldAddress": "10.876846, 108.058383",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407642938",
+    "name": "Champa Resort & Spa",
+    "oldAddress": "10.867276, 108.053680",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407642947",
+    "name": "Green Organic Villas",
+    "oldAddress": "10.796006, 108.025983",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407645233",
+    "name": "Doisu Resort",
+    "oldAddress": "10.764802, 108.019196",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407645234",
+    "name": "Saigon Suoinhum Resort",
+    "oldAddress": "10.769961, 108.020303",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407645235",
+    "name": "Blue Sailing Resort",
+    "oldAddress": "10.742060, 108.014795",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407645237",
+    "name": "Bel Sea Resort",
+    "oldAddress": "10.749622, 108.015778",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407645238",
+    "name": "Feng Shui Resort",
+    "oldAddress": "10.754566, 108.016808",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407649216",
+    "name": "Peaceful Resort",
+    "oldAddress": "10.717328, 108.001179",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-407691072",
+    "name": "New Wave Hotel",
+    "oldAddress": "10.340919, 107.092139",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-457715568",
+    "name": "Romana Resort & Spa",
+    "oldAddress": "10.932102, 108.162486",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-470204758",
+    "name": "Dessole Beach Resort - Mui Ne",
+    "oldAddress": "10.939479, 108.191265",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-480056722",
+    "name": "Hòn Gà chọi",
+    "oldAddress": "20.890487, 107.026221",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-503726841",
+    "name": "Khách sạn Thành Thành Công",
+    "oldAddress": "12.253212, 109.195411",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-513706270",
+    "name": "Meliá Danang Beach Resort",
+    "oldAddress": "16.001050, 108.269355",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-537358179",
+    "name": "Swandor Hotels & Resorts, Cam Rahn",
+    "oldAddress": "12.038164, 109.213062",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-540450017",
+    "name": "VDB Nha Trang Hotel",
+    "oldAddress": "12.278872, 109.202461",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-554587649",
+    "name": "Công Viên Sanest",
+    "oldAddress": "12.264764, 109.200683",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-557175763",
+    "name": "Công Viên Yến Phi",
+    "oldAddress": "12.254292, 109.195774",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-575041904",
+    "name": "The Grand Ho Tram - Holiday Inn Resort",
+    "oldAddress": "10.485892, 107.456197",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-575252548",
+    "name": "DIC Star",
+    "oldAddress": "10.350981, 107.100251",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-575252550",
+    "name": "Cap Saint Jacques Hotel",
+    "oldAddress": "10.350953, 107.099865",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-575252553",
+    "name": "Spring Hotel",
+    "oldAddress": "10.351881, 107.100023",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-575252555",
+    "name": "Ngọc Hân Hotel",
+    "oldAddress": "10.351729, 107.100436",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-580153454",
+    "name": "Trường Ân",
+    "oldAddress": "10.329548, 107.087686",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-580153455",
+    "name": "Minh Trang",
+    "oldAddress": "10.329577, 107.087605",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-610783625",
+    "name": "Gió Biển",
+    "oldAddress": "21.475973, 108.016549",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-658676427",
+    "name": "Tuana Hotels Cam Ranh Resort",
+    "oldAddress": "12.035241, 109.213792",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-673096992",
+    "name": "Vườn hoa",
+    "oldAddress": "20.949214, 107.083031",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-693903041",
+    "name": "Bao Ninh Beach",
+    "oldAddress": "17.474867, 106.637934",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-736162137",
+    "name": "Oceanward Hotel",
+    "oldAddress": "10.415558, 107.285166",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-736971780",
+    "name": "Bella Vita",
+    "oldAddress": "10.418735, 107.288208",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-739006757",
+    "name": "The Grand Ho Tram - InterContinental",
+    "oldAddress": "10.484648, 107.455067",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-739006766",
+    "name": "Khoi",
+    "oldAddress": "10.485303, 107.455684",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-741436348",
+    "name": "Hoàng Yến Hotel",
+    "oldAddress": "13.754652, 109.217478",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-741785272",
+    "name": "Khách sạn Hải Âu",
+    "oldAddress": "13.756433, 109.218517",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-751029497",
+    "name": "Công viên Nguyễn Đức Thuận",
+    "oldAddress": "8.680738, 106.604008",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-751056510",
+    "name": "Cầu tàu 914",
+    "oldAddress": "8.681038, 106.609252",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-751056562",
+    "name": "Công viên Tôn Đức Thắng",
+    "oldAddress": "8.681772, 106.608182",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-769231647",
+    "name": "Angsana Lăng Cô",
+    "oldAddress": "16.339927, 107.953854",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-776807575",
+    "name": "Lucky Sun hotel",
+    "oldAddress": "12.226027, 109.199845",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-776833749",
+    "name": "Nha Trang Palace Hotel",
+    "oldAddress": "12.249036, 109.195124",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-777256621",
+    "name": "Joy trip",
+    "oldAddress": "12.287834, 109.205148",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-777256623",
+    "name": "Phong Lan Hotel",
+    "oldAddress": "12.288827, 109.205114",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-777256626",
+    "name": "Tràng An Quán",
+    "oldAddress": "12.288625, 109.205092",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-777337282",
+    "name": "Hòn Chồng Retreat Hotel Nha Trang",
+    "oldAddress": "12.275737, 109.201574",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-778460009",
+    "name": "Majestic Premium Hotel",
+    "oldAddress": "12.227220, 109.199376",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-788089581",
+    "name": "Thuỳ Vân",
+    "oldAddress": "10.334269, 107.089709",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-788089614",
+    "name": "Huy Hùng",
+    "oldAddress": "10.337151, 107.090749",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-788644897",
+    "name": "Hoàng Minh",
+    "oldAddress": "10.330475, 107.088053",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-788721492",
+    "name": "Hoa Ti Gôn",
+    "oldAddress": "10.338992, 107.092573",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-788721493",
+    "name": "KDL San Hô Xanh",
+    "oldAddress": "10.338700, 107.092423",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790270862",
+    "name": "Tuyết Mai",
+    "oldAddress": "10.329566, 107.087519",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790270864",
+    "name": "Nhà khách 17 Thuỳ Vân",
+    "oldAddress": "10.330074, 107.087936",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790292886",
+    "name": "Ruby",
+    "oldAddress": "10.333258, 107.088515",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790292889",
+    "name": "La Castle",
+    "oldAddress": "10.333154, 107.087948",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790292893",
+    "name": "Minh Nhân",
+    "oldAddress": "10.331392, 107.087203",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790292894",
+    "name": "Hoàng Nam",
+    "oldAddress": "10.331472, 107.087620",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790292901",
+    "name": "Ocean star hotel",
+    "oldAddress": "10.330972, 107.088280",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-790446300",
+    "name": "Melissa",
+    "oldAddress": "12.225956, 109.200396",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-818877559",
+    "name": "Ca Ty Mui Ne Resort",
+    "oldAddress": "10.937830, 108.189426",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-826481390",
+    "name": "广西全边对讯督办署遗址（法式楼）",
+    "oldAddress": "21.976921, 106.712312",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-826481393",
+    "name": "Hữu Nghị Quan",
+    "oldAddress": "21.976357, 106.712112",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-893021373",
+    "name": "La Sea Esta",
+    "oldAddress": "12.195903, 109.211581",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-895209247",
+    "name": "Công Viên Cần Thạnh",
+    "oldAddress": "10.413370, 106.973771",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-901408258",
+    "name": "Hàng Quyên",
+    "oldAddress": "10.376474, 107.070705",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1004695925",
+    "name": "FLC Luxury Hotel Sầm Sơn",
+    "oldAddress": "19.764018, 105.918500",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1008018178",
+    "name": "Khách sạn Lê Lợi",
+    "oldAddress": "19.733632, 105.899299",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1046098830",
+    "name": "Tropicana",
+    "oldAddress": "12.045745, 109.209750",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1047131307",
+    "name": "Blu Lobster",
+    "oldAddress": "12.049045, 109.207723",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1049948879",
+    "name": "Starbucks Nesta Hotel",
+    "oldAddress": "16.054432, 108.247289",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1050159054",
+    "name": "J-Bay",
+    "oldAddress": "16.062971, 108.245059",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1050159061",
+    "name": "Sala Danang Beach Hotel",
+    "oldAddress": "16.062141, 108.245181",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1108273912",
+    "name": "Công viên",
+    "oldAddress": "9.798887, 104.630721",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1108274659",
+    "name": "Công viên",
+    "oldAddress": "9.800046, 104.652850",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1154537747",
+    "name": "Gió",
+    "oldAddress": "10.290965, 103.902803",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1154537761",
+    "name": "Green Bay",
+    "oldAddress": "10.291506, 103.899983",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1193057654",
+    "name": "Bào Tàng Alexandre Yersin",
+    "oldAddress": "12.250953, 109.196103",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1201583390",
+    "name": "全景观瀑台",
+    "oldAddress": "22.853260, 106.728038",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1226925793",
+    "name": "Milano Coffee",
+    "oldAddress": "12.288261, 109.203788",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1226928509",
+    "name": "Tràng An Coffee",
+    "oldAddress": "12.288532, 109.205048",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1227426874",
+    "name": "May Ngu Sac",
+    "oldAddress": "12.288001, 109.205216",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1227426877",
+    "name": "Goat 29",
+    "oldAddress": "12.288588, 109.204359",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1228867799",
+    "name": "№1 Coffee",
+    "oldAddress": "12.288554, 109.204082",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1258974379",
+    "name": "Grand Tourane",
+    "oldAddress": "12.236480, 109.195821",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1279286824",
+    "name": "Phung Hung Boutique Hotel",
+    "oldAddress": "10.018170, 104.015252",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1279557692",
+    "name": "Grand Signature by M Village",
+    "oldAddress": "16.081176, 108.246862",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1279557693",
+    "name": "Radisson RED Danang",
+    "oldAddress": "16.080905, 108.246755",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1279557694",
+    "name": "Prince Hotel Da Nang",
+    "oldAddress": "16.080655, 108.246646",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1279557695",
+    "name": "Peninsula Hotel Danang",
+    "oldAddress": "16.081628, 108.247038",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1286228645",
+    "name": "VinWonder Cửa Hội",
+    "oldAddress": "18.776467, 105.750907",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1292789195",
+    "name": "滨江国际酒店",
+    "oldAddress": "22.508166, 103.961705",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1301878815",
+    "name": "Noa Pub",
+    "oldAddress": "12.086685, 109.194626",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1301971627",
+    "name": "Villa Restaurant",
+    "oldAddress": "12.085025, 109.195022",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1314405281",
+    "name": "Nha Hang Hai San",
+    "oldAddress": "16.057243, 108.246656",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1314405290",
+    "name": "Nhà hàng Làng Cá",
+    "oldAddress": "16.056606, 108.246716",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1314405293",
+    "name": "Nesta hotel",
+    "oldAddress": "16.054158, 108.246977",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1332410565",
+    "name": "Breeze",
+    "oldAddress": "10.469400, 107.388691",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1349733149",
+    "name": "Công viên giải trí Phú Cường",
+    "oldAddress": "9.964922, 105.093880",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1363787954",
+    "name": "老木棉景区",
+    "oldAddress": "22.816106, 106.785855",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1372897905",
+    "name": "Lucky sun",
+    "oldAddress": "12.225879, 109.199929",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1425923373",
+    "name": "Best Western Premier Marvela",
+    "oldAddress": "12.224934, 109.200777",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1457763759",
+    "name": "天中越大酒店",
+    "oldAddress": "22.827459, 106.769141",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1469438320",
+    "name": "Binh Minh Restaurant",
+    "oldAddress": "15.778257, 108.429769",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1470342867",
+    "name": "Premier Residences Phu Quoc Emerald Bay",
+    "oldAddress": "10.034782, 104.028573",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1484006518",
+    "name": "Wyndham",
+    "oldAddress": "20.699501, 106.780223",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1486236092",
+    "name": "Serene Resort Phu Quoc",
+    "oldAddress": "10.138202, 104.029004",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1508272989",
+    "name": "HK Golden Era (RIVA Vũng Tàu)",
+    "oldAddress": "10.329674, 107.087773",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1513108248",
+    "name": "Shawarma",
+    "oldAddress": "12.240692, 109.196202",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1520883417",
+    "name": "Vườn Tôm Buffet",
+    "oldAddress": "12.229583, 109.198647",
+    "newAddress": ""
+  },
+  {
+    "id": "osm-way-1524706313",
+    "name": "Highlands Coffee",
+    "oldAddress": "12.242554, 109.196277",
+    "newAddress": ""
+  }
+]

@@ -1,8 +1,25 @@
+import PerPerson from "../components/PerPerson";
+import {tripRegistration,tripPhase,tripPhaseLabels} from "../../../shared/tripRegistration.mts";
+import CommunityIcon from "../components/layout/CommunityIcon";
+import PlaceCombobox from '../components/ai/PlaceCombobox';
+import type { RoutePlace } from '../../../shared/groupItinerary.mts';
+import AiItinerary from "../components/AiItinerary";
+import TripCompanionSuggestions from "../components/TripCompanionSuggestions";
+import CommunityHeader from "../components/layout/CommunityHeader";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
+import "../styles/communityLayout.css";
+import TripImagePicker, { tripUploadBody } from "../components/TripImagePicker";
+import { useTripUpdates } from "../hooks/useTripUpdates";
+import { TranslatedImage } from "../components/TranslatedText";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
 import {
   type FormEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useState,
+  useRef,
 } from "react";
 import {
   Link,
@@ -23,7 +40,7 @@ type TripStatus =
 interface TripUser {
   _id: string;
   fullName: string;
-  email: string;
+  email?: string;
   avatarUrl?: string;
 }
 
@@ -32,11 +49,14 @@ interface TripData {
   owner: TripUser;
   title: string;
   destination: string;
+  destinationPlace?: RoutePlace | undefined;
+  confirmDestinationChange?: boolean;
   description: string;
   startDate: string;
   endDate: string;
   budget: number;
   coverImageUrl: string;
+  imageUrls?: string[];
   members: TripUser[];
   status: TripStatus;
   visibility: "private" | "public";
@@ -46,7 +66,14 @@ interface TripData {
   updatedAt: string;
 }
 
+interface SentTripInvitation {
+  _id: string;
+  recipient: { _id: string; fullName: string; avatarUrl?: string } | null;
+  status: "pending";
+}
+
 interface TripResponse {
+  invitationPreview?: boolean;
   success: boolean;
   message?: string;
   trip: TripData;
@@ -55,6 +82,8 @@ interface TripResponse {
 interface EditTripForm {
   title: string;
   destination: string;
+  destinationPlace?: RoutePlace | undefined;
+  confirmDestinationChange?: boolean;
   description: string;
   startDate: string;
   endDate: string;
@@ -106,9 +135,12 @@ type JoinRequestStatus =
   | "none"
   | "pending"
   | "member"
-  | "owner";
+  | "owner"
+  | "accepted"
+  | "rejected";
 
 interface JoinRequestStatusResponse {
+  incomingInvitationId?: string | null;
   success: boolean;
   requestStatus: JoinRequestStatus;
   invitationId: string | null;
@@ -159,13 +191,60 @@ const getCurrentUserId = () => {
   }
 };
 
+// Shared navigation only; trip data and actions remain owned by TripDetailPage.
+function TripDetailShell({ children }: { children: ReactNode }) {
+  const { ui } = useSiteLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
+  let account: { fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch { /* Keep the existing account fallback. */ }
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <div className="community-layout trip-detail-page">
+      <CommunityHeader fullName={fullName}
+        avatar={avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U")}
+        pendingInvitationCount={0} unreadNotificationCount={0}
+        isSideMenuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
+      {menuOpen && (
+        <div className="community-menu-overlay" onClick={() => setMenuOpen(false)}
+          onKeyDown={event => { if (event.key === "Escape") setMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={event => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("\u0110\u00f3ng menu")}
+                onClick={() => setMenuOpen(false)}><span aria-hidden="true">{"\u00d7"}</span></button>
+            </div>
+            <div onClick={event => {
+              if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={getCurrentUserId()} />
+            </div>
+          </section>
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
 function TripDetailPage() {
+  const { ui, t, language } = useSiteLanguage();
   const { tripId } = useParams<{
     tripId: string;
   }>();
+  const tripRevision = useTripUpdates(tripId);
   const navigate = useNavigate();
   const currentUserId = getCurrentUserId();
 
+  const [incomingInvitationId, setIncomingInvitationId] = useState<string | null>(null);
+  const invitationResponseBusy = useRef(false);
+  const [invitationPreview, setInvitationPreview] = useState(false);
+  const [registrationNow,setRegistrationNow]=useState(Date.now());
+  useEffect(()=>{const timer=window.setInterval(()=>setRegistrationNow(Date.now()),1000);return()=>window.clearInterval(timer);},[]);
   const [trip, setTrip] =
     useState<TripData | null>(null);
   const [editForm, setEditForm] =
@@ -174,6 +253,8 @@ function TripDetailPage() {
     useState(true);
   const [isEditing, setIsEditing] =
     useState(false);
+  const [tripImages, setTripImages] = useState<File[]>([]);
+  const [retainedImages, setRetainedImages] = useState<string[]>([]);
   const [isSaving, setIsSaving] =
     useState(false);
   const [isDeleting, setIsDeleting] =
@@ -212,6 +293,110 @@ function TripDetailPage() {
     setIsProcessingJoinRequest,
   ] = useState(false);
 
+  const [memberAction, setMemberAction] = useState<{ memberId: string; leaving: boolean; invitationId?: string } | null>(null);
+  const [isChangingMember, setIsChangingMember] = useState(false);
+  const [memberError, setMemberError] = useState("");
+  const [sentInvitations, setSentInvitations] = useState<SentTripInvitation[]>([]);
+  const [sentLoading, setSentLoading] = useState(false);
+  const [sentError, setSentError] = useState(false);
+  const [sentRefresh, setSentRefresh] = useState(0);
+  useEffect(() => {
+    if (!trip || trip.owner._id !== currentUserId || isInviteMemberOpen) return;
+    let cancelled = false;
+    setSentLoading(true);
+    setSentError(false);
+    axiosClient.get<{ invitations: SentTripInvitation[] }>(`/trip-invitations/trips/${trip._id}/sent`)
+      .then(({ data }) => { if (!cancelled) setSentInvitations(data.invitations); })
+      .catch(() => { if (!cancelled) setSentError(true); })
+      .finally(() => { if (!cancelled) setSentLoading(false); });
+    return () => { cancelled = true; };
+  }, [trip?._id, trip?.owner._id, currentUserId, isInviteMemberOpen, sentRefresh, tripRevision]);
+
+  const [memberMenuId, setMemberMenuId] = useState<string | null>(null);
+  const memberMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!memberMenuId) return;
+    const outside = (event: PointerEvent) => {
+      if (!memberMenuRef.current?.contains(event.target as Node)) setMemberMenuId(null);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        memberMenuRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+        setMemberMenuId(null);
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [memberMenuId]);
+  const memberDialogRef = useRef<HTMLElement>(null);
+  const memberRequestRef = useRef(false);
+
+  useEffect(() => {
+    if (!memberAction) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    memberDialogRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !memberRequestRef.current) setMemberAction(null);
+      if (event.key === "Tab") {
+        const buttons = memberDialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+        if (!buttons?.length) { event.preventDefault(); return; }
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === memberDialogRef.current)) {
+          event.preventDefault(); last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, [memberAction]);
+
+  const confirmMemberAction = async () => {
+    if (!trip || !memberAction || memberRequestRef.current) return;
+    memberRequestRef.current = true;
+    setIsChangingMember(true);
+    setMemberError("");
+    try {
+      if (memberAction.invitationId) {
+        await axiosClient.delete(`/trip-invitations/${memberAction.invitationId}`);
+        setSentInvitations((current) => current.filter((item) => item._id !== memberAction.invitationId));
+        setMemberAction(null);
+        return;
+      }
+      await axiosClient.delete(`/trips/${trip._id}/members/${memberAction.leaving ? "me" : memberAction.memberId}`);
+      setTrip((current) => current ? {
+        ...current,
+        members: current.members.filter((member) => member._id !== memberAction.memberId),
+      } : current);
+      if (memberAction.leaving) {
+        setJoinRequestStatus("none");
+        if (trip.visibility === "private") navigate("/trips", { replace: true });
+      }
+      setMemberAction(null);
+    } catch {
+      if (memberAction.invitationId) {
+        setMemberError(t("tripCancelError"));
+        setSentRefresh((value) => value + 1);
+      } else setMemberError(ui("Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt th\u00e0nh vi\u00ean. Vui l\u00f2ng t\u1ea3i l\u1ea1i chuy\u1ebfn \u0111i v\u00e0 th\u1eed l\u1ea1i."));
+    } finally {
+      memberRequestRef.current = false;
+      setIsChangingMember(false);
+    }
+  };
+
+  const loadedTripId = useRef<string | null>(null);
   const getTrip = useCallback(async () => {
     if (!tripId) {
       setErrorMessage("Mã chuyến đi không hợp lệ");
@@ -220,16 +405,23 @@ function TripDetailPage() {
     }
 
     try {
-      setIsLoading(true);
+      if (loadedTripId.current !== tripId) {
+        setIsLoading(true);
+        setTrip(null);
+        setInvitationPreview(false);
+      }
 
       const response =
         await axiosClient.get<TripResponse>(
           `/trips/${tripId}`
         );
 
+      loadedTripId.current = tripId;
+      setInvitationPreview(response.data.invitationPreview === true);
       setTrip(response.data.trip);
       setErrorMessage("");
     } catch (error: any) {
+      if ([403, 404].includes(error.response?.status)) { loadedTripId.current = null; setTrip(null); }
       setErrorMessage(
         error.response?.data?.message ||
           "Không thể lấy thông tin chuyến đi"
@@ -247,10 +439,11 @@ function TripDetailPage() {
 
   useEffect(() => {
     void getTrip();
-  }, [getTrip]);
+  }, [getTrip, tripRevision]);
 
   const getActivities = useCallback(async () => {
-    if (!tripId) {
+    if (!tripId || trip?._id !== tripId || invitationPreview) {
+      setActivities([]);
       setIsLoadingActivities(false);
       return;
     }
@@ -272,7 +465,7 @@ function TripDetailPage() {
     } finally {
       setIsLoadingActivities(false);
     }
-  }, [tripId]);
+  }, [tripId, trip?._id, invitationPreview]);
 
   useEffect(() => {
     void getActivities();
@@ -293,9 +486,8 @@ function TripDetailPage() {
             `/trip-invitations/trips/${tripId}/join-request`
           );
 
-        setJoinRequestStatus(
-          response.data.requestStatus
-        );
+        setJoinRequestStatus(response.data.requestStatus);
+        setIncomingInvitationId(response.data.incomingInvitationId ?? null);
       } catch (error: any) {
         if (error.response?.status !== 404) {
           setErrorMessage(
@@ -310,7 +502,38 @@ function TripDetailPage() {
 
   useEffect(() => {
     void getJoinRequestStatus();
-  }, [getJoinRequestStatus]);
+  }, [getJoinRequestStatus, tripRevision]);
+
+  const handleRespondToInvitation = async (action: "accept" | "reject") => {
+    if (!incomingInvitationId || invitationResponseBusy.current) return;
+    invitationResponseBusy.current = true;
+    setIsProcessingJoinRequest(true);
+    setErrorMessage("");
+    try {
+      await axiosClient.patch(`/trip-invitations/${incomingInvitationId}/respond`, { action });
+      setIncomingInvitationId(null);
+      if (action === "accept") setJoinRequestStatus("member");
+      await Promise.all([getTrip(), getJoinRequestStatus()]);
+    } catch {
+      setErrorMessage(language === "vi" ? "Kh\u00f4ng th\u1ec3 ph\u1ea3n h\u1ed3i l\u1eddi m\u1eddi. Vui l\u00f2ng th\u1eed l\u1ea1i." : "Unable to respond to the invitation. Please try again.");
+    } finally {
+      invitationResponseBusy.current = false;
+      setIsProcessingJoinRequest(false);
+    }
+  };
+
+  const invitationActions = incomingInvitationId && (
+    <div className="trip-membership-confirm-actions trip-invitation-response-actions">
+      <button type="button" className="trip-membership-button trip-membership-confirm-submit"
+        disabled={isProcessingJoinRequest || !trip || tripRegistration(trip,registrationNow).closed} onClick={() => void handleRespondToInvitation("accept")}>
+        {language === "vi" ? "Ch\u1ea5p nh\u1eadn l\u1eddi m\u1eddi" : "Accept invitation"}
+      </button>
+      <button type="button" className="trip-membership-button"
+        disabled={isProcessingJoinRequest} onClick={() => void handleRespondToInvitation("reject")}>
+        {language === "vi" ? "T\u1eeb ch\u1ed1i l\u1eddi m\u1eddi" : "Decline invitation"}
+      </button>
+    </div>
+  );
 
   const handleSendJoinRequest = async () => {
     if (!trip) {
@@ -349,7 +572,7 @@ function TripDetailPage() {
     }
 
     const isConfirmed = window.confirm(
-      "Bạn có chắc muốn hủy yêu cầu tham gia không?"
+      ui("Bạn có chắc muốn hủy yêu cầu tham gia không?")
     );
 
     if (!isConfirmed) {
@@ -386,9 +609,13 @@ function TripDetailPage() {
       return;
     }
 
+    setTripImages([]);
+    setRetainedImages(trip.imageUrls?.length ? trip.imageUrls : (trip.coverImageUrl ? [trip.coverImageUrl] : []));
     setEditForm({
       title: trip.title,
       destination: trip.destination,
+      destinationPlace: trip.destinationPlace,
+      confirmDestinationChange:false,
       description: trip.description,
       startDate: toDateInputValue(trip.startDate),
       endDate: toDateInputValue(trip.endDate),
@@ -431,7 +658,7 @@ function TripDetailPage() {
 
     if (
       !editForm.title.trim() ||
-      !editForm.destination.trim()
+      !editForm.destinationPlace
     ) {
       setErrorMessage(
         "Tên chuyến đi và điểm đến không được để trống"
@@ -488,10 +715,12 @@ function TripDetailPage() {
       const response =
         await axiosClient.put<TripResponse>(
           `/trips/${trip._id}`,
-          {
+          tripUploadBody({
             title: editForm.title.trim(),
             destination:
               editForm.destination.trim(),
+            destinationPlace: editForm.destinationPlace,
+            confirmDestinationChange: editForm.confirmDestinationChange,
             description:
               editForm.description.trim(),
             startDate: editForm.startDate,
@@ -504,7 +733,7 @@ function TripDetailPage() {
             isLookingForCompanions:
               editForm.isLookingForCompanions,
             maxMembers: parsedMaxMembers,
-          }
+          }, tripImages, retainedImages)
         );
 
       setTrip(response.data.trip);
@@ -529,9 +758,7 @@ function TripDetailPage() {
       return;
     }
 
-    const isConfirmed = window.confirm(
-      "Bạn có chắc chắn muốn xóa chuyến đi này không?"
-    );
+    const isConfirmed = window.confirm(t("cancelTripConfirm"));
 
     if (!isConfirmed) {
       return;
@@ -550,22 +777,10 @@ function TripDetailPage() {
     } catch (error: any) {
       setErrorMessage(
         error.response?.data?.message ||
-          "Không thể xóa chuyến đi"
+          t("cancelTripError")
       );
       setIsDeleting(false);
     }
-  };
-
-  const openCreateActivityForm = () => {
-    if (!trip) return;
-
-    setEditingActivityId(null);
-    setActivityForm({
-      ...emptyActivityForm,
-      activityDate: toDateInputValue(trip.startDate),
-    });
-    setErrorMessage("");
-    setIsActivityFormOpen(true);
   };
 
   const openEditActivityForm = (
@@ -696,7 +911,7 @@ function TripDetailPage() {
   const handleDeleteActivity = async (
     activityId: string
   ) => {
-    if (!window.confirm("Bạn muốn xóa hoạt động này?")) {
+    if (!window.confirm(ui("Bạn muốn xóa hoạt động này?"))) {
       return;
     }
 
@@ -742,45 +957,71 @@ function TripDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="trip-detail-page">
-        <div className="trip-detail-status">
-          Đang tải chuyến đi...
-        </div>
-      </div>
+      <TripDetailShell>
+        <div className="trip-detail-status">{ui("Đang tải chuyến đi...")}        </div>
+      </TripDetailShell>
     );
   }
 
   if (!trip) {
     return (
-      <div className="trip-detail-page">
+      <TripDetailShell>
         <div className="trip-detail-status error">
-          <h2>Không thể mở chuyến đi</h2>
-          <p>{errorMessage}</p>
-          <Link to="/trips">
-            ← Quay lại danh sách
-          </Link>
+          <h2>{ui("Không thể mở chuyến đi")}</h2>
+          <p>{<TranslatedText ui text={errorMessage} />}</p>
+          <Link to="/trips">{ui("← Quay lại danh sách")}          </Link>
           
         </div>
         
-      </div>
+      </TripDetailShell>
+    );
+  }
+
+  if (invitationPreview) {
+    return (
+      <TripDetailShell>
+        <main className="trip-detail-container">
+          <section className="trip-detail-card">
+            <h1><TranslatedText text={trip.title} /></h1>
+            {(trip.imageUrls?.length ? trip.imageUrls : (trip.coverImageUrl ? [trip.coverImageUrl] : [])).map(url => <img key={url} src={url} alt={trip.title} style={{ maxWidth: "100%", maxHeight: 280, objectFit: "cover" }} />)}
+            <p><TranslatedText text={trip.destination} /></p>
+            <p>{formatDate(trip.startDate)} ? {formatDate(trip.endDate)}</p>
+            <p>{formatBudget(trip.budget)}{trip.budget>0&&<PerPerson/>}</p>
+            <p><TranslatedText text={trip.description} /></p>
+            <p>{trip.owner.fullName}</p>
+            {errorMessage && <p role="alert">{errorMessage}</p>}
+            {invitationActions}
+            <Link className="trip-membership-button" to="/trip-invitations">{t("invitations")}</Link>
+          </section>
+        </main>
+      </TripDetailShell>
     );
   }
 
   const isOwner = trip.owner._id === currentUserId;
+  const registration=tripRegistration(trip,registrationNow);
+  const memberCount=new Set([trip.owner._id,...trip.members.map(member=>member._id)]).size;
+  const full=memberCount>=trip.maxMembers;
+  const canRecruit=!registration.closed && !full && trip.isLookingForCompanions;
+  const phaseKey=tripPhase(trip,registrationNow);
+  const phase=tripPhaseLabels[phaseKey];
+  const canChangeMembers = trip.status === "planning" || trip.status === "ongoing";
+  const canManageActivities = isOwner && canChangeMembers;
 
   const totalActivityCost = activities.reduce(
     (total, activity) =>
-      total + (activity.estimatedCost || 0),
+      total + (Number.isFinite(activity.estimatedCost) ? activity.estimatedCost : 0),
     0
   );
 
+  const groupBudget = trip.budget * memberCount;
   const remainingBudget =
-    trip.budget - totalActivityCost;
+    groupBudget - totalActivityCost;
 
   const budgetProgress =
     trip.budget > 0
       ? Math.min(
-          (totalActivityCost / trip.budget) * 100,
+          (totalActivityCost / groupBudget) * 100,
           100
         )
       : 0;
@@ -797,71 +1038,63 @@ function TripDetailPage() {
   }, {});
 
   return (
-    <div className="trip-detail-page">
-      <header className="trip-detail-header">
-        <Link to="/home">Travel Community</Link>
+    <TripDetailShell>
 
-       <button
-  type="button"
-  onClick={() => navigate("/home")}
->
-  Trang chủ
-</button>
-      </header>
 
       <main className="trip-detail-container">
         {message && (
           <div className="trip-detail-alert success">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
         {errorMessage && (
           <div className="trip-detail-alert error">
-            {errorMessage}
+            {<TranslatedText ui text={errorMessage} />}
           </div>
         )}
 
         <section className="trip-detail-hero">
           {trip.coverImageUrl ? (
-            <img
+            <TranslatedImage
               src={trip.coverImageUrl}
               alt={trip.title}
             />
           ) : (
             <div className="trip-detail-cover-placeholder">
-              🗺️
+              <CommunityIcon name="map"/>
             </div>
           )}
 
           <div className="trip-detail-hero-overlay" />
 
           <div className="trip-detail-hero-content">
-            <span className={`detail-status ${trip.status}`}>
-              {statusLabels[trip.status]}
+            <span className={`detail-status ${phaseKey}`}>
+              {<TranslatedText ui text={phase} />}
             </span>
-            <p>📍 {trip.destination}</p>
-            <h1>{trip.title}</h1>
-            <div>
-              📅 {formatDate(trip.startDate)} –{" "}
-              {formatDate(trip.endDate)}
+            <h1><TranslatedText text={trip.title} /></h1>
+            <div className="trip-hero-metadata">
+              <span><CommunityIcon name="pin"/><span><TranslatedText text={trip.destination} /></span></span>
+              <span><CommunityIcon name="calendar"/><span>{formatDate(trip.startDate)} – {formatDate(trip.endDate)}</span></span>
             </div>
           </div>
         </section>
+
+          {trip.imageUrls && trip.imageUrls.length > 1 && <div className="trip-detail-gallery">
+            {trip.imageUrls.map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={trip.title} loading="lazy" style={{ width: 140, height: 100, maxWidth: "100%", objectFit: "cover", borderRadius: 8 }} /></a>)}
+          </div>}
 
         <div className="trip-detail-layout">
           <section className="trip-detail-main">
             <article className="trip-detail-card">
               <div className="trip-detail-card-heading">
-                <h2>Thông tin chuyến đi</h2>
+                <h2>{ui("Tổng quan chuyến đi")}</h2>
 
                 {isOwner && !isEditing && (
                   <button
                     type="button"
-                    onClick={beginEditing}
-                  >
-                    ✏️ Chỉnh sửa
-                  </button>
+                    className="trip-overview-edit" onClick={beginEditing}
+                  ><CommunityIcon name="pencil"/>{ui("Chỉnh sửa")}</button>
                 )}
               </div>
 
@@ -870,9 +1103,8 @@ function TripDetailPage() {
                   className="trip-edit-form"
                   onSubmit={handleSaveTrip}
                 >
-                  <label>
-                    Tên chuyến đi
-                    <input
+                  <TripImagePicker files={tripImages} onFiles={setTripImages} existing={retainedImages} onExisting={setRetainedImages} disabled={isSaving} />
+                  <label>{ui("Tên chuyến đi")}                    <input
                       value={editForm.title}
                       onChange={(event) =>
                         updateFormField(
@@ -883,23 +1115,12 @@ function TripDetailPage() {
                     />
                   </label>
 
-                  <label>
-                    Điểm đến
-                    <input
-                      value={editForm.destination}
-                      onChange={(event) =>
-                        updateFormField(
-                          "destination",
-                          event.target.value
-                        )
-                      }
-                    />
+                  <label>{ui("Điểm đến")}                    <PlaceCombobox base="/trips" kind="destination" value={editForm.destinationPlace} onChange={place=>setEditForm(previous=>previous ? ({...previous,destination:place?.name ?? '',destinationPlace:place,confirmDestinationChange:false}) : previous)}/>
                   </label>
 
+                  {editForm.destinationPlace?.id !== trip.destinationPlace?.id && <label><input type="checkbox" checked={editForm.confirmDestinationChange ?? false} onChange={e=>setEditForm(previous=>previous?{...previous,confirmDestinationChange:e.target.checked}:previous)}/>Tôi xác nhận đổi điểm đến. Lịch trình cũ được giữ lại, cần tạo lại AI theo điểm đến mới.</label>}
                   <div className="trip-edit-row">
-                    <label>
-                      Ngày bắt đầu
-                      <input
+                    <label>{ui("Ngày bắt đầu")}                      <input
                         type="date"
                         value={editForm.startDate}
                         onChange={(event) =>
@@ -911,9 +1132,7 @@ function TripDetailPage() {
                       />
                     </label>
 
-                    <label>
-                      Ngày kết thúc
-                      <input
+                    <label>{ui("Ngày kết thúc")}                      <input
                         type="date"
                         min={editForm.startDate}
                         value={editForm.endDate}
@@ -928,9 +1147,7 @@ function TripDetailPage() {
                   </div>
 
                   <div className="trip-edit-row">
-                    <label>
-                      Ngân sách
-                      <input
+                    <label>{ui("Chi phí dự kiến mỗi người")}                      <input
                         type="number"
                         min="0"
                         step="1000"
@@ -944,9 +1161,7 @@ function TripDetailPage() {
                       />
                     </label>
 
-                    <label>
-                      Trạng thái
-                      <select
+                    <label>{ui("Trạng thái")}                      <select
                         value={editForm.status}
                         onChange={(event) =>
                           updateFormField(
@@ -958,7 +1173,7 @@ function TripDetailPage() {
                         {Object.entries(statusLabels).map(
                           ([value, label]) => (
                             <option key={value} value={value}>
-                              {label}
+                              {<TranslatedText ui text={label} />}
                             </option>
                           )
                         )}
@@ -967,9 +1182,7 @@ function TripDetailPage() {
                   </div>
 
                   <div className="trip-edit-row">
-                    <label>
-                      Quyền hiển thị
-                      <select
+                    <label>{ui("Quyền hiển thị")}                      <select
                         value={editForm.visibility}
                         onChange={(event) => {
                           const nextVisibility =
@@ -994,18 +1207,12 @@ function TripDetailPage() {
                           );
                         }}
                       >
-                        <option value="private">
-                          🔒 Riêng tư
-                        </option>
-                        <option value="public">
-                          🌍 Công khai
-                        </option>
+                        <option value="private">{ui("Riêng tư")}                        </option>
+                        <option value="public">{ui("Công khai")}                        </option>
                       </select>
                     </label>
 
-                    <label>
-                      Số người tối đa
-                      <input
+                    <label>{ui("Số người tối đa")}                      <input
                         type="number"
                         min="2"
                         max="100"
@@ -1037,22 +1244,15 @@ function TripDetailPage() {
                       }
                     />
 
-                    <span>
-                      Đang tìm thêm bạn đồng hành
-                    </span>
+                    <span>{ui("Đang tìm thêm bạn đồng hành")}                    </span>
                   </label>
 
                   {editForm.visibility ===
                     "private" && (
-                    <small className="trip-edit-help">
-                      Chọn Công khai để bật chức năng tìm
-                      bạn đồng hành.
-                    </small>
+                    <small className="trip-edit-help">{ui("Chọn Công khai để bật chức năng tìm bạn đồng hành.")}                    </small>
                   )}
 
-                  <label>
-                    Mô tả
-                    <textarea
+                  <label>{ui("Mô tả")}                    <textarea
                       rows={5}
                       maxLength={1000}
                       value={editForm.description}
@@ -1073,9 +1273,7 @@ function TripDetailPage() {
                         setIsEditing(false);
                         setErrorMessage("");
                       }}
-                    >
-                      Hủy
-                    </button>
+                    >{ui("Hủy")}                    </button>
 
                     <button
                       className="save-trip-button"
@@ -1083,57 +1281,56 @@ function TripDetailPage() {
                       disabled={isSaving}
                     >
                       {isSaving
-                        ? "Đang lưu..."
-                        : "Lưu thay đổi"}
+                        ? ui("Đang lưu...")
+                        : ui("Lưu thay đổi")}
                     </button>
                   </div>
                 </form>
               ) : (
                 <>
                   <p className="trip-detail-description">
-                    {trip.description ||
-                      "Chuyến đi này chưa có mô tả."}
+                    {<TranslatedText ui text={trip.description ||
+                      "Chuyến đi này chưa có mô tả."} />}
                   </p>
                   <div className="trip-detail-facts">
                     <div>
-                      <span>Ngày bắt đầu</span>
+                      <span>{ui("Ngày bắt đầu")}</span>
                       <strong>
                         {formatDate(trip.startDate)}
                       </strong>
                     </div>
                     <div>
-                      <span>Ngày kết thúc</span>
+                      <span>{ui("Ngày kết thúc")}</span>
                       <strong>
                         {formatDate(trip.endDate)}
                       </strong>
                     </div>
                     <div>
-                      <span>Ngân sách dự kiến</span>
+                      <span>{ui("Chi phí dự kiến")}</span>
                       <strong>
-                        {formatBudget(trip.budget)}
+                        {formatBudget(trip.budget)}{trip.budget>0&&<PerPerson/>}
                       </strong>
                     </div>
                     <div>
-                      <span>Số thành viên</span>
+                      <span>{ui("Số thành viên")}</span>
                       <strong>
-                        {trip.members.length + 1}/
-                        {trip.maxMembers} người
-                      </strong>
+                        {memberCount}/
+                        {trip.maxMembers} {ui("người")}                      </strong>
                     </div>
                     <div>
-                      <span>Quyền hiển thị</span>
+                      <span>{ui("Quyền hiển thị")}</span>
                       <strong>
                         {trip.visibility === "public"
-                          ? "🌍 Công khai"
-                          : "🔒 Riêng tư"}
+                          ? ui("Công khai")
+                          : ui("Riêng tư")}
                       </strong>
                     </div>
                     <div>
-                      <span>Tìm bạn đồng hành</span>
+                      <span>{ui("Tìm bạn đồng hành")}</span>
                       <strong>
-                        {trip.isLookingForCompanions
-                          ? "Đang tìm thành viên"
-                          : "Đã tắt"}
+                        {canRecruit
+                          ? ui("Đang tìm thành viên")
+                          : ui(full ? "Đã đủ thành viên" : registration.closed ? "Đã đóng đăng ký" : "Đã tắt")}
                       </strong>
                     </div>
                   </div>
@@ -1144,31 +1341,28 @@ function TripDetailPage() {
             <article className="trip-detail-card trip-budget-card">
               <div className="trip-detail-card-heading">
                 <div>
-                  <h2>Chi phí chuyến đi</h2>
-                  <p>
-                    Tổng hợp từ các hoạt động trong lịch
-                    trình.
-                  </p>
+                  <h2>{ui("Chi phí chuyến đi")}</h2>
+                  <p>{ui("Tổng hợp từ các hoạt động trong lịch trình.")}                  </p>
                 </div>
               </div>
 
               <div className="trip-budget-summary">
                 <div>
-                  <span>Ngân sách</span>
+                  <span>{ui("Ngân sách nhóm")}</span>
                   <strong>
-                    {formatBudget(trip.budget)}
+                    {formatBudget(groupBudget)}
                   </strong>
                 </div>
 
                 <div>
-                  <span>Đã dự kiến chi</span>
+                  <span>{ui("Đã dự kiến chi")}</span>
                   <strong>
                     {formatBudget(totalActivityCost)}
                   </strong>
                 </div>
 
                 <div>
-                  <span>Còn lại</span>
+                  <span>{ui("Còn lại")}</span>
                   <strong
                     className={
                       remainingBudget < 0
@@ -1181,7 +1375,7 @@ function TripDetailPage() {
                 </div>
               </div>
 
-              {trip.budget > 0 && (
+              {groupBudget > 0 && (
                 <>
                   <div className="budget-progress">
                     <div
@@ -1191,21 +1385,17 @@ function TripDetailPage() {
                     />
                   </div>
 
-                  <p className="budget-progress-text">
-                    Đã sử dụng{" "}
+                  <p className="budget-progress-text">{ui("Đã sử dụng")}{" "}
                     {Math.round(
                       (totalActivityCost /
-                        trip.budget) *
+                        groupBudget) *
                         100
-                    )}
-                    % ngân sách
-                  </p>
+                    )}{ui("% ngân sách")}                  </p>
                 </>
               )}
 
               {remainingBudget < 0 && (
-                <div className="budget-warning">
-                  ⚠️ Lịch trình đang vượt ngân sách{" "}
+                <div className="budget-warning">{ui("Lịch trình đang vượt ngân sách")}{" "}
                   {formatBudget(
                     Math.abs(remainingBudget)
                   )}
@@ -1213,39 +1403,21 @@ function TripDetailPage() {
               )}
             </article>
 
-            <article className="trip-detail-card">
-              <div className="trip-detail-card-heading">
-                <div>
-                  <h2>Lịch trình</h2>
-                  <p>
-                    Các hoạt động theo từng ngày sẽ hiển
-                    thị tại đây.
-                  </p>
-                </div>
-                {isOwner && (
-            <button
-               type="button"
-             onClick={openCreateActivityForm}
-             >
-              + Thêm hoạt động
-             </button>
-                 )}
-              </div>
+            <article className="trip-detail-card trip-itinerary-card">
+              <AiItinerary key={trip._id} trip={trip} onSaved={getActivities} canEdit={canManageActivities} hasActivities={activities.length > 0} activitiesLoading={isLoadingActivities} />
 
-              {isActivityFormOpen && (
+              {canManageActivities && isActivityFormOpen && (
                 <form
                   className="trip-edit-form activity-form"
                   onSubmit={handleSaveActivity}
                 >
                   <h3>
                     {editingActivityId
-                      ? "Sửa hoạt động"
-                      : "Thêm hoạt động mới"}
+                      ? ui("Sửa hoạt động")
+                      : ui("Thêm hoạt động mới")}
                   </h3>
 
-                  <label>
-                    Tên hoạt động
-                    <input
+                  <label>{ui("Tên hoạt động")}                    <input
                       value={activityForm.title}
                       onChange={(event) =>
                         updateActivityFormField(
@@ -1253,16 +1425,14 @@ function TripDetailPage() {
                           event.target.value
                         )
                       }
-                      placeholder="Ví dụ: Tham quan Hồ Xuân Hương"
+                      placeholder={ui("Ví dụ: Tham quan Hồ Xuân Hương")}
                       maxLength={200}
                       required
                     />
                   </label>
 
                   <div className="trip-edit-row">
-                    <label>
-                      Ngày
-                      <input
+                    <label>{ui("Ngày")}                      <input
                         type="date"
                         min={toDateInputValue(
                           trip.startDate
@@ -1281,9 +1451,7 @@ function TripDetailPage() {
                       />
                     </label>
 
-                    <label>
-                      Giờ bắt đầu
-                      <input
+                    <label>{ui("Giờ bắt đầu")}                      <input
                         type="time"
                         value={activityForm.startTime}
                         onChange={(event) =>
@@ -1296,9 +1464,7 @@ function TripDetailPage() {
                       />
                     </label>
 
-                    <label>
-                      Giờ kết thúc
-                      <input
+                    <label>{ui("Giờ kết thúc")}                      <input
                         type="time"
                         value={activityForm.endTime}
                         onChange={(event) =>
@@ -1311,9 +1477,7 @@ function TripDetailPage() {
                     </label>
                   </div>
 
-                  <label>
-                    Địa điểm
-                    <input
+                  <label>{ui("Địa điểm")}                    <input
                       value={activityForm.location}
                       onChange={(event) =>
                         updateActivityFormField(
@@ -1321,14 +1485,12 @@ function TripDetailPage() {
                           event.target.value
                         )
                       }
-                      placeholder="Địa chỉ hoặc địa điểm"
+                      placeholder={ui("Địa chỉ hoặc địa điểm")}
                       maxLength={200}
                     />
                   </label>
 
-                  <label>
-                    Mô tả
-                    <textarea
+                  <label>{ui("Mô tả")}                    <textarea
                       value={activityForm.description}
                       onChange={(event) =>
                         updateActivityFormField(
@@ -1336,15 +1498,13 @@ function TripDetailPage() {
                           event.target.value
                         )
                       }
-                      placeholder="Ghi chú cho hoạt động..."
+                      placeholder={ui("Ghi chú cho hoạt động...")}
                       rows={3}
                       maxLength={1000}
                     />
                   </label>
 
-                  <label>
-                    Chi phí dự kiến (VNĐ)
-                    <input
+                  <label>{ui("Chi phí dự kiến (VNĐ)")}                    <input
                       type="number"
                       min="0"
                       value={activityForm.estimatedCost}
@@ -1362,37 +1522,22 @@ function TripDetailPage() {
                     <button
                       type="button"
                       onClick={closeActivityForm}
-                    >
-                      Hủy
-                    </button>
+                    >{ui("Hủy")}                    </button>
                     <button
                       type="submit"
                       disabled={isSavingActivity}
                     >
                       {isSavingActivity
-                        ? "Đang lưu..."
+                        ? ui("Đang lưu...")
                         : editingActivityId
-                          ? "Lưu thay đổi"
-                          : "Thêm hoạt động"}
+                          ? ui("Lưu thay đổi")
+                          : ui("Thêm hoạt động")}
                     </button>
                   </div>
                 </form>
               )}
 
-              {isLoadingActivities ? (
-                <div className="trip-feature-empty">
-                  Đang tải lịch trình...
-                </div>
-              ) : activities.length === 0 ? (
-                <div className="trip-feature-empty">
-                  <span>🗓️</span>
-                  <strong>Chưa có lịch trình</strong>
-                  <p>
-                    Nhấn “Thêm hoạt động” để bắt đầu lên
-                    kế hoạch cho chuyến đi.
-                  </p>
-                </div>
-              ) : (
+              {isLoadingActivities || activities.length === 0 ? null : (
                 <div className="trip-timeline">
                   {Object.entries(groupedActivities).map(
                     ([date, dateActivities]) => (
@@ -1404,10 +1549,7 @@ function TripDetailPage() {
 
                         <div className="trip-activities-list">
                           {dateActivities.map((activity) => {
-                            const canManageActivity =
-                              isOwner ||
-                              activity.creator._id ===
-                                currentUserId;
+                            const canManageActivity = canManageActivities;
 
                             return (
                               <article
@@ -1426,18 +1568,17 @@ function TripDetailPage() {
                                 </div>
 
                                 <div className="activity-content">
-                                  <h4>{activity.title}</h4>
+                                  <h4>{<TranslatedText text={activity.title} />}</h4>
                                   {activity.location && (
                                     <p>
-                                      📍 {activity.location}
+                                      <CommunityIcon name="pin"/> {<TranslatedText text={activity.location} />}
                                     </p>
                                   )}
                                   {activity.description && (
-                                    <p>{activity.description}</p>
+                                    <p>{<TranslatedText text={activity.description} />}</p>
                                   )}
                                   {activity.estimatedCost > 0 && (
-                                    <small>
-                                      Chi phí: {formatBudget(
+                                    <small>{ui("Chi phí:")} {formatBudget(
                                         activity.estimatedCost
                                       )}
                                     </small>
@@ -1453,9 +1594,7 @@ function TripDetailPage() {
                                           activity
                                         )
                                       }
-                                    >
-                                      Sửa
-                                    </button>
+                                    >{ui("Sửa")}                                    </button>
                                     <button
                                       type="button"
                                       disabled={
@@ -1470,8 +1609,8 @@ function TripDetailPage() {
                                     >
                                       {deletingActivityId ===
                                       activity._id
-                                        ? "Đang xóa..."
-                                        : "Xóa"}
+                                        ? ui("Đang xóa...")
+                                        : ui("Xóa")}
                                     </button>
                                   </div>
                                 )}
@@ -1490,20 +1629,19 @@ function TripDetailPage() {
           <aside className="trip-detail-sidebar">
             {!isOwner && (
               <section className="trip-detail-card join-trip-card">
-                <h2>Tham gia chuyến đi</h2>
+                <h2>{ui("Tham gia chuyến đi")}</h2>
 
                 {isLoadingJoinRequest ? (
-                  <p>Đang kiểm tra trạng thái...</p>
-                ) : joinRequestStatus === "member" ? (
-                  <div className="join-request-result success">
-                    ✅ Bạn đã là thành viên của chuyến đi.
-                  </div>
+                  <p>{ui("Đang kiểm tra trạng thái...")}</p>
+                ) : (joinRequestStatus === "member" || trip.members.some(member => member._id === currentUserId)) ? (
+                  <div className="join-request-result success"><CommunityIcon name="check-circle"/><h3>{ui("Đã tham gia")}</h3>{ui("Bạn đã là thành viên của chuyến đi.")}                  </div>
+                ) : registration.closed ? (
+                  <div className="join-request-result closed"><CommunityIcon name="calendar"/><h3>{ui(trip.status==='cancelled'?'Đã hủy':registration.ended?'Đã kết thúc':'Đã đóng đăng ký')}</h3><p>{ui(registration.ended?'Chuyến đi đã kết thúc và không còn nhận thành viên mới.':'Chuyến đi đã đóng đăng ký và không còn nhận thành viên mới.')}</p>{joinRequestStatus==='pending'&&<button type="button" className="cancel-join-request-button" disabled={isProcessingJoinRequest} onClick={handleCancelJoinRequest}>{ui('Hủy yêu cầu')}</button>}</div>
+                ) : full ? (<p>{ui('Chuyến đi đã đủ thành viên')}</p>) : incomingInvitationId ? (
+                  invitationActions
                 ) : joinRequestStatus === "pending" ? (
                   <>
-                    <div className="join-request-result pending">
-                      ⏳ Yêu cầu của bạn đang chờ chủ chuyến
-                      đi phản hồi.
-                    </div>
+                    <div className="join-request-result pending"><CommunityIcon name="clock"/><h3>{ui("Đang chờ phản hồi")}</h3>{ui("Yêu cầu của bạn đã được gửi đến chủ chuyến đi.")}                    </div>
 
                     <button
                       className="cancel-join-request-button"
@@ -1512,46 +1650,39 @@ function TripDetailPage() {
                       onClick={handleCancelJoinRequest}
                     >
                       {isProcessingJoinRequest
-                        ? "Đang xử lý..."
-                        : "Hủy yêu cầu"}
+                        ? ui("Đang xử lý...")
+                        : ui("Hủy yêu cầu")}
                     </button>
                   </>
                 ) : trip.visibility === "public" &&
                   trip.isLookingForCompanions ? (
                   <>
-                    <p>
-                      Chuyến đi đang tìm thêm bạn đồng hành.
-                      Gửi yêu cầu để chủ chuyến đi xem xét.
-                    </p>
+                    <p>{ui("Chuyến đi đang tìm thêm bạn đồng hành. Gửi yêu cầu để chủ chuyến đi xem xét.")}                    </p>
 
                     <button
                       className="send-join-request-button"
                       type="button"
                       disabled={
                         isProcessingJoinRequest ||
-                        trip.members.length + 1 >=
-                          trip.maxMembers
+                        full
                       }
                       onClick={handleSendJoinRequest}
                     >
                       {isProcessingJoinRequest
-                        ? "Đang gửi..."
-                        : trip.members.length + 1 >=
-                            trip.maxMembers
-                          ? "Chuyến đi đã đủ người"
-                          : "Gửi yêu cầu tham gia"}
+                        ? ui("Đang gửi...")
+                        : full
+                          ? ui("Chuyến đi đã đủ người")
+                          : ui("Gửi yêu cầu tham gia")}
                     </button>
                   </>
                 ) : (
-                  <div className="join-request-result closed">
-                    Chuyến đi hiện không nhận thêm thành viên.
-                  </div>
+                  <div className="join-request-result closed">{ui("Chuyến đi hiện không nhận thêm thành viên.")}                  </div>
                 )}
               </section>
             )}
 
             <section className="trip-detail-card">
-              <h2>Chủ chuyến đi</h2>
+              <h2>{ui("Chủ chuyến đi")}</h2>
               <Link
                 className="trip-member"
                 to={`/users/${trip.owner._id}`}
@@ -1568,7 +1699,7 @@ function TripDetailPage() {
                 </div>
                 <span>
                   <strong>{trip.owner.fullName}</strong>
-                  <small>Người tổ chức</small>
+                  <small>{ui("Người tổ chức")}</small>
                 </span>
               </Link>
             </section>
@@ -1576,34 +1707,29 @@ function TripDetailPage() {
             <section className="trip-detail-card">
               <div className="trip-detail-card-heading">
                 <div>
-                  <h2>Thành viên</h2>
+                  <h2>{ui("Thành viên")}</h2>
                   <span>
-                    {trip.members.length} người
-                  </span>
+                    {trip.members.length} {ui("người")}                  </span>
                 </div>
 
-                {isOwner && (
+                {isOwner && canRecruit && (
                   <button
                     type="button"
                     onClick={() =>
                       setIsInviteMemberOpen(true)
                     }
-                  >
-                    + Mời
-                  </button>
+                  >{ui("+ Mời")}                  </button>
                 )}
               </div>
 
               {trip.members.length === 0 ? (
-                <p className="members-empty">
-                  Chưa có thành viên tham gia.
-                </p>
+                <p className="members-empty">{ui("Chưa có thành viên tham gia.")}                </p>
               ) : (
                 <div className="trip-members-list">
                   {trip.members.map((member) => (
+                    <div className="trip-member-action-row" key={member._id}>
                     <Link
                       className="trip-member"
-                      key={member._id}
                       to={`/users/${member._id}`}
                     >
                       <div>
@@ -1618,13 +1744,57 @@ function TripDetailPage() {
                       </div>
                       <span>
                         <strong>{member.fullName}</strong>
-                        <small>Thành viên</small>
+                        <small>{ui("Thành viên")}</small>
                       </span>
                     </Link>
+                    {isOwner && canChangeMembers && member._id !== trip.owner._id && (
+                      <div className="trip-member-menu" ref={memberMenuId === member._id ? memberMenuRef : undefined}>
+                        <button type="button" className="trip-member-menu-trigger" aria-label={ui("Quản lý thành viên")}
+                          aria-expanded={memberMenuId === member._id} onClick={() => setMemberMenuId(current => current === member._id ? null : member._id)}>
+                          <CommunityIcon name="ellipsis"/>
+                        </button>
+                        {memberMenuId === member._id && <div className="trip-member-dropdown">
+                          <Link to={`/users/${member._id}`} onClick={() => setMemberMenuId(null)}><CommunityIcon name="user"/>{ui("Xem hồ sơ")}</Link>
+                          <button type="button" className="trip-member-remove" onClick={() => {
+                            setMemberMenuId(null); setMemberError(""); setMemberAction({ memberId: member._id, leaving: false });
+                          }}><CommunityIcon name="user-minus"/>{ui("Loại khỏi chuyến đi")}</button>
+                        </div>}
+                      </div>
+                    )}
+                    </div>
                   ))}
                 </div>
               )}
             </section>
+
+            {isOwner && (
+              <section className="trip-detail-card">
+                <h2>{t("tripSentInvitations")}</h2>
+                {sentLoading ? <p>{t("tripSentLoading")}</p> : sentError ? (
+                  <div role="alert"><p>{t("tripSentError")}</p><button type="button" className="trip-membership-button" onClick={() => setSentRefresh((value) => value + 1)}>{t("tripSentRetry")}</button></div>
+                ) : sentInvitations.length === 0 ? <p>{t("tripNoSentInvitations")}</p> : (
+                  <div className="trip-members-list">
+                    {sentInvitations.map((invitation) => (
+                      <div className="trip-member-action-row" key={invitation._id}>
+                        <div className="trip-member">
+                          <div>{invitation.recipient?.avatarUrl ? <img src={invitation.recipient.avatarUrl} alt={invitation.recipient.fullName} /> : getFirstLetter(invitation.recipient?.fullName || "?")}</div>
+                          <span><strong>{invitation.recipient?.fullName || t("tripUnavailableRecipient")}</strong><small>{registration.closed ? ui("Đã hết hạn") : t("pending")}</small></span>
+                        </div>
+                        <button type="button" className="trip-membership-button" onClick={() => {
+                          setMemberError(""); setMemberAction({ memberId: "", leaving: false, invitationId: invitation._id });
+                        }}>{t("tripCancelInvitation")}</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {!isOwner && canChangeMembers && trip.members.some((member) => member._id === currentUserId) && (
+              <button type="button" className="trip-membership-button" onClick={() => {
+                setMemberError(""); setMemberAction({ memberId: currentUserId, leaving: true });
+              }}>{ui("R\u1eddi chuy\u1ebfn")}</button>
+            )}
 
             {isOwner && (
               <button
@@ -1634,15 +1804,37 @@ function TripDetailPage() {
                 onClick={handleDeleteTrip}
               >
                 {isDeleting
-                  ? "Đang xóa..."
-                  : "🗑️ Xóa chuyến đi"}
+                  ? t("cancelTripBusy")
+                  : t("cancelTripAction")}
               </button>
             )}
           </aside>
         </div>
+        {isOwner && canRecruit && <TripCompanionSuggestions tripId={trip._id}
+          memberIds={[trip.owner._id, ...trip.members.map(member => member._id)]}
+          canInvite={isOwner && canChangeMembers && canRecruit}
+          revision={tripRevision} />}
       </main>
 
-      {isInviteMemberOpen && (
+      {memberAction && (
+        <div className="invite-member-overlay" onMouseDown={() => { if (!memberRequestRef.current) setMemberAction(null); }}>
+          <section className="invite-member-modal trip-membership-confirm" ref={memberDialogRef}
+            role="dialog" aria-modal="true" aria-labelledby="trip-membership-title" tabIndex={-1}
+            onMouseDown={(event) => event.stopPropagation()}>
+            <h2 id="trip-membership-title">{memberAction.invitationId ? t("tripCancelInvitation") : ui(memberAction.leaving ? "R\u1eddi chuy\u1ebfn" : "Loại thành viên?")}</h2>
+            <p>{memberAction.invitationId ? t("tripConfirmCancelInvitation") : ui(memberAction.leaving ? "B\u1ea1n c\u00f3 ch\u1eafc ch\u1eafn mu\u1ed1n r\u1eddi chuy\u1ebfn \u0111i n\u00e0y?" : "B\u1ea1n c\u00f3 ch\u1eafc ch\u1eafn mu\u1ed1n lo\u1ea1i th\u00e0nh vi\u00ean n\u00e0y kh\u1ecfi chuy\u1ebfn \u0111i?")}</p>
+            {memberError && <p role="alert">{memberError}</p>}
+            <div className="trip-membership-confirm-actions">
+              <button type="button" className="trip-membership-button" disabled={isChangingMember} onClick={() => setMemberAction(null)}>{ui("H\u1ee7y")}</button>
+              <button type="button" className="trip-membership-button trip-membership-confirm-submit" disabled={isChangingMember} onClick={() => void confirmMemberAction()}>
+                {memberAction.invitationId && !isChangingMember ? t("tripCancelInvitation") : ui(isChangingMember ? "\u0110ang x\u1eed l\u00fd..." : memberAction.leaving ? "R\u1eddi chuy\u1ebfn" : "Loại thành viên")}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {isInviteMemberOpen && canRecruit && (
         <InviteTripMemberModal
           tripId={trip._id}
           existingMemberIds={[
@@ -1656,7 +1848,7 @@ function TripDetailPage() {
           }
         />
       )}
-    </div>
+    </TripDetailShell>
   );
 }
 

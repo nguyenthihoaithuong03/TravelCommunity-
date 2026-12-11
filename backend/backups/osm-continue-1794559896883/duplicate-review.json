@@ -1,0 +1,5492 @@
+[
+  {
+    "firstId": "osm-node-1778804714",
+    "secondId": "osm-node-1778895075",
+    "name": "Quán cơm 16",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Nguyễn Thái Học",
+    "secondAddress": "10.032629, 105.785820",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1777708920",
+    "secondId": "osm-node-1781229313",
+    "name": "KS Thiên Hải Sơn",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "10.031290, 105.774769",
+    "secondAddress": "10.031633, 105.775053",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1783266199",
+    "secondId": "osm-node-1783267653",
+    "name": "Nhà nghỉ Cẩm Tiên",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "10.044657, 105.782984",
+    "secondAddress": "10.044693, 105.783110",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3448354851",
+    "secondId": "osm-node-3842213668",
+    "name": "Palm Beach",
+    "kind": "lodging",
+    "distanceMeters": 56,
+    "firstAddress": "12.236245, 109.196202",
+    "secondAddress": "12.235856, 109.195880",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3905920618",
+    "secondId": "osm-node-3910071079",
+    "name": "Diem Lien Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "10.949931, 108.259506",
+    "secondAddress": "10.949979, 108.259283",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4102102390",
+    "secondId": "osm-node-4102146389",
+    "name": "Pizza Take Away",
+    "kind": "food",
+    "distanceMeters": 95,
+    "firstAddress": "Nguyễn Văn Thoại",
+    "secondAddress": "Nguyễn Văn Thoại",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4133408404",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4134831391",
+    "name": "Beezone Hostel",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4133408404",
+    "secondId": "osm-node-4134831391",
+    "name": "Beezone Hostel",
+    "kind": "lodging",
+    "distanceMeters": 15,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 11,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4133408404",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4134831391",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4162304391",
+    "secondId": "osm-node-4162328889",
+    "name": "Bún Bò Cay ÁNH NGUYỆT",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "Cao Văn Lầu",
+    "secondAddress": "Cao Văn Lầu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4177656689",
+    "secondId": "osm-node-4185616868",
+    "name": "Dê Ninh Thuận",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "10.804878, 106.476553",
+    "secondAddress": "10.804851, 106.476547",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4177601155",
+    "secondId": "osm-node-4185617040",
+    "name": "Gold Coffe",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "10.802818, 106.477207",
+    "secondAddress": "10.802750, 106.477179",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4156824589",
+    "secondId": "osm-node-4233774189",
+    "name": "Jade Hotel",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "43 Hung Vuong, Huế",
+    "secondAddress": "43 Hùng Vương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4194524389",
+    "secondId": "osm-node-4237271290",
+    "name": "Mountain View Hotel",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "17.609731, 106.312614",
+    "secondAddress": "17.610122, 106.312146",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4240588090",
+    "secondId": "osm-node-4259995095",
+    "name": "Hiền Trang",
+    "kind": "food",
+    "distanceMeters": 42,
+    "firstAddress": "Phan Đăng Lưu",
+    "secondAddress": "20.845026, 106.620036",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4262378091",
+    "secondId": "osm-node-4262711490",
+    "name": "Saigon PT Hotel",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "10.931071, 108.109052",
+    "secondAddress": "10.931086, 108.109010",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4264172989",
+    "secondId": "osm-node-4264422117",
+    "name": "BON COI",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "11.176997, 108.563903",
+    "secondAddress": "11.177098, 108.563858",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4273165397",
+    "secondId": "osm-node-4281671796",
+    "name": "V Cafe",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "1/1, Bùi Thị Xuân",
+    "secondAddress": "1/1, Bùi Thị Xuân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4290697389",
+    "secondId": "osm-node-4330966192",
+    "name": "Backpackers Paradise",
+    "kind": "lodging",
+    "distanceMeters": 95,
+    "firstAddress": "11.937223, 108.429152",
+    "secondAddress": "Lot D58, Hoàng Văn Thụ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3514148625",
+    "secondId": "osm-node-4333617101",
+    "name": "Khách Sạn Box",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "16 Hàng Buồm, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4287272889",
+    "secondId": "osm-node-4513925293",
+    "name": "Viet Hoang Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "22.950793, 105.681418",
+    "secondAddress": "22.950955, 105.681872",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4528239345",
+    "secondId": "osm-node-4528239355",
+    "name": "Ngọc Son Hotel",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "22.661716, 106.259817",
+    "secondAddress": "22.661767, 106.259831",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1777845913",
+    "secondId": "osm-node-4533046134",
+    "name": "Cafe Buôn Ma Thuột",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "Trần Văn Hoài",
+    "secondAddress": "10.025465, 105.772510",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4557425790",
+    "secondId": "osm-node-4560000501",
+    "name": "May Hong",
+    "kind": "lodging",
+    "distanceMeters": 53,
+    "firstAddress": "16.628000, 106.739236",
+    "secondAddress": "16.627810, 106.739689",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4533219189",
+    "secondId": "osm-node-4584388989",
+    "name": "Quán Cơm Bà Ba",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Quốc lộ 91",
+    "secondAddress": "10.538752, 105.298181",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4607747889",
+    "secondId": "osm-node-4608876708",
+    "name": "Khách sạn Hải Vân",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "102B Thủ Khoa Huân",
+    "secondAddress": "102B Thủ Khoa Huân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4260153090",
+    "secondId": "osm-node-4634514389",
+    "name": "Quán Chay Thanh Liễu",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "50 Nguyễn Công Trứ",
+    "secondAddress": "50 Nguyễn Công Trứ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4512175089",
+    "secondId": "osm-node-4677938093",
+    "name": "Phuong Dong",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "9.936157, 106.340429",
+    "secondAddress": "9.936299, 106.340524",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2076856015",
+    "secondId": "osm-node-4681476090",
+    "name": "Tâm tầm Jardin",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "121 Trần Phú",
+    "secondAddress": "15.877166, 108.327645",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4685438890",
+    "secondId": "osm-node-4689683793",
+    "name": "Trung Nghia Hotel",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "11.947321, 108.435660",
+    "secondAddress": "Phan Đình Phùng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2297186510",
+    "secondId": "osm-node-4735337625",
+    "name": "Cay bang",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "10.936760, 108.187488",
+    "secondAddress": "Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4731462822",
+    "secondId": "osm-node-4735511921",
+    "name": "Cafe Đỗ",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "55 Thủ Khoa Huân",
+    "secondAddress": "50 Thủ Khoa Huân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4662691589",
+    "secondId": "osm-node-4740929423",
+    "name": "Bun Cha Ta",
+    "kind": "food",
+    "distanceMeters": 41,
+    "firstAddress": "21 Phố Nguyễn Hữu Huân, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "21.034680, 105.854690",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4741290223",
+    "secondId": "osm-node-4741305321",
+    "name": "Cà Phê Vân",
+    "kind": "food",
+    "distanceMeters": 67,
+    "firstAddress": "104D Quỳnh Lôi",
+    "secondAddress": "104D Quỳnh Lôi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4740819421",
+    "secondId": "osm-node-4753885822",
+    "name": "Pretty Backpackers House",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "3/14, Hai Bà Trưng, Dalat, lâm đồng",
+    "secondAddress": "3/14, Hai Bà Trưng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4748985821",
+    "secondId": "osm-node-4789221721",
+    "name": "Ngọc Phượng",
+    "kind": "lodging",
+    "distanceMeters": 8,
+    "firstAddress": "10.265021, 105.962911",
+    "secondAddress": "10.264975, 105.962966",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4765906122",
+    "secondId": "osm-node-4792587123",
+    "name": "long Nga",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "131 Nguyễn Đình Chiểu",
+    "secondAddress": "132 Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4800111322",
+    "secondId": "osm-node-4800119421",
+    "name": "Quynh Tho",
+    "kind": "food",
+    "distanceMeters": 16,
+    "firstAddress": "15.091069, 107.738875",
+    "secondAddress": "15.091039, 107.738731",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4809086651",
+    "secondId": "osm-node-4809086653",
+    "name": "Cafe A3",
+    "kind": "food",
+    "distanceMeters": 27,
+    "firstAddress": "10.877758, 106.806248",
+    "secondAddress": "10.877550, 106.806125",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4794369427",
+    "secondId": "osm-node-4817079321",
+    "name": "Hong vinh",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "126 Nguyễn Đình Chiểu",
+    "secondAddress": "126 Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4333838495",
+    "secondId": "osm-node-4839614227",
+    "name": "Good morning vietnam",
+    "kind": "food",
+    "distanceMeters": 66,
+    "firstAddress": "11 Lê Lợi",
+    "secondAddress": "15.879636, 108.328783",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4913888421",
+    "secondId": "osm-node-4913888721",
+    "name": "Cf",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "12.236961, 109.183658",
+    "secondAddress": "12.237066, 109.183685",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4915832521",
+    "secondId": "osm-node-4915836021",
+    "name": "Green Karst",
+    "kind": "food",
+    "distanceMeters": 51,
+    "firstAddress": "23.277476, 105.360917",
+    "secondAddress": "23.277563, 105.361409",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4089402948",
+    "secondId": "osm-node-4943857461",
+    "name": "Pizza Hut",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "731 CMT8, Ho Chi Minh City",
+    "secondAddress": "10.787301, 106.663759",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4159055789",
+    "secondId": "osm-node-4968899723",
+    "name": "An An Hotel",
+    "kind": "lodging",
+    "distanceMeters": 54,
+    "firstAddress": "10.019509, 105.081916",
+    "secondAddress": "10.019438, 105.082404",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4457161965",
+    "secondId": "osm-node-4968899726",
+    "name": "Tropical Garden Homestay",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "10.262780, 103.939817",
+    "secondAddress": "10.262756, 103.940000",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4830081126",
+    "secondId": "osm-node-5050324622",
+    "name": "khanh khanh",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "Quốc lộ 1A",
+    "secondAddress": "10.926004, 108.063502",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5061569321",
+    "secondId": "osm-node-5063048921",
+    "name": "Kinh Do",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "16.468697, 107.595346",
+    "secondAddress": "16.468293, 107.595132",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4819602522",
+    "secondId": "osm-node-5078176135",
+    "name": "cô gạo",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "277 Nguyễn Đình Chiểu",
+    "secondAddress": "273 Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5059412324",
+    "secondId": "osm-node-5123686221",
+    "name": "thanh lập",
+    "kind": "food",
+    "distanceMeters": 32,
+    "firstAddress": "10.955381, 108.115810",
+    "secondAddress": "Quốc lộ 1A",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5104805124",
+    "secondId": "osm-node-5127564021",
+    "name": "thanh tuyền",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "10.953770, 108.115151",
+    "secondAddress": "Cầu Bến Lội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5114113221",
+    "secondId": "osm-node-5127564121",
+    "name": "kebab torki",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Nguyễn Tương",
+    "secondAddress": "79 Nguyễn Tương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5139465324",
+    "secondId": "osm-node-5139485321",
+    "name": "Vfruit",
+    "kind": "food",
+    "distanceMeters": 74,
+    "firstAddress": "12.239976, 109.192129",
+    "secondAddress": "12.239307, 109.192146",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3474017277",
+    "secondId": "osm-node-5154306121",
+    "name": "Khách Sạn Lan Anh",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "252 Đề Thám, Ho Chi Minh City",
+    "secondAddress": "252 Đề Thám, Phạm Ngũ Lão",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5158296723",
+    "secondId": "osm-node-5160148421",
+    "name": "ba phương 20k",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "11.384769, 107.534349",
+    "secondAddress": "11.384825, 107.534243",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5139159922",
+    "secondId": "osm-node-5162176023",
+    "name": "Bun bo Lo voi (wifi)",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Tỉnh lộ 44A",
+    "secondAddress": "Tỉnh lộ 44A",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4254655893",
+    "secondId": "osm-node-5177410121",
+    "name": "Khách Sạn Lê Duy",
+    "kind": "lodging",
+    "distanceMeters": 33,
+    "firstAddress": "18-20, Đường Nguyễn Thái Học",
+    "secondAddress": "18-20, Đường Nguyễn Thái Học",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1804628762",
+    "secondId": "osm-node-5177435705",
+    "name": "Happy 3",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Nguyễn Văn Cừ, Can Tho, Cần Thơ",
+    "secondAddress": "10.035778, 105.757187",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5177691539",
+    "secondId": "osm-node-5177691540",
+    "name": "Nhà trọ sinh viên",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "10.036260, 105.757973",
+    "secondAddress": "10.036347, 105.758038",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1778808138",
+    "secondId": "osm-node-5211609357",
+    "name": "Kim Lân",
+    "kind": "lodging",
+    "distanceMeters": 36,
+    "firstAddress": "Nguyễn An Ninh",
+    "secondAddress": "138A",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5154435522",
+    "secondId": "osm-node-5217312122",
+    "name": "Cafe Caracoli",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "2 3 Tháng 2",
+    "secondAddress": "2 Ba Tháng Hai",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5240484221",
+    "secondId": "osm-node-5251523726",
+    "name": "Cafe Buôn Ma Thuột",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "10.026340, 105.771619",
+    "secondAddress": "10.026258, 105.771759",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372029229",
+    "secondId": "osm-node-5372176367",
+    "name": "Nhà Hàng Bếp Việt",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "18.344970, 105.891976",
+    "secondAddress": "18.344573, 105.891566",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5374064856",
+    "secondId": "osm-node-5374525137",
+    "name": "nhà hàng Tùng Cóc",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "18.334548, 105.890990",
+    "secondAddress": "18.334437, 105.891023",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5405023521",
+    "secondId": "osm-node-5414768925",
+    "name": "Rau Delibakery",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "10.952141, 108.255207",
+    "secondAddress": "10.951993, 108.255123",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5462455621",
+    "secondId": "osm-node-5462467721",
+    "name": "FLOWER HMONG HOMESTAY",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "Đường Na Hối",
+    "secondAddress": "Đường Na Hối",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5485709524",
+    "secondId": "osm-node-5495284627",
+    "name": "Cafe Đà Phố",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "8 ngã tư cầu Nguyễn Tri Phương",
+    "secondAddress": "Lô 8, 9, 10, Cách Mạng Tháng Tám",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5520545478",
+    "secondId": "osm-node-5524094526",
+    "name": "Thầy Tô Thanh Hùng",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "144 Nguyễn Huệ",
+    "secondAddress": "144 Nguyễn Huệ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5520584228",
+    "secondId": "osm-node-5524094640",
+    "name": "Thầy Tô Thanh Vĩ",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "139 Bùi Thị Xuân",
+    "secondAddress": "Bùi Thị Xuân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460322",
+    "secondId": "osm-node-5589460323",
+    "name": "Yen Binh Homestay",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Ninh Binh",
+    "secondAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Ninh Binh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460322",
+    "secondId": "osm-node-5589463822",
+    "name": "yen Binh homestay",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Ninh Binh",
+    "secondAddress": "20.262246, 105.931601",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460323",
+    "secondId": "osm-node-5589463822",
+    "name": "yen Binh homestay",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Ninh Binh",
+    "secondAddress": "20.262246, 105.931601",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5594172424",
+    "secondId": "osm-node-5594172524",
+    "name": "Hoa Binh Hostel",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "15.881138, 108.325867",
+    "secondAddress": "15.880686, 108.325839",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5599655121",
+    "secondId": "osm-node-5603665123",
+    "name": "Thọ phúc homestay",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "27 bản lác 1",
+    "secondAddress": "27b bản lác 1",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2028078829",
+    "secondId": "osm-node-5606335877",
+    "name": "Boston",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "10.500325, 107.100016",
+    "secondAddress": "10.501164, 107.099779",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5579743321",
+    "secondId": "osm-node-5638848621",
+    "name": "Yen Ngoc",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "23.065873, 104.995401",
+    "secondAddress": "23.065735, 104.995503",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5638925622",
+    "secondId": "osm-node-5638947422",
+    "name": "Nhà Nghỉ Biển Xanh",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "604 Nguyễn An Ninh",
+    "secondAddress": "604 Nguyễn An Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2076855847",
+    "secondId": "osm-node-5674096880",
+    "name": "Hai Cafe",
+    "kind": "food",
+    "distanceMeters": 50,
+    "firstAddress": "111 Trần Phú",
+    "secondAddress": "98 Nguyễn Thái Học, Hoi An",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5826875992",
+    "secondId": "osm-node-5826891585",
+    "name": "Green Valley hotel",
+    "kind": "lodging",
+    "distanceMeters": 62,
+    "firstAddress": "20 Highway",
+    "secondAddress": "Highway 20, Đường Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4695553190",
+    "secondId": "osm-node-5922616535",
+    "name": "Video show place",
+    "kind": "sightseeing",
+    "distanceMeters": 34,
+    "firstAddress": "11.143606, 106.464257",
+    "secondAddress": "11.143915, 106.464247",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6017321585",
+    "secondId": "osm-node-6110548286",
+    "name": "quan an hong duc",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "12.234429, 109.195789",
+    "secondAddress": "12.234181, 109.195843",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4931152321",
+    "secondId": "osm-node-6146812885",
+    "name": "Phú Hồng",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "19 Yên Bái",
+    "secondAddress": "19 Đường Yên Bái",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6154809785",
+    "secondId": "osm-node-6154809885",
+    "name": "Do An Nhanh",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "79 pho me gia vien ninh binh",
+    "secondAddress": "79 Phó Me Gia Vieñ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6202400185",
+    "secondId": "osm-node-6202400186",
+    "name": "scooter",
+    "kind": "sightseeing",
+    "distanceMeters": 96,
+    "firstAddress": "23.342156, 105.331964",
+    "secondAddress": "23.341298, 105.332090",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6045873086",
+    "secondId": "osm-node-6224590485",
+    "name": "Casa Bonita",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "20.726738, 107.052297",
+    "secondAddress": "20.726737, 107.052024",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6269100387",
+    "secondId": "osm-node-6269100388",
+    "name": "cơm chay",
+    "kind": "food",
+    "distanceMeters": 43,
+    "firstAddress": "10.960296, 107.140469",
+    "secondAddress": "10.960293, 107.140079",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5804109961",
+    "secondId": "osm-node-6285338009",
+    "name": "Nha Nghi Van Luông",
+    "kind": "lodging",
+    "distanceMeters": 29,
+    "firstAddress": "20.780413, 104.836701",
+    "secondAddress": "20.780159, 104.836751",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4735557427",
+    "secondId": "osm-node-6330002487",
+    "name": "Nhat Nam",
+    "kind": "food",
+    "distanceMeters": 92,
+    "firstAddress": "Huỳnh Thúc Kháng",
+    "secondAddress": "10.951586, 108.255550",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3647132544",
+    "secondId": "osm-node-6337147972",
+    "name": "The Kebab Shack",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "15.881889, 108.327850",
+    "secondAddress": "15.881792, 108.327897",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6330034395",
+    "secondId": "osm-node-6384754285",
+    "name": "Wild Flower Homestay",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "37 Phố Bình Hòa",
+    "secondAddress": "20.281180, 105.963255",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6359703585",
+    "secondId": "osm-node-6424376585",
+    "name": "Beginning Homestay",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "1/5, Lữ Gia, Đà Lạt, Lâm Đồng",
+    "secondAddress": "1/5, Lữ Gia",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5253652532",
+    "secondId": "osm-node-6467959091",
+    "name": "sâm dừa Nhà thiếu nhi",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "10.032425, 105.782842",
+    "secondAddress": "10.032652, 105.782888",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6548910785",
+    "secondId": "osm-node-6548955885",
+    "name": "quán ăn suối bạc",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "11.425043, 107.687707",
+    "secondAddress": "11.425074, 107.687768",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5865318885",
+    "secondId": "osm-node-6552761486",
+    "name": "Pizza Chorio",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "11.946398, 108.440173",
+    "secondAddress": "11.946523, 108.440280",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6587730286",
+    "secondId": "osm-node-6587737785",
+    "name": "Nhà anh Ten",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "18.669480, 105.700103",
+    "secondAddress": "18.669368, 105.700205",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6594176685",
+    "secondId": "osm-node-6594185186",
+    "name": "Cơm bà thôi",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "100 Đường Lê Đình Dương",
+    "secondAddress": "100 Lê Đình Dương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6466626246",
+    "secondId": "osm-node-6657810885",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "29 Phố Hàng Giầy, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "29 Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4090272750",
+    "secondId": "osm-node-6685568161",
+    "name": "Pizza Hut",
+    "kind": "food",
+    "distanceMeters": 33,
+    "firstAddress": "138 Phố Tôn Đức Thắng, Hà Nội",
+    "secondAddress": "21.026093, 105.833217",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5366253683",
+    "secondId": "osm-node-6811496215",
+    "name": "Lotteria",
+    "kind": "food",
+    "distanceMeters": 58,
+    "firstAddress": "10.770399, 106.669764",
+    "secondAddress": "10.770875, 106.669544",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4396060291",
+    "secondId": "osm-node-6811496216",
+    "name": "Lotteria",
+    "kind": "food",
+    "distanceMeters": 57,
+    "firstAddress": "10.770701, 106.673035",
+    "secondAddress": "10.771152, 106.672789",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-6842451685",
+    "name": "HÙNGdn",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "Ông Ích Khiêm",
+    "secondAddress": "Đường Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6920067368",
+    "secondId": "osm-node-6920067373",
+    "name": "Biển Hồ Tràm",
+    "kind": "lodging",
+    "distanceMeters": 63,
+    "firstAddress": "10.470686, 107.435664",
+    "secondAddress": "10.470951, 107.436168",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6316339585",
+    "secondId": "osm-node-6950438387",
+    "name": "Pháp Duyên",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "10.953506, 108.248500",
+    "secondAddress": "262A Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6176396286",
+    "secondId": "osm-node-7041287905",
+    "name": "Pho Cuoi",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "10.223297, 103.967222",
+    "secondAddress": "10.223269, 103.967330",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7041352140",
+    "secondId": "osm-node-7043593840",
+    "name": "Green Hill Hostel & Tour",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "529a Nguyen Van Linh Street",
+    "secondAddress": "22.850781, 105.011760",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4697346784",
+    "secondId": "osm-node-7056055215",
+    "name": "The Coffee House",
+    "kind": "food",
+    "distanceMeters": 49,
+    "firstAddress": "21.038063, 105.800771",
+    "secondAddress": "160 Nguyễn Khánh Toàn, Ha Noi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7077475585",
+    "secondId": "osm-node-7083865285",
+    "name": "Luong Son Homestay",
+    "kind": "lodging",
+    "distanceMeters": 71,
+    "firstAddress": "22.677042, 106.250037",
+    "secondAddress": "4",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7081653685",
+    "secondId": "osm-node-7085170885",
+    "name": "nhà khách 1 long phước",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "10.543019, 107.234890",
+    "secondAddress": "10.543166, 107.234875",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7095281753",
+    "secondId": "osm-node-7095281758",
+    "name": "Hai Cử",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "16.065749, 108.222579",
+    "secondAddress": "16.065659, 108.222574",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7099271385",
+    "secondId": "osm-node-7102019085",
+    "name": "Cộng Cà Phê",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Phố Lý Thường Kiệt",
+    "secondAddress": "21.021404, 105.857218",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6680247851",
+    "secondId": "osm-node-7109127587",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 65,
+    "firstAddress": "15.880629, 108.326649",
+    "secondAddress": "15.880041, 108.326656",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6581351585",
+    "secondId": "osm-node-7121655185",
+    "name": "Bong crazy",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "12.239854, 109.194588",
+    "secondAddress": "12.239770, 109.194660",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4717672963",
+    "secondId": "osm-node-7125760485",
+    "name": "Hoi An Roastery",
+    "kind": "food",
+    "distanceMeters": 63,
+    "firstAddress": "15.877563, 108.326912",
+    "secondAddress": "15.877033, 108.327114",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5197657823",
+    "secondId": "osm-node-7125760485",
+    "name": "Hoi An Roastery",
+    "kind": "food",
+    "distanceMeters": 61,
+    "firstAddress": "15.876520, 108.327317",
+    "secondAddress": "15.877033, 108.327114",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7040346486",
+    "secondId": "osm-node-7138773485",
+    "name": "Ha Giang Discovery Hostel",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "22.830775, 104.983271",
+    "secondAddress": "22.830655, 104.983275",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5632464839",
+    "secondId": "osm-node-7141186087",
+    "name": "Oc tu nhien",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "10.351932, 107.076980",
+    "secondAddress": "10.351908, 107.076887",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7152720787",
+    "secondId": "osm-node-7172113289",
+    "name": "Lan Homestay",
+    "kind": "lodging",
+    "distanceMeters": 39,
+    "firstAddress": "22.856483, 106.666430",
+    "secondAddress": "22.856838, 106.666417",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7155476185",
+    "secondId": "osm-node-7187116385",
+    "name": "em tà nung coffee farm",
+    "kind": "food",
+    "distanceMeters": 23,
+    "firstAddress": "11.906111, 108.351258",
+    "secondAddress": "11.906201, 108.351450",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7177474287",
+    "secondId": "osm-node-7194499814",
+    "name": "Hang Mua Central Homestay",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "20.234561, 105.939116",
+    "secondAddress": "20.234566, 105.939112",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4791023824",
+    "secondId": "osm-node-7213250985",
+    "name": "Panda food",
+    "kind": "food",
+    "distanceMeters": 47,
+    "firstAddress": "14A Nguyễn Đình Chiểu",
+    "secondAddress": "10.942545, 108.192487",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7094679785",
+    "secondId": "osm-node-7222077185",
+    "name": "Mate Restaurant and Coffee Hoi An",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Âu Cơ",
+    "secondAddress": "Âu Cơ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7079224685",
+    "secondId": "osm-node-7234528185",
+    "name": "Ihome Backpacker Resort",
+    "kind": "lodging",
+    "distanceMeters": 55,
+    "firstAddress": "Nguyễn Đình Chiểu",
+    "secondAddress": "10.953424, 108.241564",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4078213489",
+    "secondId": "osm-node-7255498185",
+    "name": "V-smile",
+    "kind": "food",
+    "distanceMeters": 55,
+    "firstAddress": "19 Hoàng Hoa Thám",
+    "secondAddress": "12.243620, 109.193745",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7273528588",
+    "secondId": "osm-node-7273528589",
+    "name": "QA-Thành Lộc-Nguyễn du-kp. phú Lộc-p. Phú Đức- tx. Bình Long-Bình Phước",
+    "kind": "food",
+    "distanceMeters": 76,
+    "firstAddress": "11.660255, 106.612447",
+    "secondAddress": "11.659574, 106.612506",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4666728590",
+    "secondId": "osm-node-7290123885",
+    "name": "Nhât lê hotel",
+    "kind": "lodging",
+    "distanceMeters": 40,
+    "firstAddress": "6 Nguyễn Tri Phương",
+    "secondAddress": "6/34, Nguyễn Tri Phương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5123172125",
+    "secondId": "osm-node-7294316785",
+    "name": "AnhDƯỠNG",
+    "kind": "lodging",
+    "distanceMeters": 39,
+    "firstAddress": "Thôn 5, Hòa Thành",
+    "secondAddress": "Thôn 5",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7294476588",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 38,
+    "firstAddress": "Nguyễn Trung Trực",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295746685",
+    "secondId": "osm-node-7295982585",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 17,
+    "firstAddress": "411/4, Thủ Khoa Huân",
+    "secondAddress": "411/4, Thủ Khoa Huân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-7296009586",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "Ông Ích Khiêm",
+    "secondAddress": "Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6842451685",
+    "secondId": "osm-node-7296009586",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "Đường Ông Ích Khiêm",
+    "secondAddress": "Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295722185",
+    "secondId": "osm-node-7296009588",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Xuân Diệm",
+    "secondAddress": "Xuân Diệm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7298022485",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "Nguyễn Trung Trực",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7294476588",
+    "secondId": "osm-node-7298022485",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Trần Hưng Đạo",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Nguyễn Trung Trực",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7298022485",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Trần Hưng Đạo",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7294476588",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 27,
+    "firstAddress": "Trần Hưng Đạo",
+    "secondAddress": "Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295732885",
+    "secondId": "osm-node-7300992987",
+    "name": "NhàThờTộcHọTRẦN",
+    "kind": "lodging",
+    "distanceMeters": 11,
+    "firstAddress": "Xuân Diệm",
+    "secondAddress": "Xuân Diệm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295746685",
+    "secondId": "osm-node-7300993085",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "411/4, Thủ Khoa Huân",
+    "secondAddress": "411/4, Thủ Khoa Huân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295982585",
+    "secondId": "osm-node-7300993085",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "411/4, Thủ Khoa Huân",
+    "secondAddress": "411/4, Thủ Khoa Huân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "Ông Ích Khiêm",
+    "secondAddress": "Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6842451685",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "Đường Ông Ích Khiêm",
+    "secondAddress": "Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7296009586",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Ông Ích Khiêm",
+    "secondAddress": "Ông Ích Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7298324386",
+    "secondId": "osm-node-7300993488",
+    "name": "ĐứcMẹLaVang",
+    "kind": "sightseeing",
+    "distanceMeters": 12,
+    "firstAddress": "16.709739, 107.195708",
+    "secondAddress": "16.709630, 107.195691",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295722185",
+    "secondId": "osm-node-7300994585",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Xuân Diệm",
+    "secondAddress": "Xuân Diệm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7296009588",
+    "secondId": "osm-node-7300994585",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 23,
+    "firstAddress": "Xuân Diệm",
+    "secondAddress": "Xuân Diệm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7256977085",
+    "secondId": "osm-node-7301398385",
+    "name": "CF-Victory-Tổ 1-Ấp 1- TT.Tân Khai- Huyện hớn quản-tỉnh bình phước",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "11.560564, 106.615304",
+    "secondAddress": "11.560516, 106.615527",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7429858886",
+    "secondId": "osm-node-7463901085",
+    "name": "gạo Tẻ",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "9.594672, 105.965104",
+    "secondAddress": "9.594359, 105.965127",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7468563686",
+    "secondId": "osm-node-7468597785",
+    "name": "THUÝxàbang",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "Bàu Sen",
+    "secondAddress": "Bàu Sen",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4364361735",
+    "secondId": "osm-node-8129190713",
+    "name": "Nhà Hàng & Cà Phê EMM's",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "110 D1, Trần Huy Liệu, Ha Noi, Hanoi",
+    "secondAddress": "110 D1, Trần Huy Liệu, Hà Nội, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8337349917",
+    "secondId": "osm-node-8344894817",
+    "name": "khu vui chơi Đô kid",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "11.525118, 106.871022",
+    "secondAddress": "11.525116, 106.871010",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405573",
+    "secondId": "osm-node-8357405574",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "381 Đường Hoàng Tăng Bí, Hà Nội",
+    "secondAddress": "373 Đường Hoàng Tăng Bí, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405573",
+    "secondId": "osm-node-8357405578",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "381 Đường Hoàng Tăng Bí, Hà Nội",
+    "secondAddress": "72 Đường Hoàng Tăng Bí, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405574",
+    "secondId": "osm-node-8357405578",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 90,
+    "firstAddress": "373 Đường Hoàng Tăng Bí, Hà Nội",
+    "secondAddress": "72 Đường Hoàng Tăng Bí, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351201",
+    "secondId": "osm-node-8414351261",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351639",
+    "secondId": "osm-node-8414351717",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 77,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351639",
+    "secondId": "osm-node-8414351784",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 67,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352003",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 42,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352079",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 68,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352003",
+    "secondId": "osm-node-8414352079",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352003",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 46,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352079",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 71,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414352302",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 84,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352302",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 58,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 46,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 92,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352302",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 37,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414352455",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352455",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 90,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414352519",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 100,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351142",
+    "secondId": "osm-node-8414352673",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 57,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352598",
+    "secondId": "osm-node-8414352673",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 73,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352752",
+    "secondId": "osm-node-8414352831",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 44,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414352831",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352752",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 87,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352831",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352908",
+    "secondId": "osm-node-8414353056",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352908",
+    "secondId": "osm-node-8414353198",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353056",
+    "secondId": "osm-node-8414353198",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353132",
+    "secondId": "osm-node-8414353277",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 48,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414353277",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 80,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353056",
+    "secondId": "osm-node-8414353356",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353198",
+    "secondId": "osm-node-8414353356",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 48,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414353435",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 64,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353356",
+    "secondId": "osm-node-8414353509",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 61,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352455",
+    "secondId": "osm-node-8414353509",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 53,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353435",
+    "secondId": "osm-node-8414353577",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 55,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414353656",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353577",
+    "secondId": "osm-node-8414353656",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 56,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352977",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353656",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 47,
+    "firstAddress": "Lê Thị Hồng",
+    "secondAddress": "Lê Thị Hồng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8808558377",
+    "secondId": "osm-node-8822685817",
+    "name": "Han Huyen Homestay",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "38 Ngô Quyền, Hoi An",
+    "secondAddress": "15.874626, 108.327175",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5983124785",
+    "secondId": "osm-node-9252326417",
+    "name": "Bánh Cuốn Bà Hạnh",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "21.029096, 105.848748",
+    "secondAddress": "21.029038, 105.848721",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6813499477",
+    "secondId": "osm-node-9584911947",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "10.778250, 106.680003",
+    "secondAddress": "10.778587, 106.680013",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9587269855",
+    "secondId": "osm-node-9587489388",
+    "name": "Jumbo Seafood",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "10.773479, 106.706095",
+    "secondAddress": "10.773349, 106.706250",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2340161840",
+    "secondId": "osm-node-9593578320",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "208 Trần Văn Trà",
+    "secondAddress": "10.721356, 106.714346",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9727101817",
+    "secondId": "osm-node-9727331917",
+    "name": "Phú Quốc Sim",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "10.249506, 103.985209",
+    "secondAddress": "10.249478, 103.985102",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6698378755",
+    "secondId": "osm-node-9921292561",
+    "name": "Burger King",
+    "kind": "food",
+    "distanceMeters": 93,
+    "firstAddress": "16.053307, 108.202586",
+    "secondAddress": "16.052669, 108.203151",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4729196890",
+    "secondId": "osm-node-9921300161",
+    "name": "Quan Cam",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "58 Le Loi, Hue",
+    "secondAddress": "16.470104, 107.593675",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6698378752",
+    "secondId": "osm-node-9921315930",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 77,
+    "firstAddress": "16.053606, 108.202362",
+    "secondAddress": "16.053408, 108.203054",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921739917",
+    "secondId": "osm-node-9921740017",
+    "name": "Đất",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "10.338302, 107.078597",
+    "secondAddress": "10.337839, 107.078635",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9959092217",
+    "secondId": "osm-node-9959105917",
+    "name": "Làng thêu An Hòa",
+    "kind": "sightseeing",
+    "distanceMeters": 26,
+    "firstAddress": "20.492612, 105.929352",
+    "secondAddress": "20.492846, 105.929400",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625535",
+    "secondId": "osm-node-9960625540",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 20,
+    "firstAddress": "10.958620, 106.829529",
+    "secondAddress": "10.958715, 106.829684",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625535",
+    "secondId": "osm-node-9960625544",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 9,
+    "firstAddress": "10.958620, 106.829529",
+    "secondAddress": "10.958666, 106.829602",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625540",
+    "secondId": "osm-node-9960625544",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 10,
+    "firstAddress": "10.958715, 106.829684",
+    "secondAddress": "10.958666, 106.829602",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10166537621",
+    "secondId": "osm-node-10166537627",
+    "name": "Quán bánh mì",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "21.069005, 105.761614",
+    "secondAddress": "21.069101, 105.761588",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10247214097",
+    "secondId": "osm-node-10255177808",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Đức Thắng",
+    "secondAddress": "85 P. Lê Văn Hiến, Đông Ngạc, Từ Liêm, Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10219271549",
+    "secondId": "osm-node-10258818730",
+    "name": "Cơm Ngon Hà Nội",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "Phố Văn Hội, Phường Đức Thắng, Hà Nội",
+    "secondAddress": "35 P. Văn Hội, Đông Ngạc, Từ Liêm, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10247214097",
+    "secondId": "osm-node-10262933715",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "Phường Đức Thắng",
+    "secondAddress": "21.073934, 105.773589",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255177808",
+    "secondId": "osm-node-10262933715",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "85 P. Lê Văn Hiến, Đông Ngạc, Từ Liêm, Hà Nội, Việt Nam",
+    "secondAddress": "21.073934, 105.773589",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255177807",
+    "secondId": "osm-node-10262933717",
+    "name": "Cafe Nhà Kê",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "1 Ngõ 85 Lê Văn Hiến, Đông Ngạc, Từ Liêm, Hà Nội, Việt Nam",
+    "secondAddress": "21.073858, 105.773640",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4504646891",
+    "secondId": "osm-node-10298693328",
+    "name": "Bánh cuốn gia truyền thanh vân",
+    "kind": "food",
+    "distanceMeters": 30,
+    "firstAddress": "14 Hàng Gà, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "14 Phố Hàng Gà, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3093689363",
+    "secondId": "osm-node-10539712109",
+    "name": "Cafe 43",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "43 Trần Cao Vân, Hoi An",
+    "secondAddress": "43 Trần Cao Vân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10605404806",
+    "secondId": "osm-node-10605404905",
+    "name": "TA coffee",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "F7-8, Tuyên Quang",
+    "secondAddress": "F7-8, Tuyên Quang",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10648787605",
+    "secondId": "osm-node-10649495905",
+    "name": "Bún đậu Thanh Hằng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "21.036171, 105.853100",
+    "secondAddress": "5 Phố Mã Mây, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10660341005",
+    "secondId": "osm-node-10669431106",
+    "name": "Bánh rán bà Ninh",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "20.792421, 106.632070",
+    "secondAddress": "20.792533, 106.632030",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3514125539",
+    "secondId": "osm-node-10783518305",
+    "name": "Bánh Mì 25",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "25 Hàng Cá, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "25 Hàng Cá, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10811339728",
+    "secondId": "osm-node-10814116305",
+    "name": "Mai Chau Dreams Homestay",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Pom Coọng, bản Lác, Mai Châu, Hòa Bình",
+    "secondAddress": "Bản Lác - Pom Coong, Mai Châu, Viêt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10126113417",
+    "secondId": "osm-node-10875254005",
+    "name": "Thia Go",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "16.052962, 108.241507",
+    "secondAddress": "16.053212, 108.241530",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11297601823",
+    "secondId": "osm-node-11297601824",
+    "name": "Cà phê Tháng Năm",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "21.035949, 105.834036",
+    "secondAddress": "21.036161, 105.834085",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11308870517",
+    "secondId": "osm-node-11332720856",
+    "name": "Hai Nam Boutique Hotel",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "10.773717, 106.698897",
+    "secondAddress": "10.773757, 106.698778",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11385661978",
+    "secondId": "osm-node-11385662685",
+    "name": "Bánh Xèo",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "13.765058, 109.217158",
+    "secondAddress": "13.764935, 109.217417",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4364106490",
+    "secondId": "osm-node-11449233364",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "21.025214, 105.854348",
+    "secondAddress": "21.025293, 105.854542",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5251628561",
+    "secondId": "osm-node-11461476601",
+    "name": "Bánh Canh Việt",
+    "kind": "food",
+    "distanceMeters": 69,
+    "firstAddress": "342 Nguyễn Văn Cừ",
+    "secondAddress": "10.043361, 105.764708",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5255356021",
+    "secondId": "osm-node-11464505970",
+    "name": "Xoi Cat Lam",
+    "kind": "food",
+    "distanceMeters": 20,
+    "firstAddress": "21.032181, 105.846734",
+    "secondAddress": "21.032044, 105.846615",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921316651",
+    "secondId": "osm-node-11491185593",
+    "name": "Chốt Cafe",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "16.455411, 107.597495",
+    "secondAddress": "338 Phan Chu Trinh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405059",
+    "secondId": "osm-node-11491405060",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 39,
+    "firstAddress": "6B Đường Thành, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "2D Đường Thành, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11527158960",
+    "secondId": "osm-node-11527179496",
+    "name": "NAM MÔ ĐA BẢO PHẬT",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "12.304569, 109.217901",
+    "secondAddress": "12.304507, 109.217881",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11533134437",
+    "secondId": "osm-node-11533134438",
+    "name": "The Log Restaurant",
+    "kind": "food",
+    "distanceMeters": 32,
+    "firstAddress": "10.790007, 106.702318",
+    "secondAddress": "8 Nguyễn Bỉnh Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405060",
+    "secondId": "osm-node-11609621388",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 39,
+    "firstAddress": "2D Đường Thành, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "21.032947, 105.846019",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405059",
+    "secondId": "osm-node-11609621388",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "6B Đường Thành, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "21.032947, 105.846019",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11500070704",
+    "secondId": "osm-node-11649543059",
+    "name": "Miến lươn Tân Tân",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "17 Phố Tuệ Tĩnh, Hà Nội, Hà Nội",
+    "secondAddress": "16 Phố Tuệ Tĩnh, Hà Nội, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5349083324",
+    "secondId": "osm-node-11655732869",
+    "name": "Square Coffee",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "17.463036, 106.624610",
+    "secondAddress": "17.463323, 106.624772",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6466626246",
+    "secondId": "osm-node-11671813065",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 85,
+    "firstAddress": "29 Phố Hàng Giầy, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "69 Phố Hàng Buồm, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6657810885",
+    "secondId": "osm-node-11671813065",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 77,
+    "firstAddress": "29 Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "69 Phố Hàng Buồm, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11696224408",
+    "secondId": "osm-node-11696357168",
+    "name": "Na Huy Restaurant",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "15.913446, 108.338242",
+    "secondAddress": "15.913425, 108.338317",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11697617184",
+    "secondId": "osm-node-11701283129",
+    "name": "Phoenix Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "15.912891, 108.338257",
+    "secondAddress": "15.913010, 108.338044",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823647229",
+    "secondId": "osm-node-11823699470",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "153 Đường Đỗ Hành, Phan Thiết, Bình Thuận",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11301313717",
+    "secondId": "osm-node-11889802982",
+    "name": "Núi B'Nom Potial",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "11.733806, 107.730115",
+    "secondAddress": "11.733793, 107.730110",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11508368683",
+    "secondId": "osm-node-11892143447",
+    "name": "Núi Lantra",
+    "kind": "sightseeing",
+    "distanceMeters": 1,
+    "firstAddress": "11.643431, 108.207731",
+    "secondAddress": "11.643436, 108.207730",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11508370408",
+    "secondId": "osm-node-11892143541",
+    "name": "Núi Brăh Yàng",
+    "kind": "sightseeing",
+    "distanceMeters": 1,
+    "firstAddress": "11.565458, 108.168888",
+    "secondAddress": "11.565463, 108.168888",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7248365886",
+    "secondId": "osm-node-11929829169",
+    "name": "Làng nghề Trường Sơn",
+    "kind": "sightseeing",
+    "distanceMeters": 68,
+    "firstAddress": "08 Trường Sơn",
+    "secondAddress": "12.213571, 109.200534",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122292",
+    "secondId": "osm-node-12078134476",
+    "name": "Choo Choo Coffee",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "98 Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122291",
+    "secondId": "osm-node-12078134477",
+    "name": "Coffee Chill 96",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134469",
+    "secondId": "osm-node-12078134479",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 59,
+    "firstAddress": "116 Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134469",
+    "secondId": "osm-node-12078134481",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 71,
+    "firstAddress": "116 Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134479",
+    "secondId": "osm-node-12078134481",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122284",
+    "secondId": "osm-node-12078134482",
+    "name": "Hảo Hảo Coffee",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "80 Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5450425721",
+    "secondId": "osm-node-12296322601",
+    "name": "So'n Hu'o'ng",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "22.959407, 104.948301",
+    "secondAddress": "22.959392, 104.948532",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12299561532",
+    "secondId": "osm-node-12299561533",
+    "name": "French 105 mm cannon",
+    "kind": "sightseeing",
+    "distanceMeters": 49,
+    "firstAddress": "21.385743, 103.009725",
+    "secondAddress": "21.386184, 103.009761",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12345255101",
+    "secondId": "osm-node-12372805701",
+    "name": "Gé Cafe",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "16.063954, 108.222668",
+    "secondAddress": "16.063920, 108.222658",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10690009990",
+    "secondId": "osm-node-12466418009",
+    "name": "Okkio",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "10.775772, 106.703233",
+    "secondAddress": "10.776032, 106.703328",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4716178797",
+    "secondId": "osm-node-12492265366",
+    "name": "Khỉ vàng",
+    "kind": "sightseeing",
+    "distanceMeters": 91,
+    "firstAddress": "21.030236, 105.807065",
+    "secondAddress": "21.030335, 105.807938",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12492312457",
+    "secondId": "osm-node-12492312473",
+    "name": "Nai",
+    "kind": "sightseeing",
+    "distanceMeters": 95,
+    "firstAddress": "21.031641, 105.805825",
+    "secondAddress": "21.031258, 105.806646",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10289076109",
+    "secondId": "osm-node-12545967801",
+    "name": "Pho Viet Nam",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "14 Phạm Hồng Thái",
+    "secondAddress": "10.771256, 106.696080",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6282834186",
+    "secondId": "osm-node-12566952101",
+    "name": "Bánh Canh Cua Gia Định",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "75 Lý Thường Kiệt",
+    "secondAddress": "18 Quang Trung",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12167609716",
+    "secondId": "osm-node-12624765801",
+    "name": "McDonald's",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "16.060788, 108.222288",
+    "secondAddress": "16.060883, 108.222118",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12629819201",
+    "secondId": "osm-node-12629821001",
+    "name": "Khach san Thuy Linh",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "QL30, Mỹ Long, Cao Lãnh, Đồng Tháp.",
+    "secondAddress": "QL30, Mỹ Long, Cao Lãnh, Đồng Tháp.",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12633671601",
+    "secondId": "osm-node-12638210301",
+    "name": "Mộc Cafe Garden",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "10.590641, 106.676580",
+    "secondAddress": "10.590616, 106.676617",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12759026101",
+    "secondId": "osm-node-12759088201",
+    "name": "Quán Bụi",
+    "kind": "food",
+    "distanceMeters": 20,
+    "firstAddress": "222-224, Lê Thánh Tôn",
+    "secondAddress": "222-224, Lê Thánh Tôn",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11391772480",
+    "secondId": "osm-node-12797614657",
+    "name": "Panda Cafe",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "1350 Trần Hưng Đạo",
+    "secondAddress": "1440 Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5047534424",
+    "secondId": "osm-node-12805852194",
+    "name": "Khu Tưởng Niệm Chiến Sĩ Gạc Ma",
+    "kind": "sightseeing",
+    "distanceMeters": 53,
+    "firstAddress": "12.085310, 109.191941",
+    "secondAddress": "12.085233, 109.192422",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12382574001",
+    "secondId": "osm-node-12839924378",
+    "name": "Golden Lotus",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "16.050968, 108.247119",
+    "secondAddress": "16.050882, 108.246914",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671301",
+    "secondId": "osm-node-12846757302",
+    "name": "Ganh",
+    "kind": "food",
+    "distanceMeters": 0,
+    "firstAddress": "16.047773, 108.241378",
+    "secondAddress": "16.047773, 108.241378",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671305",
+    "secondId": "osm-node-12846757402",
+    "name": "Korean traditional",
+    "kind": "food",
+    "distanceMeters": 0,
+    "firstAddress": "16.049620, 108.245620",
+    "secondAddress": "16.049620, 108.245620",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671302",
+    "secondId": "osm-node-12846758101",
+    "name": "Sandy Bay",
+    "kind": "lodging",
+    "distanceMeters": 0,
+    "firstAddress": "16.048995, 108.240821",
+    "secondAddress": "16.048995, 108.240821",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886075",
+    "secondId": "osm-node-13006886076",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 70,
+    "firstAddress": "15.935331, 107.538304",
+    "secondAddress": "15.935496, 107.538936",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886073",
+    "secondId": "osm-node-13006886076",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 83,
+    "firstAddress": "15.934948, 107.539457",
+    "secondAddress": "15.935496, 107.538936",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886075",
+    "secondId": "osm-node-13006886077",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 32,
+    "firstAddress": "15.935331, 107.538304",
+    "secondAddress": "15.935043, 107.538288",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886076",
+    "secondId": "osm-node-13006886077",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 86,
+    "firstAddress": "15.935496, 107.538936",
+    "secondAddress": "15.935043, 107.538288",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11856893767",
+    "secondId": "osm-node-13027082984",
+    "name": "Đồi B'Nom Chérian",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "12.078450, 107.761812",
+    "secondAddress": "12.078450, 107.761812",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4742476776",
+    "secondId": "osm-node-13027088834",
+    "name": "Đồi Hố Bom",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "12.029861, 107.724214",
+    "secondAddress": "12.029862, 107.724214",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403527",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 73,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.363277, 105.309664",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403528",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 59,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.364452, 105.309842",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 35,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.363841, 105.309461",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "23.363277, 105.309664",
+    "secondAddress": "23.363841, 105.309461",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 78,
+    "firstAddress": "23.364452, 105.309842",
+    "secondAddress": "23.363841, 105.309461",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.363619, 105.309525",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 41,
+    "firstAddress": "23.363277, 105.309664",
+    "secondAddress": "23.363619, 105.309525",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "23.363841, 105.309461",
+    "secondAddress": "23.363619, 105.309525",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 98,
+    "firstAddress": "23.364452, 105.309842",
+    "secondAddress": "23.363619, 105.309525",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.364058, 105.309592",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 87,
+    "firstAddress": "23.363277, 105.309664",
+    "secondAddress": "23.364058, 105.309592",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "23.363841, 105.309461",
+    "secondAddress": "23.364058, 105.309592",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "23.363619, 105.309525",
+    "secondAddress": "23.364058, 105.309592",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 51,
+    "firstAddress": "23.364452, 105.309842",
+    "secondAddress": "23.364058, 105.309592",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 90,
+    "firstAddress": "23.363277, 105.309664",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "23.363841, 105.309461",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 61,
+    "firstAddress": "23.363619, 105.309525",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "23.364452, 105.309842",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403531",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 29,
+    "firstAddress": "23.364058, 105.309592",
+    "secondAddress": "23.364068, 105.309871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 62,
+    "firstAddress": "23.363919, 105.309789",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 33,
+    "firstAddress": "23.363277, 105.309664",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 72,
+    "firstAddress": "23.363841, 105.309461",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "23.363619, 105.309525",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403531",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 84,
+    "firstAddress": "23.364058, 105.309592",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403532",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 76,
+    "firstAddress": "23.364068, 105.309871",
+    "secondAddress": "23.363387, 105.309969",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13173722614",
+    "secondId": "osm-node-13173722615",
+    "name": "Nhà hàng My Hưởng",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "1255 Đường Quang Trung, Bắc Ninh, Bac Ninh",
+    "secondAddress": "54 Đường Nguyễn Duy Trinh, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5609998737",
+    "secondId": "osm-node-13185847339",
+    "name": "Vườn Chay Giác Duyên",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "13 Trần Khắc Trân, Phường Tân Định, Quận 1, TP Hồ Chí Minh",
+    "secondAddress": "10.792692, 106.691167",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5625696021",
+    "secondId": "osm-node-13204937554",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "16.057248, 108.202158",
+    "secondAddress": "16.056994, 108.202591",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13282529025",
+    "secondId": "osm-node-13282898097",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 53,
+    "firstAddress": "22.335010, 103.840671",
+    "secondAddress": "22.334535, 103.840585",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7138469785",
+    "secondId": "osm-node-13288936111",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 79,
+    "firstAddress": "16.061728, 108.223473",
+    "secondAddress": "16.062228, 108.223993",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6315288819",
+    "secondId": "osm-node-13303889782",
+    "name": "Burger King",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "10.768326, 106.692598",
+    "secondAddress": "10.768355, 106.692634",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8834925723",
+    "secondId": "osm-node-13305913905",
+    "name": "Núi Ông Diêu",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.221541, 104.005186",
+    "secondAddress": "10.221542, 104.005186",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4753981641",
+    "secondId": "osm-node-13305913906",
+    "name": "Núi Gành Gió",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.250772, 103.951594",
+    "secondAddress": "10.250772, 103.951594",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8836796566",
+    "secondId": "osm-node-13305913909",
+    "name": "Núi Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.394505, 103.962583",
+    "secondAddress": "10.394505, 103.962583",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8837127028",
+    "secondId": "osm-node-13305913910",
+    "name": "Núi Đá Bạc",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.254501, 104.069783",
+    "secondAddress": "10.254501, 104.069783",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11609677735",
+    "secondId": "osm-node-13305913911",
+    "name": "Núi Ông Thầy",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.294927, 104.061266",
+    "secondAddress": "10.294928, 104.061266",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11609677736",
+    "secondId": "osm-node-13305913912",
+    "name": "Núi Chúa",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.377712, 104.038810",
+    "secondAddress": "10.377713, 104.038810",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8836901618",
+    "secondId": "osm-node-13305913913",
+    "name": "Núi Vo Quấp",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "10.341423, 104.058438",
+    "secondAddress": "10.341423, 104.058438",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13305569267",
+    "secondId": "osm-node-13307615812",
+    "name": "A25",
+    "kind": "lodging",
+    "distanceMeters": 96,
+    "firstAddress": "167 Phạm Ngũ Lão",
+    "secondAddress": "10.768649, 106.693513",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13336327015",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13336327016",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327015",
+    "secondId": "osm-node-13336327016",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 58,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327016",
+    "secondId": "osm-node-13336327017",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 57,
+    "firstAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "27 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13340704387",
+    "secondId": "osm-node-13340704388",
+    "name": "Bún chả",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "21.003806, 105.779408",
+    "secondAddress": "21.003867, 105.779377",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13420752136",
+    "secondId": "osm-node-13420752137",
+    "name": "Phở",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "10.794189, 106.701686",
+    "secondAddress": "10.794083, 106.701608",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7074254686",
+    "secondId": "osm-node-13426495801",
+    "name": "The Home Pizza",
+    "kind": "food",
+    "distanceMeters": 78,
+    "firstAddress": "10.196967, 103.968188",
+    "secondAddress": "129 Trần Hưng Đạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327019",
+    "secondId": "osm-node-13456334725",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "25/93, Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "362/20, Hẻm 25 Thạnh Lộc 19, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327013",
+    "secondId": "osm-node-13456334726",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "358/10/4, Hẻm 25/42 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "358/16, Hẻm 25/42 Thạnh Lộc 19, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 85,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327015",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327016",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 64,
+    "firstAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327017",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "27 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12896159802",
+    "secondId": "osm-node-13463353101",
+    "name": "May Bowls Muine",
+    "kind": "food",
+    "distanceMeters": 44,
+    "firstAddress": "246/2 Nguyễn Đình Chiểu, khu phố 3, Thành phố Phan Thiết, Bình Thuận",
+    "secondAddress": "10.953376, 108.247176",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12452684151",
+    "secondId": "osm-node-13485154792",
+    "name": "Phuc Long",
+    "kind": "food",
+    "distanceMeters": 44,
+    "firstAddress": "10.784249, 106.699788",
+    "secondAddress": "10.784577, 106.699560",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7112048385",
+    "secondId": "osm-node-13504058201",
+    "name": "Tuan's Vietnamese Cuisine",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "12.233350, 109.196461",
+    "secondAddress": "Trần Quang Khải",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10065434255",
+    "secondId": "osm-node-13542366200",
+    "name": "Phở Anh",
+    "kind": "food",
+    "distanceMeters": 23,
+    "firstAddress": "10.784670, 106.682885",
+    "secondAddress": "10.784465, 106.682871",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921315930",
+    "secondId": "osm-node-13542865076",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "16.053408, 108.203054",
+    "secondAddress": "16.052531, 108.203043",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13301356140",
+    "secondId": "osm-node-13542865092",
+    "name": "Big Bowl",
+    "kind": "food",
+    "distanceMeters": 82,
+    "firstAddress": "16.053076, 108.202603",
+    "secondAddress": "16.052534, 108.203128",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4164895890",
+    "secondId": "osm-node-13580421901",
+    "name": "Chops",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "4 Phố Quảng An, Hà Nội, Hà Nội",
+    "secondAddress": "4 Phố Quảng An, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878502",
+    "secondId": "osm-node-13584878605",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 50,
+    "firstAddress": "11.541433, 107.819743",
+    "secondAddress": "11.541594, 107.819315",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878502",
+    "secondId": "osm-node-13584879001",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "11.541433, 107.819743",
+    "secondAddress": "11.541401, 107.819855",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878605",
+    "secondId": "osm-node-13584879001",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 63,
+    "firstAddress": "11.541594, 107.819315",
+    "secondAddress": "11.541401, 107.819855",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13593119304",
+    "secondId": "osm-node-13593119305",
+    "name": "BBQ",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "11.952492, 108.437700",
+    "secondAddress": "11.952494, 108.437546",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13456334725",
+    "secondId": "osm-node-13688604730",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 79,
+    "firstAddress": "362/20, Hẻm 25 Thạnh Lộc 19, Thành phố Hồ Chí Minh",
+    "secondAddress": "69/14, Hẻm 69 Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13456334780",
+    "secondId": "osm-node-13688604730",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 67,
+    "firstAddress": "109/1, Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "secondAddress": "69/14, Hẻm 69 Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13685861401",
+    "secondId": "osm-node-13690101201",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 18,
+    "firstAddress": "10.400934, 107.255808",
+    "secondAddress": "10.400776, 107.255796",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13685861401",
+    "secondId": "osm-node-13690260203",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "10.400934, 107.255808",
+    "secondAddress": "10.400792, 107.255776",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13690101201",
+    "secondId": "osm-node-13690260203",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 3,
+    "firstAddress": "10.400776, 107.255796",
+    "secondAddress": "10.400792, 107.255776",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12520021059",
+    "secondId": "osm-node-13797751701",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 34,
+    "firstAddress": "110 Hậu Giang, Ho Chi Minh City",
+    "secondAddress": "110-112, Đường Hậu Giang",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4252850543",
+    "secondId": "osm-node-13797933901",
+    "name": "Bánh Khọt Cô Ba",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "1 Hoàng Hoa Thám",
+    "secondAddress": "10.340704, 107.078344",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13848962501",
+    "secondId": "osm-node-13848962502",
+    "name": "Heritage Charm",
+    "kind": "lodging",
+    "distanceMeters": 8,
+    "firstAddress": "20.265851, 105.921515",
+    "secondAddress": "20.265777, 105.921498",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13958363786",
+    "secondId": "osm-node-13979166286",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "12.247779, 109.196150",
+    "secondAddress": "12.247852, 109.195248",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13200843861",
+    "secondId": "osm-node-14045090483",
+    "name": "Star Cafe",
+    "kind": "food",
+    "distanceMeters": 60,
+    "firstAddress": "16.055591, 108.202801",
+    "secondAddress": "16.055491, 108.202245",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14085447796",
+    "secondId": "osm-node-14085464612",
+    "name": "Nuoc Mia",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "20.856573, 106.675816",
+    "secondAddress": "20.856362, 106.675708",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13511150201",
+    "secondId": "osm-node-14219070301",
+    "name": "Phở Cuốn Chinh Thắng",
+    "kind": "food",
+    "distanceMeters": 46,
+    "firstAddress": "21.046608, 105.841200",
+    "secondAddress": "4A Phố Lạc Chinh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13110584901",
+    "secondId": "osm-node-14225544590",
+    "name": "AHA CaFe",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "21.027805, 105.793503",
+    "secondAddress": "N09B1, Phố Thành Thái, Hà Nội, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13007772801",
+    "secondId": "osm-node-14229733401",
+    "name": "Sa Môc",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "22.300629, 103.892501",
+    "secondAddress": "22.300426, 103.892223",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14241623858",
+    "secondId": "osm-node-14241623859",
+    "name": "Thuận Ký Mì Gia",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "131 Đường số 1, Thành phố Hồ Chí Minh",
+    "secondAddress": "129 Đường số 1, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12475675820",
+    "secondId": "osm-node-14245109972",
+    "name": "Khao Lao",
+    "kind": "food",
+    "distanceMeters": 69,
+    "firstAddress": "Đường Lý Thái Tổ, Bắc Ninh, Bắc Ninh",
+    "secondAddress": "Đường Lý Thái Tổ, Thành phố Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253806501",
+    "secondId": "osm-node-14253868901",
+    "name": "Poomba",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "21.018085, 105.780365",
+    "secondAddress": "21.018070, 105.780367",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14254237401",
+    "secondId": "osm-node-14254263799",
+    "name": "Highlands coffee",
+    "kind": "food",
+    "distanceMeters": 82,
+    "firstAddress": "12.664523, 108.117133",
+    "secondAddress": "12.665084, 108.117630",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5311759821",
+    "secondId": "osm-node-14298923317",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "10.776528, 106.683713",
+    "secondAddress": "10.776694, 106.683445",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14309360814",
+    "secondId": "osm-node-14309490290",
+    "name": "The Grand Cafe",
+    "kind": "food",
+    "distanceMeters": 37,
+    "firstAddress": "10.486066, 107.454875",
+    "secondAddress": "10.485808, 107.454666",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253801201",
+    "secondId": "osm-node-14318787201",
+    "name": "MADANG",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "21.018794, 105.780507",
+    "secondAddress": "Phố Trần Văn Lai",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253837001",
+    "secondId": "osm-node-14318830301",
+    "name": "Janggunzip",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "0772 041 234",
+    "secondAddress": "Đường Phạm Hùng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14344105958",
+    "secondId": "osm-node-14346479401",
+    "name": "Phở Bắc Hạnh",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "16.074975, 108.230872",
+    "secondAddress": "16.074917, 108.230960",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13747116301",
+    "secondId": "osm-node-14350708301",
+    "name": "The Q Hotel",
+    "kind": "lodging",
+    "distanceMeters": 0,
+    "firstAddress": "87-89-91, Nguyen Truong To",
+    "secondAddress": "87 Phố Nguyễn Trường Tộ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-75223418",
+    "secondId": "osm-way-75223426",
+    "name": "Tien Dat",
+    "kind": "lodging",
+    "distanceMeters": 76,
+    "firstAddress": "10.952771, 108.213215",
+    "secondAddress": "10.952109, 108.213386",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-148033228",
+    "secondId": "osm-way-148033230",
+    "name": "Công viên Trần Hưng Đạo",
+    "kind": "sightseeing",
+    "distanceMeters": 80,
+    "firstAddress": "10.926895, 108.101499",
+    "secondAddress": "10.926968, 108.102229",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-166553797",
+    "secondId": "osm-way-167989649",
+    "name": "KTX D1 + D2",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "10.034273, 105.771298",
+    "secondAddress": "10.034517, 105.771224",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9584824717",
+    "secondId": "osm-way-193142046",
+    "name": "Khách Sạn Novotel Saigon Centre",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "10.784568, 106.696055",
+    "secondAddress": "167 Hai Bà Trưng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-206878069",
+    "secondId": "osm-way-206878070",
+    "name": "Mekong Lodge",
+    "kind": "lodging",
+    "distanceMeters": 47,
+    "firstAddress": "10.323990, 106.044869",
+    "secondAddress": "10.324235, 106.045218",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2486220932",
+    "secondId": "osm-way-240937747",
+    "name": "Rex Hotel",
+    "kind": "lodging",
+    "distanceMeters": 17,
+    "firstAddress": "20.834018, 106.678337",
+    "secondAddress": "20.833863, 106.678350",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-259364933",
+    "secondId": "osm-way-260961850",
+    "name": "Saigon 85",
+    "kind": "lodging",
+    "distanceMeters": 34,
+    "firstAddress": "85 Thùy Vân",
+    "secondAddress": "85 Thùy Vân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9587618724",
+    "secondId": "osm-way-262963870",
+    "name": "Công viên Làng Hoa Gò Vấp",
+    "kind": "sightseeing",
+    "distanceMeters": 66,
+    "firstAddress": "10.842088, 106.656535",
+    "secondAddress": "Nguyễn Văn Khối, Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4733234323",
+    "secondId": "osm-way-263508050",
+    "name": "Hoàng Long",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "249 Thủ Khoa Huân",
+    "secondAddress": "10.932832, 108.111262",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4733888825",
+    "secondId": "osm-way-263508390",
+    "name": "Đồi Dương",
+    "kind": "lodging",
+    "distanceMeters": 68,
+    "firstAddress": "209 Lê Lợi",
+    "secondAddress": "10.924601, 108.113539",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4740889021",
+    "secondId": "osm-way-263508393",
+    "name": "Bình Minh",
+    "kind": "lodging",
+    "distanceMeters": 77,
+    "firstAddress": "211 Lê Lợi",
+    "secondAddress": "10.925212, 108.114197",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2281493560",
+    "secondId": "osm-way-283717015",
+    "name": "The Cliff Resort",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "10.937321, 108.178764",
+    "secondAddress": "10.937113, 108.179191",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2982170534",
+    "secondId": "osm-way-283717034",
+    "name": "Poshanu Resort",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "10.936611, 108.178174",
+    "secondAddress": "10.937198, 108.178124",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1390208350",
+    "secondId": "osm-way-330873394",
+    "name": "Thai hoa muine resort",
+    "kind": "lodging",
+    "distanceMeters": 34,
+    "firstAddress": "56 Huỳnh Thúc Kháng",
+    "secondAddress": "10.949529, 108.258577",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-336053458",
+    "secondId": "osm-way-336053459",
+    "name": "Công viên Thắng Lợi",
+    "kind": "sightseeing",
+    "distanceMeters": 89,
+    "firstAddress": "11.315680, 106.093863",
+    "secondAddress": "11.315156, 106.094482",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4062613623",
+    "secondId": "osm-way-403665543",
+    "name": "Bao Quynh",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "26 Nguyễn Đình Chiểu, Mui Ne, Phan Thiet",
+    "secondAddress": "26 Nguyễn Đình Chiểu, Mui Ne, Phan Thiet",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-767010917",
+    "secondId": "osm-way-407649216",
+    "name": "Peaceful Resort",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "10.717308, 108.001396",
+    "secondAddress": "10.717328, 108.001179",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5251607348",
+    "secondId": "osm-way-455256288",
+    "name": "Mường Thanh Hotel",
+    "kind": "lodging",
+    "distanceMeters": 41,
+    "firstAddress": "10.042578, 105.790285",
+    "secondAddress": "10.042232, 105.790422",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6531727385",
+    "secondId": "osm-way-457745431",
+    "name": "PE97",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "97 Tỉnh lộ 706B",
+    "secondAddress": "10.944559, 108.180815",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2057009068",
+    "secondId": "osm-way-470209797",
+    "name": "Ocean Star Resort",
+    "kind": "lodging",
+    "distanceMeters": 40,
+    "firstAddress": "22 Nguyễn Đình Chiểu",
+    "secondAddress": "10.943845, 108.195550",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3093676888",
+    "secondId": "osm-way-540450017",
+    "name": "VDB Nha Trang Hotel",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "50 Phạm Văn Đồng, Nha Trang",
+    "secondAddress": "12.278872, 109.202461",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5211690157",
+    "secondId": "osm-way-543238382",
+    "name": "Nhà trọ sinh viên Thành Phát",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "Cần Thơ",
+    "secondAddress": "Cần Thơ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-543238430",
+    "secondId": "osm-way-543238431",
+    "name": "Công viên 178",
+    "kind": "sightseeing",
+    "distanceMeters": 24,
+    "firstAddress": "10.021783, 105.767366",
+    "secondAddress": "10.021574, 105.767428",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6144406489",
+    "secondId": "osm-way-543247020",
+    "name": "Nhà Nghỉ Mekong Logis",
+    "kind": "lodging",
+    "distanceMeters": 27,
+    "firstAddress": "10.032915, 105.776247",
+    "secondAddress": "10.033062, 105.776051",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1783216036",
+    "secondId": "osm-way-543421594",
+    "name": "Khách sạn Hoa Phượng",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "10.045538, 105.780688",
+    "secondAddress": "12/14/16 Trần Phú, CẦN THƠ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5257032716",
+    "secondId": "osm-way-543819225",
+    "name": "Sheraton Cần Thơ",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "209 30 Tháng 4, Cần Thơ",
+    "secondAddress": "10.024287, 105.774472",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13742347291",
+    "secondId": "osm-way-543840816",
+    "name": "Lẩu Nướng 51",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "12D Hẻm 51 Đường 3 Tháng 2, Cần Thơ, Cần Thơ",
+    "secondAddress": "12D Hẻm 51 Đường 3 Tháng 2, Cần Thơ, Cần Thơ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5295283535",
+    "secondId": "osm-way-548086177",
+    "name": "Đài tưởng niệm Liệt sĩ Vân Canh",
+    "kind": "sightseeing",
+    "distanceMeters": 17,
+    "firstAddress": "21.036516, 105.729766",
+    "secondAddress": "21.036394, 105.729663",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372029211",
+    "secondId": "osm-way-556949612",
+    "name": "Thiên Ân Quán",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "18.346171, 105.893400",
+    "secondAddress": "18.346172, 105.893371",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372135859",
+    "secondId": "osm-way-556954867",
+    "name": "quán cơm 34 lý tự trọng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "34 Lý Tự Trọng, tp Hà Tĩnh",
+    "secondAddress": "18.341385, 105.899200",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372135859",
+    "secondId": "osm-way-556954986",
+    "name": "Quán cơm 34 Lý Tự Trọng",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "34 Lý Tự Trọng, tp Hà Tĩnh",
+    "secondAddress": "Lý Tự Trọng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373849174",
+    "secondId": "osm-way-556955005",
+    "name": "nhà hàng bún chả Que Tre",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Nguyễn Khắc Viện",
+    "secondAddress": "Nguyễn Khắc Viện",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373849176",
+    "secondId": "osm-way-556955008",
+    "name": "Nhà Hàng bún chả Hợp Thành",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Nguyễn Khắc Viện",
+    "secondAddress": "Nguyễn Khắc Viện",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373901771",
+    "secondId": "osm-way-557024956",
+    "name": "Nhà Hàng Tân Giang",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "18.340441, 105.902944",
+    "secondAddress": "18.340460, 105.902927",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373898306",
+    "secondId": "osm-way-557032998",
+    "name": "Café Athens",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "18.340717, 105.903343",
+    "secondAddress": "18.340725, 105.903361",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373921749",
+    "secondId": "osm-way-557053136",
+    "name": "Cafe Điện Ảnh",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "18.339481, 105.903953",
+    "secondAddress": "18.339482, 105.903931",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-557175763",
+    "secondId": "osm-way-557175765",
+    "name": "Công viên Yến Phi",
+    "kind": "sightseeing",
+    "distanceMeters": 64,
+    "firstAddress": "12.254292, 109.195774",
+    "secondAddress": "Phan Chu Trinh, Nha Trang, Khánh Hòa",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-565277229",
+    "secondId": "osm-way-565277667",
+    "name": "nhà hàng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "15.881122, 108.323258",
+    "secondAddress": "15.881096, 108.323292",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5672798426",
+    "secondId": "osm-way-565302845",
+    "name": "Cafe Nit",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "36 Lê Quý Đôn",
+    "secondAddress": "15.880635, 108.322257",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5444874593",
+    "secondId": "osm-way-565312042",
+    "name": "Thai Market",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "15.878558, 108.327629",
+    "secondAddress": "15.878578, 108.327628",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5619500624",
+    "secondId": "osm-way-577760711",
+    "name": "Thuý Bánh canh",
+    "kind": "food",
+    "distanceMeters": 55,
+    "firstAddress": "10.500291, 107.156526",
+    "secondAddress": "10.500137, 107.157001",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5629880510",
+    "secondId": "osm-way-589565576",
+    "name": "Caffe kimis",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "21.328601, 105.388597",
+    "secondAddress": "Nguyễn Tất Thành",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5648749657",
+    "secondId": "osm-way-591706501",
+    "name": "Thất tình Quán",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "20.833758, 105.346372",
+    "secondAddress": "4",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4131725789",
+    "secondId": "osm-way-612890930",
+    "name": "Địa đạo Phú Thọ Hòa",
+    "kind": "sightseeing",
+    "distanceMeters": 66,
+    "firstAddress": "Phú Thọ Hoà",
+    "secondAddress": "10.783706, 106.630970",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5894538758",
+    "secondId": "osm-way-624223367",
+    "name": "Cong Vien Duong 4",
+    "kind": "sightseeing",
+    "distanceMeters": 9,
+    "firstAddress": "10.736157, 106.670563",
+    "secondAddress": "10.736140, 106.670481",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6821692763",
+    "secondId": "osm-way-632374434",
+    "name": "hoa hiên",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "35 Trần Quang Khải, Hội An, Quảng Nam",
+    "secondAddress": "15.876787, 108.342621",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-261181197",
+    "secondId": "osm-way-669630370",
+    "name": "Công viên Võ Văn Kiệt",
+    "kind": "sightseeing",
+    "distanceMeters": 10,
+    "firstAddress": "10.940064, 108.105751",
+    "secondAddress": "10.940144, 108.105700",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13352502126",
+    "secondId": "osm-way-674904839",
+    "name": "Mai Boutique Villa Hoi An",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "15.883094, 108.326836",
+    "secondAddress": "15.883089, 108.326930",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-675081726",
+    "secondId": "osm-way-675104629",
+    "name": "Căn tin",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "9.924174, 106.345565",
+    "secondAddress": "9.923318, 106.345721",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6816894516",
+    "secondId": "osm-way-675609214",
+    "name": "Công viên Hòa Bình",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "10.929429, 108.115219",
+    "secondAddress": "10.929493, 108.115351",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-675609220",
+    "secondId": "osm-way-675609221",
+    "name": "Công viên Lộc Vừng",
+    "kind": "sightseeing",
+    "distanceMeters": 90,
+    "firstAddress": "10.930271, 108.115988",
+    "secondAddress": "10.930321, 108.116808",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-118541971",
+    "secondId": "osm-way-695775607",
+    "name": "Trung tâm Thanh thiếu nhi Huế",
+    "kind": "sightseeing",
+    "distanceMeters": 14,
+    "firstAddress": "8 Lê Lợi, Huế, Thừa Thiên - Huế",
+    "secondAddress": "16.459394, 107.582265",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6652681622",
+    "secondId": "osm-way-707995225",
+    "name": "Vườn Ốc WongNai",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "34 Trần Hưng Đạo, Vũng Tàu, Bà Rịa - Vũng Tàu",
+    "secondAddress": "34 Trần Hưng Đạo, Vũng Tàu, Bà Rịa - Vũng Tàu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2297147235",
+    "secondId": "osm-way-743778551",
+    "name": "Đài liệt sĩ",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "10.348905, 107.092707",
+    "secondAddress": "10.348922, 107.092764",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7018371481",
+    "secondId": "osm-way-750622142",
+    "name": "Lương ký Mì gia",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "1 Huỳnh Mẫn Đạt",
+    "secondAddress": "1 Huỳnh Mẫn Đạt",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-751042596",
+    "secondId": "osm-way-751042597",
+    "name": "đồng cỏ lau 3",
+    "kind": "sightseeing",
+    "distanceMeters": 52,
+    "firstAddress": "10.715576, 106.660173",
+    "secondAddress": "10.715119, 106.660080",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10243680039",
+    "secondId": "osm-way-751277591",
+    "name": "Khách Sạn Ruby Côn Đảo",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "15 Lê Duẩn, Côn Đảo, Bà Rịa Vũng Tàu",
+    "secondAddress": "15 Lê Duẩn, Côn Đảo, Bà Rịa Vũng Tàu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10311880272",
+    "secondId": "osm-way-764092577",
+    "name": "Vòng xoay Tân Thành",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "10.258859, 106.361399",
+    "secondAddress": "Bến Tre",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10311880271",
+    "secondId": "osm-way-764092578",
+    "name": "Vòng xoay Bình Nguyên",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "10.248504, 106.355659",
+    "secondAddress": "Bến Tre",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14246148025",
+    "secondId": "osm-way-770242602",
+    "name": "Công viên Vị Hoàng",
+    "kind": "sightseeing",
+    "distanceMeters": 52,
+    "firstAddress": "78 Vị Hoàng, Tỉnh Nam Định",
+    "secondAddress": "20.435204, 106.178442",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7324276966",
+    "secondId": "osm-way-770242619",
+    "name": "Quảng trường Thống Nhất",
+    "kind": "sightseeing",
+    "distanceMeters": 67,
+    "firstAddress": "20.932962, 106.327180",
+    "secondAddress": "20.932525, 106.327621",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-802104995",
+    "secondId": "osm-way-802104998",
+    "name": "Silverland Central",
+    "kind": "lodging",
+    "distanceMeters": 32,
+    "firstAddress": "14-16, Lê Lai",
+    "secondAddress": "10.771896, 106.697254",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-842688454",
+    "secondId": "osm-way-843094659",
+    "name": "Công viên Tân Cảng",
+    "kind": "sightseeing",
+    "distanceMeters": 48,
+    "firstAddress": "Tân Cảng, Ho Chi Minh City",
+    "secondAddress": "10.798462, 106.721161",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8020647813",
+    "secondId": "osm-way-860579381",
+    "name": "Sữa Chua Trân Châu Hạ Long - Cs 191",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "15 - 17, Lê Đại Hành, Phan Thiết, Bình Thuận",
+    "secondAddress": "15 - 17, Lê Đại Hành, Phan Thiết, Bình Thuận",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8274823567",
+    "secondId": "osm-way-890246259",
+    "name": "Chuồn Chuồn Coffee & Bistro",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "Thôn 5",
+    "secondAddress": "Thôn 5",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-892577129",
+    "secondId": "osm-way-892577210",
+    "name": "Gogi",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "21.003062, 105.815873",
+    "secondAddress": "21.003164, 105.815802",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-892577307",
+    "secondId": "osm-way-892577388",
+    "name": "King BBQ",
+    "kind": "food",
+    "distanceMeters": 61,
+    "firstAddress": "21.002836, 105.816104",
+    "secondAddress": "21.003258, 105.815733",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-893007419",
+    "secondId": "osm-way-893007420",
+    "name": "Villa Kyothu",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "LKUB-2, Đường 2E",
+    "secondAddress": "LKUB-1, Đường 2E",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-897564809",
+    "secondId": "osm-way-898227948",
+    "name": "Nhà Trọ",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "69 Tân Nhuệ/Thụy Phương",
+    "secondAddress": "70 Tân Nhuệ/Thụy Phương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6884103544",
+    "secondId": "osm-way-898540593",
+    "name": "Sunway Hanoi",
+    "kind": "lodging",
+    "distanceMeters": 23,
+    "firstAddress": "19 Phạm Đình Hổ, Hà Nội, Hà Nội",
+    "secondAddress": "19 Phạm Đình Hổ, Hà Nội, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514943",
+    "secondId": "osm-way-899514948",
+    "name": "Le Monde Steak",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "21.027826, 105.898945",
+    "secondAddress": "21.027704, 105.898876",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514940",
+    "secondId": "osm-way-899514949",
+    "name": "GangNam Bulgogi",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "21.027591, 105.898870",
+    "secondAddress": "21.027661, 105.898891",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514942",
+    "secondId": "osm-way-899514951",
+    "name": "Wrap&Roll",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "21.027476, 105.899059",
+    "secondAddress": "21.027567, 105.899051",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514953",
+    "secondId": "osm-way-899514959",
+    "name": "Dookki",
+    "kind": "food",
+    "distanceMeters": 16,
+    "firstAddress": "21.027630, 105.899318",
+    "secondAddress": "21.027503, 105.899257",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514961",
+    "secondId": "osm-way-899514963",
+    "name": "Cowboy Jack's",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "21.027342, 105.899289",
+    "secondAddress": "21.027431, 105.899347",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514993",
+    "secondId": "osm-way-899514994",
+    "name": "The Pizza Company",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "21.027006, 105.900609",
+    "secondAddress": "21.026806, 105.900503",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-897564809",
+    "secondId": "osm-way-901157578",
+    "name": "Nhà trọ",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "69 Tân Nhuệ/Thụy Phương",
+    "secondAddress": "73 Tân Nhuệ/Thụy Phương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-898227948",
+    "secondId": "osm-way-901157578",
+    "name": "Nhà trọ",
+    "kind": "lodging",
+    "distanceMeters": 30,
+    "firstAddress": "70 Tân Nhuệ/Thụy Phương",
+    "secondAddress": "73 Tân Nhuệ/Thụy Phương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12473783268",
+    "secondId": "osm-way-908417669",
+    "name": "Công viên Long Biên",
+    "kind": "sightseeing",
+    "distanceMeters": 92,
+    "firstAddress": "21.059922, 105.904386",
+    "secondAddress": "Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8692203670",
+    "secondId": "osm-way-938248425",
+    "name": "The A Coffee & Escape Game",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "262a Huỳnh Công Giản, Thành phố Tây Ninh, Tây Ninh",
+    "secondAddress": "262A Huỳnh Công Giản, Thành phố Tây Ninh, Tây Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8904957855",
+    "secondId": "osm-way-962675095",
+    "name": "Công viên Nguyễn Nhân Bỉ",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "21.193248, 106.094756",
+    "secondAddress": "21.193233, 106.094754",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14069971773",
+    "secondId": "osm-way-964416579",
+    "name": "Khách sạn Mường Thanh Luxury Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "395 Đường Ngô Gia Tự, Bắc Ninh, Bac Ninh",
+    "secondAddress": "395 Đường Ngô Gia Tự, Thành phố Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8980937102",
+    "secondId": "osm-way-970449051",
+    "name": "Công viên Đồi Cao",
+    "kind": "sightseeing",
+    "distanceMeters": 65,
+    "firstAddress": "Đường Kim Ngọc, Vĩnh Yên, Vĩnh Phúc",
+    "secondAddress": "21.305994, 105.592932",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5485874465",
+    "secondId": "osm-way-977795576",
+    "name": "Nhà hàng Cảnh Hồ",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "Đường Trường Chinh",
+    "secondAddress": "173B Đường Trường Chinh, Hà Nội, Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1025088295",
+    "secondId": "osm-way-1025088296",
+    "name": "Công viên Châu Thành",
+    "kind": "sightseeing",
+    "distanceMeters": 64,
+    "firstAddress": "10.300519, 106.357636",
+    "secondAddress": "10.301081, 106.357763",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12096628672",
+    "secondId": "osm-way-1040730527",
+    "name": "Hoàng Gia 03",
+    "kind": "food",
+    "distanceMeters": 42,
+    "firstAddress": "số 03, Phố Nguyễn Thị Định, Hà Nội, Hà Nội",
+    "secondAddress": "21.012491, 105.803323",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6640901648",
+    "secondId": "osm-way-1040806925",
+    "name": "Quán Nướng Abéo",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "10 Phố Kim Mã, Hà Nội, Thành phố Hà Nội",
+    "secondAddress": "10 Phố Kim Mã, Hà Nội, Thành phố Hà Nội",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13843796858",
+    "secondId": "osm-way-1042523033",
+    "name": "Bánh xèo Quê Nẫu",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "49 Nguyễn Quang Bích, Thành phố Hồ Chí Minh, Thành phố Hồ Chí Minh",
+    "secondAddress": "49 Nguyễn Quang Bích, Thành phố Hồ Chí Minh, Thành phố Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9741822687",
+    "secondId": "osm-way-1060318605",
+    "name": "Khách sạn Mường Thanh Luxury Cà Mau",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Lô C3A - Khu Trung Tâm Hành Chính - Chính Trị Cà Mau, Đường số 1, Thành phố Cà Mau, Tỉnh Cà Mau",
+    "secondAddress": "Lô C3A - Khu Trung Tâm Hành Chính - Chính Trị Cà Mau, Đường số 1, Thành phố Cà Mau, Tỉnh Cà Mau",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7104497585",
+    "secondId": "osm-way-1063227185",
+    "name": "Công viên Ngô Gia Tự",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "Ngô Gia Tự, Thành phố Bắc Ninh, Bac Ninh",
+    "secondAddress": "Thành phố Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1064303921",
+    "secondId": "osm-way-1064303922",
+    "name": "Công Viên Trần Quang Khải",
+    "kind": "sightseeing",
+    "distanceMeters": 81,
+    "firstAddress": "9.980772, 105.095494",
+    "secondAddress": "9.980110, 105.095808",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9911660993",
+    "secondId": "osm-way-1081410188",
+    "name": "Công Viên Trần Văn Ơn",
+    "kind": "sightseeing",
+    "distanceMeters": 57,
+    "firstAddress": "Trần Quốc Tuấn, Bến Tre",
+    "secondAddress": "10.238499, 106.376524",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10054034978",
+    "secondId": "osm-way-1098017439",
+    "name": "Mikazuki Đà Nẵng Hotel",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "16.093546, 108.144419",
+    "secondAddress": "16.093905, 108.144616",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1108576027",
+    "secondId": "osm-way-1108576028",
+    "name": "Công viên Cầu Rào",
+    "kind": "sightseeing",
+    "distanceMeters": 77,
+    "firstAddress": "20.829059, 106.700000",
+    "secondAddress": "20.829755, 106.699997",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1110288163",
+    "secondId": "osm-way-1110288264",
+    "name": "Công viên",
+    "kind": "sightseeing",
+    "distanceMeters": 62,
+    "firstAddress": "9.908013, 105.313841",
+    "secondAddress": "9.907480, 105.314007",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255192009",
+    "secondId": "osm-way-1121172771",
+    "name": "Fin BBQ",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "21.074428, 105.773286",
+    "secondAddress": "Cạnh Ky   Học Viện Tài CHính, 9 Ngõ 87 Lê Văn Hiến, Đông Ngạc, Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10574606584",
+    "secondId": "osm-way-1134520817",
+    "name": "Đền Thờ Liệt Sĩ xã Hữu Định",
+    "kind": "sightseeing",
+    "distanceMeters": 8,
+    "firstAddress": "10.270368, 106.387029",
+    "secondAddress": "10.270384, 106.386957",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13083692966",
+    "secondId": "osm-way-1148275990",
+    "name": "Công viên Chà Là 1",
+    "kind": "sightseeing",
+    "distanceMeters": 19,
+    "firstAddress": "20.940601, 105.983664",
+    "secondAddress": "20.940773, 105.983653",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10711290348",
+    "secondId": "osm-way-1152348234",
+    "name": "SBS GI",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "1623 Đường Hai Bà Trưng, Ho Chi Minh City, Hồ Chí Minh",
+    "secondAddress": "193 Đường Hai Bà Trưng, Ho Chi Minh City, Hồ Chí Minh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1107308686",
+    "secondId": "osm-way-1158936961",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 24,
+    "firstAddress": "9.850583, 105.238702",
+    "secondAddress": "9.850536, 105.238915",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1107308686",
+    "secondId": "osm-way-1158936962",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 63,
+    "firstAddress": "9.850583, 105.238702",
+    "secondAddress": "9.850028, 105.238813",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1158936961",
+    "secondId": "osm-way-1158936962",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 58,
+    "firstAddress": "9.850536, 105.238915",
+    "secondAddress": "9.850028, 105.238813",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1159194090",
+    "secondId": "osm-way-1159194091",
+    "name": "Quảng trường Hữu Nghị",
+    "kind": "sightseeing",
+    "distanceMeters": 85,
+    "firstAddress": "An Giang",
+    "secondAddress": "An Giang",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10783731446",
+    "secondId": "osm-way-1159585562",
+    "name": "TT Pilates Nha Trang",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "2 Đường Nguyễn Thị Minh Khai, Nha Trang, Khánh Hòa",
+    "secondAddress": "2 Đường Nguyễn Thị Minh Khai, Nha Trang, Khánh Hòa",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002195",
+    "secondId": "osm-way-1160002197",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 77,
+    "firstAddress": "Xã Nhơn Hòa Lập, Long An",
+    "secondAddress": "10.635789, 105.905773",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1167513732",
+    "secondId": "osm-way-1167513742",
+    "name": "Ironwood Foot Bridge",
+    "kind": "sightseeing",
+    "distanceMeters": 25,
+    "firstAddress": "16.463864, 107.585560",
+    "secondAddress": "16.463638, 107.585546",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1176733779",
+    "secondId": "osm-way-1176733780",
+    "name": "Công viên Vĩnh Thông",
+    "kind": "sightseeing",
+    "distanceMeters": 19,
+    "firstAddress": "10.507494, 104.887866",
+    "secondAddress": "10.507589, 104.888014",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9991869767",
+    "secondId": "osm-way-1176733783",
+    "name": "Khu Trưng bày Tội ác Chiến tranh của Poltpot",
+    "kind": "sightseeing",
+    "distanceMeters": 3,
+    "firstAddress": "TL. 955B, An Giang",
+    "secondAddress": "10.499214, 104.908321",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002197",
+    "secondId": "osm-way-1180996208",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 37,
+    "firstAddress": "10.635789, 105.905773",
+    "secondAddress": "10.636120, 105.905766",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002195",
+    "secondId": "osm-way-1180996208",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 43,
+    "firstAddress": "Xã Nhơn Hòa Lập, Long An",
+    "secondAddress": "10.636120, 105.905766",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11232207041",
+    "secondId": "osm-way-1185531170",
+    "name": "MaMa Sushi",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "14.359545, 108.021602",
+    "secondAddress": "250 Trần Văn Hai, Kon Tum",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11075049338",
+    "secondId": "osm-way-1193135788",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "10.758637, 106.746607",
+    "secondAddress": "10.758636, 106.746582",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11250446665",
+    "secondId": "osm-way-1214258881",
+    "name": "Indochine Coffee Kon Tum",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "14.345412, 108.002055",
+    "secondAddress": "14.345514, 108.002042",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794105",
+    "secondId": "osm-way-1228794106",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "9.223676, 104.958991",
+    "secondAddress": "9.223588, 104.959116",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794105",
+    "secondId": "osm-way-1228794107",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "9.223676, 104.958991",
+    "secondAddress": "9.223394, 104.959008",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794106",
+    "secondId": "osm-way-1228794107",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "9.223588, 104.959116",
+    "secondAddress": "9.223394, 104.959008",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149945",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149945",
+    "secondId": "osm-way-1251149946",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149946",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149945",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149946",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "49 Nguyễn Hoàng, Hue",
+    "secondAddress": "49 Nguyễn Hoàng, Hue",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1256790914",
+    "secondId": "osm-way-1256790915",
+    "name": "Công viên Tam Lư",
+    "kind": "sightseeing",
+    "distanceMeters": 99,
+    "firstAddress": "Phố Tam Lư 1, Bắc Ninh, Bac Ninh",
+    "secondAddress": "Phố Tam Lư 1, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11703442495",
+    "secondId": "osm-way-1258963012",
+    "name": "Dịch vụ tổ chức tiệc cưới Thu Sương",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "45 Nơ Trang Gưh, Buôn Ma Thuột, Đăk Lăk",
+    "secondAddress": "45 Nơ Trang Gưh, Buôn Ma Thuột, Đăk Lăk",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823647229",
+    "secondId": "osm-way-1273238214",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "153 Đường Đỗ Hành, Phan Thiết, Bình Thuận",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823699470",
+    "secondId": "osm-way-1273238214",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-35952574",
+    "secondId": "osm-way-1281365649",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 14,
+    "firstAddress": "15.876492, 108.326463",
+    "secondAddress": "15.876367, 108.326446",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-35952574",
+    "secondId": "osm-way-1281365650",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 29,
+    "firstAddress": "15.876492, 108.326463",
+    "secondAddress": "15.876233, 108.326428",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1281365649",
+    "secondId": "osm-way-1281365650",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 15,
+    "firstAddress": "15.876367, 108.326446",
+    "secondAddress": "15.876233, 108.326428",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13578134122",
+    "secondId": "osm-way-1285561137",
+    "name": "Lee Villa Phu Quoc",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Phu Quoc, Tỉnh Kiên Giang",
+    "secondAddress": "Tỉnh Kiên Giang",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8322238172",
+    "secondId": "osm-way-1291950403",
+    "name": "bia di tích Trung ương Đoàn tại bản Dõn, huyện Sơn Dương, tỉnh Tuyên Quang",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "21.786003, 105.409211",
+    "secondAddress": "21.786068, 105.409067",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12319043888",
+    "secondId": "osm-way-1331423729",
+    "name": "Vườn Hoa 10 Khả Lễ",
+    "kind": "sightseeing",
+    "distanceMeters": 6,
+    "firstAddress": "21.163603, 106.054146",
+    "secondAddress": "21.163654, 106.054128",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13470950902",
+    "secondId": "osm-way-1334531669",
+    "name": "Le Indochina Hotel Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "45 Đường Nguyễn Đăng Đạo, Bắc Ninh, Bac Ninh",
+    "secondAddress": "45 Đường Nguyễn Đăng Đạo, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12898515110",
+    "secondId": "osm-way-1337100875",
+    "name": "ruộng",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "54 Phố Lý Chiêu Hoàng, Bắc Ninh, Bac Ninh",
+    "secondAddress": "54 Phố Lý Chiêu Hoàng, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13687690396",
+    "secondId": "osm-way-1341021910",
+    "name": "nhẹ cafe - 81 Lê Văn Thịnh",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "81 Đường Lê Văn Thịnh, Thành phố Bắc Ninh, Bac Ninh",
+    "secondAddress": "81 Đường Lê Văn Thịnh, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6947229585",
+    "secondId": "osm-way-1343390353",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "393 Đường Trần Hưng Đạo, Thành phố Bắc Ninh, Bắc Ninh",
+    "secondAddress": "393 Đường Trần Hưng Đạo, Bắc Ninh, Bắc Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1349608593",
+    "secondId": "osm-way-1349608594",
+    "name": "Công viên cầu Ông Hiển",
+    "kind": "sightseeing",
+    "distanceMeters": 36,
+    "firstAddress": "9.999222, 105.095171",
+    "secondAddress": "9.999011, 105.095423",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12517760314",
+    "secondId": "osm-way-1352857138",
+    "name": "Phở Gan Cháy Vinh Xương",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "182 Đường Trần Lựu, Bắc Ninh, Bac Ninh",
+    "secondAddress": "182 Đường Trần Lựu, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4428469690",
+    "secondId": "osm-way-1368096120",
+    "name": "Sunny Hotel",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "22.662954, 106.259949",
+    "secondAddress": "22.662999, 106.259902",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4427543391",
+    "secondId": "osm-way-1368278516",
+    "name": "Khách sạn Bằng Giang",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "22.665625, 106.261470",
+    "secondAddress": "22.665615, 106.261508",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13470950903",
+    "secondId": "osm-way-1370501874",
+    "name": "Amira Hotel Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "255A Đường Nguyễn Gia Thiều, Bắc Ninh, Bac Ninh",
+    "secondAddress": "255A Đường Nguyễn Gia Thiều, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12747436957",
+    "secondId": "osm-way-1376694973",
+    "name": "Mai Tùng House - Núi Cấm",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "10.506353, 104.982982",
+    "secondAddress": "10.506345, 104.982898",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353552",
+    "secondId": "osm-way-1377353553",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 42,
+    "firstAddress": "12.209778, 109.202554",
+    "secondAddress": "12.210104, 109.202351",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353552",
+    "secondId": "osm-way-1377353554",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 63,
+    "firstAddress": "12.209778, 109.202554",
+    "secondAddress": "12.209828, 109.201975",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353553",
+    "secondId": "osm-way-1377353554",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 51,
+    "firstAddress": "12.210104, 109.202351",
+    "secondAddress": "12.209828, 109.201975",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9956193983",
+    "secondId": "osm-way-1383789553",
+    "name": "Khách sạn Sông Bằng",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "22.663260, 106.265324",
+    "secondAddress": "22.663278, 106.265310",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1411860963",
+    "secondId": "osm-way-1411860968",
+    "name": "Chú Minh",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "656A Đường Đồng Khởi",
+    "secondAddress": "654A Đường Đồng Khởi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12896037571",
+    "secondId": "osm-way-1423066180",
+    "name": "nhẹ cafe - Kinh Bắc Flagship",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "1 Đường Lê Quang Đạo, Bắc Ninh, Bac Ninh",
+    "secondAddress": "1 Đường Lê Quang Đạo, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2942888081",
+    "secondId": "osm-way-1433520310",
+    "name": "Nhà Hàng Đại Phú",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "10.828970, 106.627389",
+    "secondAddress": "10.828863, 106.627268",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13202329414",
+    "secondId": "osm-way-1436381412",
+    "name": "Hometown Bamboo Prime Villa",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "1 Đường Ngô Cao Lãng",
+    "secondAddress": "1 Đường Ngô Cao Lãng, Đà nẵng, Đà Nẵng",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13208773850",
+    "secondId": "osm-way-1437134460",
+    "name": "Nhà hàng Lẩu cua Kinh Bắc",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "99 Đường Lạc Long Quân, Thành phố Bắc Ninh, Bac Ninh",
+    "secondAddress": "99 Đường Lạc Long Quân, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13333300004",
+    "secondId": "osm-way-1453840489",
+    "name": "Nhà Kho Coffee",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "10.366167, 105.440211",
+    "secondAddress": "Ung Văn Khiêm",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13359804795",
+    "secondId": "osm-way-1456717247",
+    "name": "JuiceTime",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "116 Đường An Dương Vương",
+    "secondAddress": "118 Đường An Dương Vương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11311249959",
+    "secondId": "osm-way-1457546055",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "10.021827, 105.770645",
+    "secondAddress": "10.021804, 105.770569",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13368668824",
+    "secondId": "osm-way-1457660436",
+    "name": "Mixue",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Đường Tô Quyền, Hưng Yên",
+    "secondAddress": "Đường Tô Quyền, Hưng Yên",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13369868358",
+    "secondId": "osm-way-1457822464",
+    "name": "Mì Sườn Bò",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "66 Đề Thám",
+    "secondAddress": "66 Đề Thám",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-454322289",
+    "secondId": "osm-way-1461311678",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 8,
+    "firstAddress": "20.770370, 107.020613",
+    "secondAddress": "20.770375, 107.020695",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-454322289",
+    "secondId": "osm-way-1461311679",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 12,
+    "firstAddress": "20.770370, 107.020613",
+    "secondAddress": "20.770351, 107.020726",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1461311678",
+    "secondId": "osm-way-1461311679",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 4,
+    "firstAddress": "20.770375, 107.020695",
+    "secondAddress": "20.770351, 107.020726",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13414586524",
+    "secondId": "osm-way-1462452256",
+    "name": "Ventana Nha Trang Hotel",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "127/5, Nguyễn Thiện Thuật, Nha Trang",
+    "secondAddress": "12.237793, 109.194112",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13448240544",
+    "secondId": "osm-way-1466237270",
+    "name": "Gia Bảo Tây Đô 4",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "46 Đường số 1, Cần Thơ",
+    "secondAddress": "46 Đường số 1, Cần Thơ",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12329915316",
+    "secondId": "osm-way-1467619144",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "33 Đường Nguyễn Cao, Bắc Ninh, Bac Ninh",
+    "secondAddress": "33 Đường Nguyễn Cao, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1469357722",
+    "secondId": "osm-way-1469357723",
+    "name": "An An",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "593 Đường Nguyễn Trãi",
+    "secondAddress": "595 Đường Nguyễn Trãi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1476780673",
+    "secondId": "osm-way-1477368233",
+    "name": "Am Thuc",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "10.221914, 106.372047",
+    "secondAddress": "10.221986, 106.371945",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063122",
+    "secondId": "osm-way-1479927266",
+    "name": "Cơm Chay Hiển Nam",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "3 Trần Thị Kỷ, Quy Nhơn, Tỉnh Bình Định",
+    "secondAddress": "3 Trần Thị Kỷ, Quy Nhơn, Tỉnh Bình Định",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063124",
+    "secondId": "osm-way-1479927272",
+    "name": "Trà Tháng 4",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "168 Diên Hồng, Quy Nhơn, Tỉnh Bình Định",
+    "secondAddress": "168 Trần Thị Kỷ, Quy Nhơn, Tỉnh Bình Định",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063123",
+    "secondId": "osm-way-1479927274",
+    "name": "Cà phê Trung Nguyên",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "172 Diên Hồng, Quy Nhơn, Tỉnh Bình Định",
+    "secondAddress": "172 Diên Hồng, Quy Nhơn, Tỉnh Bình Định",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1489994541",
+    "secondId": "osm-way-1491292432",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "99 Đường Châu Văn Liêm",
+    "secondAddress": "790 Đường Nguyễn Trãi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1489994541",
+    "secondId": "osm-way-1491292433",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "99 Đường Châu Văn Liêm",
+    "secondAddress": "792 Đường Nguyễn Trãi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1491292432",
+    "secondId": "osm-way-1491292433",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "790 Đường Nguyễn Trãi",
+    "secondAddress": "792 Đường Nguyễn Trãi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13684173272",
+    "secondId": "osm-way-1493360478",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 1,
+    "firstAddress": "1001 Phú Riềng Đỏ, Đồng Xoài, Đồng Nai",
+    "secondAddress": "11.532269, 106.897381",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13705950132",
+    "secondId": "osm-way-1496181589",
+    "name": "Nhà hàng bún cá cay Sơn Thủy",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "67 Phố Bồ Sơn, Bắc Ninh, Bac Ninh",
+    "secondAddress": "67 Phố Bồ Sơn, Bắc Ninh, Bac Ninh",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1342698349",
+    "secondId": "osm-way-1499839998",
+    "name": "Oxy",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "159 Lương Định Của, Dĩ An - Bình Dương",
+    "secondAddress": "159 Lương Định Của, Dĩ An - Bình Dương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12422922460",
+    "secondId": "osm-way-1499840004",
+    "name": "Bún đậu Thị Nở (cơ sở 5)",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "147/05, Lương Định Của, Dĩ An - Bình Dương",
+    "secondAddress": "147/05, Lương Định Của, Dĩ An - Bình Dương",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13657036294",
+    "secondId": "osm-way-1521115214",
+    "name": "Khu tượng đài Đồi Sim",
+    "kind": "sightseeing",
+    "distanceMeters": 22,
+    "firstAddress": "10.042305, 104.017321",
+    "secondAddress": "10.042247, 104.017130",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13420538681",
+    "secondId": "osm-way-1525476352",
+    "name": "Phong Phú",
+    "kind": "food",
+    "distanceMeters": 58,
+    "firstAddress": "46 Đường Lê Hồng Phong",
+    "secondAddress": "672 Đường Trần Hưng Ðạo",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13285171434",
+    "secondId": "osm-way-1526476656",
+    "name": "Tru by Hilton Can Tho Cai Khe",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "112 D, Trần Phú, Cần Thơ",
+    "secondAddress": "10.047216, 105.783014",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1527759225",
+    "secondId": "osm-way-1527759226",
+    "name": "Cơm gà Hoàng Ký",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "98-100, Đường Huỳnh Mẫn Đạt",
+    "secondAddress": "94 Đường Huỳnh Mẫn Đạt",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1529700668",
+    "secondId": "osm-way-1529700680",
+    "name": "Hải Ký Mì Gia",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "349A Đường Nguyễn Trãi",
+    "secondAddress": "351 Đường Nguyễn Trãi",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1530568993",
+    "secondId": "osm-way-1530765898",
+    "name": "Tuyền",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "431 Đường Phan Văn Trị",
+    "secondAddress": "440 Đường Phan Văn Trị",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1529700692",
+    "secondId": "osm-way-1533234100",
+    "name": "Phát Thành",
+    "kind": "food",
+    "distanceMeters": 64,
+    "firstAddress": "132 Đường Bùi Hữu Nghĩa",
+    "secondAddress": "524 Đường Phan Văn Trị",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14182622490",
+    "secondId": "osm-way-1559048467",
+    "name": "Công viên UHOME - KDC Bắc Lê Lợi",
+    "kind": "sightseeing",
+    "distanceMeters": 11,
+    "firstAddress": "Đường số 4, Quảng Ngãi",
+    "secondAddress": "15.114777, 108.799360",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14247237610",
+    "secondId": "osm-way-1564814503",
+    "name": "Tre Xanh Hotel",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "9 Hai Bà Trưng, Pleiku, Tỉnh Gia Lai",
+    "secondAddress": "9 Hai Bà Trưng, Pleiku, Tỉnh Gia Lai",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14248691046",
+    "secondId": "osm-way-1564918651",
+    "name": "Nhà Hàng Cường Dê",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "1 Hoàng Văn Thụ, Phan Đình Phùng, Thái Nguyên",
+    "secondAddress": "21.594855, 105.838707",
+    "needsReview": true
+  }
+]

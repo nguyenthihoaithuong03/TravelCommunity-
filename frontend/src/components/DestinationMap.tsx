@@ -1,3 +1,6 @@
+import { fetchPlaceResource as fetch } from "../api/placeSearch";
+import TranslatedText from "./TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
 import { useEffect, useState } from "react";
 import {
   MapContainer,
@@ -49,7 +52,17 @@ function ResizeMap() {
       map.invalidateSize();
     }, 150);
 
-    return () => window.clearTimeout(timeoutId);
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => map.invalidateSize());
+    });
+    observer.observe(map.getContainer());
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, [map]);
 
   return null;
@@ -61,6 +74,7 @@ function DestinationMap({
   longitude,
   address = "",
 }: DestinationMapProps) {
+  const { ui } = useSiteLanguage();
   const [coordinates, setCoordinates] =
     useState<MapCoordinates | null>(null);
   const [locationAddress, setLocationAddress] = useState("");
@@ -190,8 +204,7 @@ function DestinationMap({
     <section className="destination-map-section">
       <div className="destination-map-heading">
         <div>
-          <span className="destination-map-label">VỊ TRÍ VÀ CHỈ ĐƯỜNG</span>
-          <h3>Khám phá {destination}</h3>
+          <h3>{ui("Vị trí trên bản đồ")}</h3>
         </div>
 
         <div className="destination-map-heading-actions">
@@ -200,31 +213,25 @@ function DestinationMap({
             href={openStreetMapUrl}
             target="_blank"
             rel="noreferrer"
-          >
-            Mở bản đồ ↗
-          </a>
+          >{ui("Mở bản đồ ")}          </a>
         </div>
       </div>
 
       {isLoading ? (
-        <div className="destination-map-status">
-          Đang tìm vị trí trên bản đồ...
-        </div>
+        <div className="destination-map-status">{ui("Đang tìm vị trí trên bản đồ...")}        </div>
       ) : message ? (
-        <div className="destination-map-status error">{message}</div>
+        <div className="destination-map-status error">{<TranslatedText ui text={message} />}</div>
       ) : coordinates ? (
         <>
           <div className="destination-origin-form">
-            <label htmlFor="destination-route-origin">
-              Điểm xuất phát
-            </label>
+            <label htmlFor="destination-route-origin">{ui("Điểm xuất phát")}            </label>
 
             <div className="destination-origin-input-row">
               <input
                 id="destination-route-origin"
                 type="text"
                 value={originInput}
-                placeholder="Để trống để dùng vị trí hiện tại"
+                placeholder={ui("Để trống để dùng vị trí hiện tại")}
                 onChange={(event) => setOriginInput(event.target.value)}
               />
 
@@ -234,15 +241,11 @@ function DestinationMap({
                   onClick={() => {
                     setOriginInput("");
                   }}
-                >
-                  Dùng vị trí hiện tại
-                </button>
+                >{ui("Dùng vị trí hiện tại")}                </button>
               )}
             </div>
 
-            <small>
-              Ví dụ: Thủ Dầu Một, Bình Dương hoặc để trống để dùng GPS.
-            </small>
+            <small>{ui("Ví dụ: Thủ Dầu Một, Bình Dương hoặc để trống để dùng GPS.")}            </small>
           </div>
 
           <div className="destination-route-controls">
@@ -251,9 +254,7 @@ function DestinationMap({
               href={createGoogleMapsUrl()}
               target="_blank"
               rel="noreferrer"
-            >
-              🧭 Mở chỉ đường trên Google Maps ↗
-            </a>
+            >{ui("Chỉ đường ")}            </a>
           </div>
 
           <div className="destination-map-frame">
@@ -273,15 +274,15 @@ function DestinationMap({
 
               <Marker position={coordinates} icon={destinationMarker}>
                 <Popup>
-                  <strong>{destination}</strong>
-                  {locationAddress && <p>{locationAddress}</p>}
+                  <strong>{<TranslatedText text={destination} />}</strong>
+                  {locationAddress && <p>{<TranslatedText text={locationAddress} />}</p>}
                 </Popup>
               </Marker>
             </MapContainer>
           </div>
 
           {locationAddress && (
-            <p className="destination-map-address">📍 {locationAddress}</p>
+            <p className="destination-map-address">📍 {<TranslatedText text={locationAddress} />}</p>
           )}
         </>
       ) : null}

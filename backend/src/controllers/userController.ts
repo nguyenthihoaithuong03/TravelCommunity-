@@ -1,3 +1,5 @@
+import { getFriendshipFollowIds } from "../services/friendshipFollowing.js";
+import Trip from "../models/Trip.js";
 import { Readable } from "node:stream";
 import type { Response } from "express";
 
@@ -6,11 +8,7 @@ import type {
   AuthRequest,
 } from "../middlewares/authMiddleware.js";
 import User from "../models/User.js";
-import Notification from "../models/Notification.js";
 import mongoose from "mongoose";
-import {
-  getSocketIO,
-} from "../config/socket.js";
 
 interface UpdateProfileBody {
   fullName?: string;
@@ -19,6 +17,7 @@ interface UpdateProfileBody {
   hometown?: string;
   bio?: string;
   travelInterests?: string[];
+  desiredDestinations?: string[];
   travelStyle?:
     | "relaxation"
     | "exploration"
@@ -93,6 +92,7 @@ export const updateCurrentUser = async (
       hometown,
       bio,
       travelInterests,
+      desiredDestinations,
       travelStyle,
       budgetLevel,
       avatarUrl,
@@ -141,6 +141,9 @@ export const updateCurrentUser = async (
       }
     }
 
+    if (desiredDestinations !== undefined && (!Array.isArray(desiredDestinations) || desiredDestinations.length > 10 || desiredDestinations.some(value => typeof value !== "string" || !value.trim() || value.trim().length > 200))) {
+      return res.status(400).json({ success: false, message: "Provide up to 10 destination names, each 1-200 characters" });
+    }
     const user = await User.findByIdAndUpdate(
       userId,
       {
@@ -154,6 +157,7 @@ export const updateCurrentUser = async (
         )
           ? travelInterests
           : [],
+        ...(desiredDestinations !== undefined ? { desiredDestinations: [...new Set(desiredDestinations.map(value => value.trim()))] } : {}),
         travelStyle: travelStyle || null,
         budgetLevel: budgetLevel || null,
         avatarUrl: avatarUrl?.trim() || "",
@@ -341,18 +345,16 @@ export const getUserProfile = async (
       });
     }
 
-    const followers = user.followers ?? [];
-    const following = user.following ?? [];
-
-    const isFollowing = followers.some(
-      (followerId) =>
-        followerId.toString() === currentUserId
-    );
+    const { followers, following, friends } = await getFriendshipFollowIds(userId);
+    const isFollowing = followers.includes(currentUserId) || friends.includes(currentUserId);
 
     return res.status(200).json({
       success: true,
       user: {
         ...user.toObject(),
+        followers,
+        following,
+        friendsCount: friends.length,
         followersCount: followers.length,
         followingCount: following.length,
         isFollowing,
@@ -372,168 +374,12 @@ export const getUserProfile = async (
   }
 };
 // Theo dõi hoặc bỏ theo dõi người dùng
-export const toggleFollowUser = async (
-  req: AuthRequest,
-  res: Response
-) => {
-  try {
-    const currentUserId = req.user?.userId;
-
-    const targetUserIdParam =
-      req.params.userId;
-
-    const targetUserId = Array.isArray(
-      targetUserIdParam
-    )
-      ? targetUserIdParam[0]
-      : targetUserIdParam;
-
-    if (!currentUserId) {
-      return res.status(401).json({
-        success: false,
-        message: "Bạn chưa đăng nhập",
-      });
-    }
-
-    if (
-      !targetUserId ||
-      !mongoose.isValidObjectId(targetUserId)
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Mã người dùng không hợp lệ",
-      });
-    }
-
-    if (currentUserId === targetUserId) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Bạn không thể tự theo dõi chính mình",
-      });
-    }
-
-    const [currentUser, targetUser] =
-      await Promise.all([
-        User.findOne({
-          _id: currentUserId,
-          isActive: true,
-        }),
-        User.findOne({
-          _id: targetUserId,
-          isActive: true,
-        }),
-      ]);
-
-    if (!currentUser || !targetUser) {
-      return res.status(404).json({
-        success: false,
-        message: "Không tìm thấy người dùng",
-      });
-    }
-
-    const isFollowing = (
-      currentUser.following ?? []
-    ).some(
-      (followingId) =>
-        followingId.toString() === targetUserId
-    );
-
-    if (isFollowing) {
-      // Bỏ theo dõi và xóa thông báo cũ.
-      await Promise.all([
-        User.updateOne(
-          { _id: currentUserId },
-          {
-            $pull: {
-              following: targetUserId,
-            },
-          }
-        ),
-
-        User.updateOne(
-          { _id: targetUserId },
-          {
-            $pull: {
-              followers: currentUserId,
-            },
-          }
-        ),
-
-        Notification.deleteMany({
-          recipient: targetUserId,
-          sender: currentUserId,
-          type: "follow",
-        }),
-      ]);
-    } else {
-      // Cập nhật danh sách theo dõi của hai tài khoản.
-      await Promise.all([
-        User.updateOne(
-          { _id: currentUserId },
-          {
-            $addToSet: {
-              following: targetUserId,
-            },
-          }
-        ),
-
-        User.updateOne(
-          { _id: targetUserId },
-          {
-            $addToSet: {
-              followers: currentUserId,
-            },
-          }
-        ),
-      ]);
-
-      // Tạo thông báo và gửi ngay qua Socket.IO.
-      const notification =
-        await Notification.create({
-          recipient: targetUserId,
-          sender: currentUserId,
-          type: "follow",
-          message:
-            `${currentUser.fullName} ` +
-            "đã bắt đầu theo dõi bạn",
-        });
-
-      getSocketIO()
-        ?.to(`user:${targetUserId}`)
-        .emit("new-notification", {
-          notification,
-        });
-    }
-
-    const updatedTargetUser =
-      await User.findById(targetUserId).select(
-        "followers following"
-      );
-
-    return res.status(200).json({
-      success: true,
-      message: isFollowing
-        ? "Đã bỏ theo dõi"
-        : "Đã theo dõi",
-      isFollowing: !isFollowing,
-      followersCount:
-        updatedTargetUser?.followers?.length ?? 0,
-    });
-  } catch (error) {
-    console.error(
-      "Lỗi theo dõi người dùng:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message:
-        "Không thể thực hiện theo dõi",
-    });
-  }
+// Kept as an explicit compatibility response: old clients cannot create independent follows.
+export const toggleFollowUser = async (req: AuthRequest, res: Response) => {
+  if (!req.user?.userId) return res.status(401).json({ success: false, message: "Authentication required" });
+  return res.status(409).json({ success: false, message: "Follow is now managed through friend requests" });
 };
-// Lấy danh sách người theo dõi và đang theo dõi
+
 export const getUserConnections = async (
   req: AuthRequest,
   res: Response
@@ -555,19 +401,7 @@ export const getUserConnections = async (
       });
     }
 
-    const user = await User.findOne({
-      _id: userId,
-      isActive: true,
-    })
-      .select("followers following")
-      .populate(
-        "followers",
-        "fullName avatarUrl bio hometown"
-      )
-      .populate(
-        "following",
-        "fullName avatarUrl bio hometown"
-      );
+    const user = await User.exists({ _id: userId, isActive: true });
 
     if (!user) {
       return res.status(404).json({
@@ -576,10 +410,17 @@ export const getUserConnections = async (
       });
     }
 
+    const ids = await getFriendshipFollowIds(userId);
+    const [followers, following, friends] = await Promise.all([
+      User.find({ _id: { $in: ids.followers }, isActive: true }).select("fullName avatarUrl bio hometown"),
+      User.find({ _id: { $in: ids.following }, isActive: true }).select("fullName avatarUrl bio hometown"),
+      User.find({ _id: { $in: ids.friends }, isActive: true }).select("fullName avatarUrl bio hometown"),
+    ]);
     return res.status(200).json({
       success: true,
-      followers: user.followers,
-      following: user.following,
+      followers,
+      following,
+      friends,
     });
   } catch (error) {
     console.error(
@@ -602,11 +443,7 @@ export const searchUsers = async (
   try {
     const currentUserId = req.user?.userId;
 
-    const keywordValue = req.query.keyword;
-
-    const keyword = Array.isArray(keywordValue)
-      ? String(keywordValue[0] || "").trim()
-      : String(keywordValue || "").trim();
+    const keyword = typeof req.query.keyword === "string" ? req.query.keyword.trim().slice(0, 100) : "";
 
     if (!currentUserId) {
       return res.status(401).json({
@@ -615,44 +452,44 @@ export const searchUsers = async (
       });
     }
 
-    if (keyword.length < 2) {
+    if (keyword.length < 1) {
       return res.status(200).json({
         success: true,
         users: [],
       });
     }
 
-    const escapedKeyword = keyword.replace(
-      /[.*+?^${}()|[\]\\]/g,
-      "\\$&"
-    );
-
-    const users = await User.find({
-      _id: {
-        $ne: new mongoose.Types.ObjectId(
-          currentUserId
-        ),
-      },
-      isActive: true,
-      $or: [
-        {
-          fullName: {
-            $regex: escapedKeyword,
-            $options: "i",
-          },
-        },
-        {
-          email: {
-            $regex: escapedKeyword,
-            $options: "i",
-          },
-        },
-      ],
-    })
-      .select(
-        "_id fullName email avatarUrl hometown"
-      )
-      .limit(10);
+    const excluded = [new mongoose.Types.ObjectId(currentUserId)];
+    let memberIds: mongoose.Types.ObjectId[] = [];
+    if (req.query.tripId !== undefined) {
+      if (typeof req.query.tripId !== "string" || !mongoose.isValidObjectId(req.query.tripId)) return res.status(400).json({ success: false, users: [] });
+      const trip = await Trip.findOne({ _id: req.query.tripId, owner: currentUserId, isActive: true }).select("members");
+      if (!trip) return res.status(403).json({ success: false, users: [] });
+      memberIds = trip.members;
+      if (req.query.includeMembers !== "true") excluded.push(...trip.members);
+    }
+    const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u0111\u0110]/g, "d").toLowerCase();
+    const escape = (value: string) => [...value].map(char => ".*+?^${}()|[]".includes(char) || char.charCodeAt(0) === 92 ? String.fromCharCode(92) + char : char).join("");
+    const groups = new Map<string, Set<string>>();
+    for (const [from, to] of [[65, 383], [7680, 7935]]) {
+      for (let code = from!; code <= to!; code++) {
+        const char = String.fromCharCode(code); const base = normalize(char);
+        if (/^[a-z]$/.test(base)) { const group = groups.get(base) ?? new Set<string>(); group.add(char); groups.set(base, group); }
+      }
+    }
+    const prefix = [...normalize(keyword)].map(char => groups.has(char) ? `[${[...groups.get(char)!].join("")}]` : /\s/.test(char) ? String.raw`\s+` : escape(char)).join("");
+    const fullPrefix = String.raw`^\s*${prefix}`;
+    const givenPrefix = String.raw`(?:^|\s)${prefix}[^\s]*\s*$`;
+    const emailSearch = keyword.includes("@");
+    const users = await User.aggregate([
+      { $match: { _id: { $nin: excluded }, isActive: true, ...(emailSearch
+        ? { email: { $regex: "^" + escape(keyword), $options: "i" } }
+        : { $or: [{ fullName: { $regex: givenPrefix, $options: "i" } }, { fullName: { $regex: fullPrefix, $options: "i" } }] }) } },
+      { $addFields: { matchRank: emailSearch ? 0 : { $cond: [{ $regexMatch: { input: "$fullName", regex: givenPrefix, options: "i" } }, 0, 1] } } },
+      { $sort: { matchRank: 1, fullName: 1, _id: 1 } },
+      { $limit: 10 },
+      { $project: { _id: 1, fullName: 1, email: 1, avatarUrl: 1, hometown: 1, isMember: { $in: ["$_id", memberIds] } } },
+    ]);
 
     return res.status(200).json({
       success: true,

@@ -1,3 +1,12 @@
+import CommunityIcon from "../components/layout/CommunityIcon";
+import {tripRegistration} from "../../../shared/tripRegistration.mts";
+import { useTripUpdates } from "../hooks/useTripUpdates";
+import { TranslatedImage } from "../components/TranslatedText";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -31,6 +40,7 @@ interface InvitationTrip {
   coverImageUrl?: string;
   status: string;
   isActive: boolean;
+  isLookingForCompanions?: boolean;
 }
 
 interface TripInvitationData {
@@ -65,7 +75,56 @@ const statusLabels: Record<
   rejected: "Đã từ chối",
 };
 
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function TripInvitationsCommunityShell({ children, count }: { children: ReactNode; count: number }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
+  }
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: count,
+        unreadNotificationCount: 0,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} pendingInvitationCount={count} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
+  );
+}
+
 function TripInvitationsPage() {
+  const tripRevision = useTripUpdates();
+  const { ui } = useSiteLanguage();
   const navigate = useNavigate();
 
   const [invitations, setInvitations] =
@@ -108,7 +167,7 @@ function TripInvitationsPage() {
     };
 
     void getInvitations();
-  }, [navigate]);
+  }, [navigate, tripRevision]);
 
   const getFirstLetter = (fullName: string) => {
     return (
@@ -159,62 +218,45 @@ function TripInvitationsPage() {
     }
   };
 
+  const [invitationNow,setInvitationNow]=useState(Date.now);
+  useEffect(()=>{const timer=window.setInterval(()=>setInvitationNow(Date.now()),15000);return()=>window.clearInterval(timer);},[]);
+  const expired=(invitation:TripInvitationData)=>invitation.status==='pending' && (!invitation.trip || tripRegistration(invitation.trip,invitationNow).closed);
   const pendingCount = invitations.filter(
     (invitation) =>
-      invitation.status === "pending"
+      invitation.status === "pending" && !expired(invitation)
   ).length;
 
   return (
     <div className="trip-invitations-page">
-      <header className="trip-invitations-header">
-        <Link to="/home">Travel Community</Link>
-
-        <button
-          type="button"
-          onClick={() => navigate("/home")}
-        >
-          Trang chủ
-        </button>
-      </header>
-
-      <main className="trip-invitations-container">
+      <TripInvitationsCommunityShell count={pendingCount}>
+      <section className="trip-invitations-container">
         <section className="trip-invitations-title">
           <div>
-            <span>LỜI MỜI & YÊU CẦU</span>
-            <h1>Chuyến đi của bạn</h1>
-            <p>
-              {pendingCount} mục đang chờ bạn phản hồi
-            </p>
+            <span>{ui("LỜI MỜI & YÊU CẦU")}</span>
+            <h1>{ui("Lời mời chuyến đi")}</h1>
           </div>
-          <div className="trip-invitations-title-icon">
-            🧳
-          </div>
+
         </section>
 
         {message && (
           <div className="trip-invitations-alert success">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
         {errorMessage && (
           <div className="trip-invitations-alert error">
-            {errorMessage}
+            {<TranslatedText ui text={errorMessage} />}
           </div>
         )}
 
         {isLoading ? (
-          <div className="trip-invitations-empty">
-            Đang tải dữ liệu...
-          </div>
+          <div className="trip-invitations-empty">{ui("Đang tải dữ liệu...")}          </div>
         ) : invitations.length === 0 ? (
           <div className="trip-invitations-empty">
-            <span>📭</span>
-            <h2>Chưa có lời mời hoặc yêu cầu</h2>
-            <p>
-              Các lời mời và yêu cầu tham gia mới sẽ
-              xuất hiện tại đây.
-            </p>
+            <span><CommunityIcon name="ticket"/></span>
+            <h2>{ui("Chưa có lời mời hoặc yêu cầu")}</h2>
+            <p>{ui("Các lời mời và yêu cầu tham gia mới sẽ xuất hiện tại đây.")}            </p>
           </div>
         ) : (
           <div className="trip-invitations-list">
@@ -246,21 +288,21 @@ function TripInvitationsPage() {
                       <div>
                         <span className="invitation-kind">
                           {isJoinRequest
-                            ? "YÊU CẦU THAM GIA"
-                            : "LỜI MỜI CHUYẾN ĐI"}
+                            ? ui("YÊU CẦU THAM GIA")
+                            : ui("LỜI MỜI CHUYẾN ĐI")}
                         </span>
 
                         <h2>
                           {isJoinRequest
-                            ? `${invitation.sender.fullName} muốn tham gia chuyến đi của bạn`
-                            : `${invitation.sender.fullName} đã mời bạn tham gia`}
+                            ? ui("{name} muốn tham gia chuyến đi của bạn", { name: invitation.sender.fullName })
+                            : ui("{name} đã mời bạn tham gia", { name: invitation.sender.fullName })}
                         </h2>
                       </div>
 
                       <span
                         className={`invitation-status ${invitation.status}`}
                       >
-                        {statusLabels[invitation.status]}
+                        {<TranslatedText ui text={expired(invitation)?"Đã hết hạn":statusLabels[invitation.status]} />}
                       </span>
                     </div>
 
@@ -270,22 +312,22 @@ function TripInvitationsPage() {
                         to={`/trips/${invitation.trip._id}`}
                       >
                         {invitation.trip.coverImageUrl ? (
-                          <img
+                          <TranslatedImage
                             src={
                               invitation.trip.coverImageUrl
                             }
                             alt={invitation.trip.title}
                           />
                         ) : (
-                          <div>🗺️</div>
+                          <div><CommunityIcon name="map"/></div>
                         )}
 
                         <span>
                           <strong>
-                            {invitation.trip.title}
+                            {<TranslatedText text={invitation.trip.title} />}
                           </strong>
                           <small>
-                            📍 {invitation.trip.destination}
+                            <CommunityIcon name="pin"/> {<TranslatedText text={invitation.trip.destination} />}
                           </small>
                           <small>
                             📅 {formatDate(
@@ -298,14 +340,12 @@ function TripInvitationsPage() {
                         </span>
                       </Link>
                     ) : (
-                      <p className="invitation-trip-missing">
-                        Chuyến đi không còn tồn tại.
-                      </p>
+                      <p className="invitation-trip-missing">{ui("Chuyến đi không còn tồn tại.")}                      </p>
                     )}
 
                     {invitation.message && (
                       <p className="invitation-message">
-                        “{invitation.message}”
+                        “{<TranslatedText text={invitation.message} preserve={[invitation.sender.fullName]} />}”
                       </p>
                     )}
 
@@ -316,7 +356,7 @@ function TripInvitationsPage() {
                     </time>
 
                     {invitation.status ===
-                      "pending" &&
+                      "pending" && !expired(invitation) &&
                       invitation.trip && (
                       <div className="invitation-actions">
                         <button
@@ -332,14 +372,13 @@ function TripInvitationsPage() {
                               "reject"
                             )
                           }
-                        >
-                          Từ chối
-                        </button>
+                        >{ui("Từ chối")}                        </button>
 
                         <button
                           className="accept-invitation-button"
                           type="button"
                           disabled={
+                            !invitation.trip || tripRegistration(invitation.trip).closed ||
                             processingId ===
                             invitation._id
                           }
@@ -352,10 +391,10 @@ function TripInvitationsPage() {
                         >
                           {processingId ===
                           invitation._id
-                            ? "Đang xử lý..."
-                            : isJoinRequest
-                              ? "Chấp nhận thành viên"
-                              : "Đồng ý tham gia"}
+                            ? ui("Đang xử lý...")
+                            : invitation.trip && tripRegistration(invitation.trip).closed ? ui("Đã hết hạn") : isJoinRequest
+                              ? ui("Chấp nhận thành viên")
+                              : ui("Đồng ý tham gia")}
                         </button>
                       </div>
                     )}
@@ -365,7 +404,8 @@ function TripInvitationsPage() {
             })}
           </div>
         )}
-      </main>
+      </section>
+      </TripInvitationsCommunityShell>
     </div>
   );
 }

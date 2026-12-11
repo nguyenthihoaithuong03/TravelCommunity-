@@ -1,0 +1,42 @@
+[
+  {
+    "id": "osm-way-1162904824",
+    "name": "Khu du lịch Núi Bà Đen",
+    "latitude": 11.3828837,
+    "longitude": 106.1722873,
+    "address": "Khu phố Ninh Phú, Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+    "province": "Tỉnh Tây Ninh"
+  },
+  {
+    "id": "osm-way-449263549",
+    "name": "Chùa Bái Đính",
+    "latitude": 20.2750363,
+    "longitude": 105.8651301,
+    "address": "Phường Tây Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "province": "Tỉnh Ninh Bình"
+  },
+  {
+    "id": "osm-node-7958969083",
+    "name": "Núi Cấm",
+    "latitude": 22.823965,
+    "longitude": 104.9782008,
+    "address": "Phường Hà Giang 1, Tỉnh Tuyên Quang, Việt Nam",
+    "province": "Tỉnh Tuyên Quang"
+  },
+  {
+    "id": "osm-node-11046777432",
+    "name": "KDL Lâm Viên Núi Cấm",
+    "latitude": 10.4952968,
+    "longitude": 105.0183615,
+    "address": "Ấp An Hòa, Xã Núi Cấm, Tỉnh An Giang, Việt Nam",
+    "province": "Tỉnh An Giang"
+  },
+  {
+    "id": "osm-way-474685617",
+    "name": "Khu du lịch sinh thái Tràng An",
+    "latitude": 20.2527588,
+    "longitude": 105.918079,
+    "address": "Trang An Road, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "province": "Tỉnh Ninh Bình"
+  }
+]

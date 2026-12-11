@@ -1,0 +1,35 @@
+{
+  "database": "test",
+  "mode": "DRY_RUN",
+  "before": {
+    "total": 31622,
+    "missingAddress": 0,
+    "missingProvince": 31615
+  },
+  "after": {
+    "total": 31622,
+    "missingAddress": 0,
+    "missingProvince": 31615
+  },
+  "plannedUpdates": 30365,
+  "remainingDuplicatePairs": 549,
+  "matchedDistrict": 0,
+  "matchedWard": 0,
+  "conflictingProvince": 7,
+  "unmatched": 1257,
+  "sampleBaiDinh": {
+    "_id": "osm-way-449263549",
+    "address": "Phường Tây Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "kind": "sightseeing",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        105.8651301,
+        20.2750363
+      ]
+    },
+    "name": "Chùa Bái Đính",
+    "province": "Tỉnh Ninh Bình"
+  },
+  "backupDirectory": "C:\\MERNProjects\\TravelCommunity\\backend\\backups\\osm-continue-1794559896883"
+}

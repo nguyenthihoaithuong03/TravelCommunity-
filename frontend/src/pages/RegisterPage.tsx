@@ -1,9 +1,12 @@
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axiosClient from "../api/axiosClient";
 import "../styles/auth.css";
 
 function RegisterPage() {
+  const { ui } = useSiteLanguage();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState("");
@@ -31,7 +34,7 @@ function RegisterPage() {
         password,
       });
 
-      alert("Đăng ký tài khoản thành công");
+      alert(ui("Đăng ký tài khoản thành công"));
       navigate("/login");
     } catch (error: any) {
       setMessage(
@@ -47,53 +50,46 @@ function RegisterPage() {
     <div className="auth-container">
       <h1 className="auth-logo">Travel Community</h1>
 
-      <p className="auth-description">
-        Tạo tài khoản để chia sẻ trải nghiệm và tìm kiếm
-        người bạn đồng hành phù hợp.
-      </p>
-
       <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="fullName">Họ và tên</label>
+          <label htmlFor="fullName">{ui("Họ và tên")}</label>
           <input
             id="fullName"
             type="text"
             value={fullName}
             onChange={(event) => setFullName(event.target.value)}
-            placeholder="Nhập họ và tên"
+            placeholder={ui("Nhập họ và tên")}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">{ui("Email")}</label>
           <input
             id="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="Nhập địa chỉ email"
+            placeholder={ui("Nhập địa chỉ email")}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="password">Mật khẩu</label>
+          <label htmlFor="password">{ui("Mật khẩu")}</label>
           <input
             id="password"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="Tối thiểu 6 ký tự"
+            placeholder={ui("Tối thiểu 6 ký tự")}
             minLength={6}
             required
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="confirmPassword">
-            Xác nhận mật khẩu
-          </label>
+          <label htmlFor="confirmPassword">{ui("Xác nhận mật khẩu")}          </label>
 
           <input
             id="confirmPassword"
@@ -102,13 +98,13 @@ function RegisterPage() {
             onChange={(event) =>
               setConfirmPassword(event.target.value)
             }
-            placeholder="Nhập lại mật khẩu"
+            placeholder={ui("Nhập lại mật khẩu")}
             required
           />
         </div>
 
         {message && (
-          <div className="auth-message">{message}</div>
+          <div className="auth-message">{<TranslatedText ui text={message} />}</div>
         )}
 
         <button
@@ -116,13 +112,12 @@ function RegisterPage() {
           type="submit"
           disabled={isLoading}
         >
-          {isLoading ? "Đang đăng ký..." : "Đăng ký"}
+          {isLoading ? ui("Đang đăng ký...") : ui("Đăng ký")}
         </button>
       </form>
 
-      <p className="auth-switch">
-        Đã có tài khoản?{" "}
-        <Link to="/login">Đăng nhập</Link>
+      <p className="auth-switch">{ui("Đã có tài khoản?")}{" "}
+        <Link to="/login">{ui("Đăng nhập")}</Link>
       </p>
     </div>
   </div>

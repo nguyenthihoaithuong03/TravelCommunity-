@@ -1,4 +1,22 @@
+import { useExploreCatalog } from "../components/useExploreCatalog";
+import type { FeaturedPlace } from "../components/featuredDestinations";
+import VerifiedPlacePhoto from "../components/VerifiedPlacePhoto";
+import DestinationNearby from "../components/DestinationNearby";
+import HomeWeather from "../components/HomeWeather";
+import PerPerson from "../components/PerPerson";
+import { subscribeRealtimeRefresh } from "../hooks/subscribeRealtimeRefresh";
+import { suggestedDestinations } from "../api/suggestedDestinations";
+import CreatePostModal from "../components/CreatePostModal";
+import { fetchPlaceResource as fetch } from "../api/placeSearch";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
+import CommunityIcon from "../components/layout/CommunityIcon";
 import {
+  useCallback,
+  useRef,
   useEffect,
   useMemo,
   useState,
@@ -7,6 +25,7 @@ import {
 import {
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import axiosClient from "../api/axiosClient";
@@ -38,6 +57,8 @@ interface ExploreTripMember {
 }
 
 interface ExploreTrip {
+  visibility?: string;
+  status?: string;
   _id: string;
 
   owner: {
@@ -61,14 +82,18 @@ interface ExploreTrip {
 interface PostsResponse {
   success: boolean;
   posts: ExplorePost[];
+  nextCursor?: string | null;
+  hasMore?: boolean;
 }
 
 interface TripsResponse {
   success: boolean;
   trips: ExploreTrip[];
+  hasMore?: boolean;
 }
 
 interface FavoriteDestination {
+  placeId?: string;
   name: string;
   address: string;
   imageUrl: string;
@@ -91,7 +116,7 @@ interface ToggleFavoriteDestinationResponse {
 }
 
 interface OpenStreetMapResult {
-  place_id: number;
+  place_id: number | string;
   name?: string;
   display_name: string;
   lat: string;
@@ -229,239 +254,6 @@ const destinationSearchCache = new Map<
   OpenStreetMapResult[]
 >();
 
-const destinationImageCache = new Map<
-  string,
-  string
->();
-
-function getCommonsImageUrl(value: string) {
-  const commonsValue = value.trim();
-
-  if (!commonsValue) {
-    return "";
-  }
-
-  if (/^file:/i.test(commonsValue)) {
-    return (
-      "https://commons.wikimedia.org/wiki/Special:FilePath/" +
-      encodeURIComponent(
-        commonsValue.replace(/^file:/i, "").trim()
-      ) +
-      "?width=1200"
-    );
-  }
-
-  return "";
-}
-
-async function getImageFromWikidata(
-  wikidataId: string,
-  signal: AbortSignal
-) {
-  if (!/^Q\d+$/i.test(wikidataId)) {
-    return "";
-  }
-
-  const parameters = new URLSearchParams({
-    action: "wbgetentities",
-    ids: wikidataId,
-    props: "claims",
-    format: "json",
-    origin: "*",
-  });
-
-  const data = await fetchJsonWithTimeout<{
-    entities?: Record<
-      string,
-      {
-        claims?: {
-          P18?: Array<{
-            mainsnak?: {
-              datavalue?: {
-                value?: string;
-              };
-            };
-          }>;
-        };
-      }
-    >;
-  }>(
-    "https://www.wikidata.org/w/api.php?" +
-      parameters.toString(),
-    { headers: { Accept: "application/json" } },
-    signal,
-    7000
-  );
-
-  const fileName =
-    data.entities?.[wikidataId]?.claims?.P18?.[0]
-      ?.mainsnak?.datavalue?.value;
-
-  return typeof fileName === "string"
-    ? getCommonsImageUrl(`File:${fileName}`)
-    : "";
-}
-
-async function getImageFromWikipedia(
-  wikipediaTag: string,
-  signal: AbortSignal
-) {
-  const separatorIndex = wikipediaTag.indexOf(":");
-
-  if (separatorIndex < 1) {
-    return "";
-  }
-
-  const language = wikipediaTag
-    .slice(0, separatorIndex)
-    .toLowerCase();
-  const title = wikipediaTag
-    .slice(separatorIndex + 1)
-    .trim();
-
-  if (!/^[a-z-]{2,12}$/.test(language) || !title) {
-    return "";
-  }
-
-  const parameters = new URLSearchParams({
-    action: "query",
-    prop: "pageimages",
-    piprop: "original|thumbnail",
-    pithumbsize: "1200",
-    titles: title,
-    redirects: "1",
-    format: "json",
-    origin: "*",
-  });
-
-  const data = await fetchJsonWithTimeout<{
-    query?: {
-      pages?: Record<
-        string,
-        {
-          original?: { source?: string };
-          thumbnail?: { source?: string };
-        }
-      >;
-    };
-  }>(
-    `https://${language}.wikipedia.org/w/api.php?` +
-      parameters.toString(),
-    { headers: { Accept: "application/json" } },
-    signal,
-    7000
-  );
-
-  const page = Object.values(
-    data.query?.pages || {}
-  )[0];
-
-  return (
-    page?.original?.source ||
-    page?.thumbnail?.source ||
-    ""
-  );
-}
-
-async function resolveExactDestinationImage(
-  result: OpenStreetMapResult,
-  signal: AbortSignal
-) {
-  const extraTags = result.extratags || {};
-  const directImage =
-    result.imageUrl?.trim() ||
-    extraTags.image?.trim() ||
-    getCommonsImageUrl(
-      extraTags.wikimedia_commons || ""
-    );
-
-  if (directImage) {
-    return directImage;
-  }
-
-  const wikidataId =
-    result.wikidata || extraTags.wikidata || "";
-  const wikipediaTag =
-    result.wikipedia || extraTags.wikipedia || "";
-  const cacheKey =
-    wikidataId || wikipediaTag || String(result.place_id);
-
-  if (destinationImageCache.has(cacheKey)) {
-    return destinationImageCache.get(cacheKey) || "";
-  }
-
-  let imageUrl = "";
-
-  try {
-    if (wikidataId) {
-      imageUrl = await getImageFromWikidata(
-        wikidataId,
-        signal
-      );
-    }
-
-    if (!imageUrl && wikipediaTag) {
-      imageUrl = await getImageFromWikipedia(
-        wikipediaTag,
-        signal
-      );
-    }
-  } catch (error) {
-    if (
-      error instanceof Error &&
-      error.name === "AbortError"
-    ) {
-      throw error;
-    }
-
-    console.warn(
-      `Không lấy được ảnh chính xác của ${getMapResultName(result)}:`,
-      error
-    );
-  }
-
-  destinationImageCache.set(cacheKey, imageUrl);
-  return imageUrl;
-}
-
-async function enrichDestinationImages(
-  results: OpenStreetMapResult[],
-  signal: AbortSignal
-) {
-  const enrichedResults: OpenStreetMapResult[] = [];
-  const batchSize = 6;
-
-  for (
-    let index = 0;
-    index < results.length;
-    index += batchSize
-  ) {
-    if (signal.aborted) {
-      break;
-    }
-
-    const batch = results.slice(index, index + batchSize);
-    const enrichedBatch = await Promise.all(
-      batch.map(async (result) => ({
-        ...result,
-        wikipedia:
-          result.wikipedia || result.extratags?.wikipedia,
-        wikidata:
-          result.wikidata || result.extratags?.wikidata,
-        imageUrl:
-          (await resolveExactDestinationImage(
-            result,
-            signal
-          )) || "",
-      }))
-    );
-
-    enrichedResults.push(...enrichedBatch);
-  }
-
-  return enrichedResults;
-}
-
 const CATEGORY_SEARCH_LABELS: Record<string, string> = {
   chua: "chùa",
   den: "đền",
@@ -527,6 +319,8 @@ async function fetchJsonWithTimeout<T>(
 }
 
 interface ExploreDestination {
+  photoCredit?: FeaturedPlace["photo"];
+  osmPhotoId?: string;
   key: string;
 
   name: string;
@@ -1026,7 +820,7 @@ async function searchDestinationsByCategory(
         normalizeText(location.display_name || "").includes(
           normalizedLocation
         )
-      ) || locations[0];
+      );
 
     const boundingBox = selectedLocation?.boundingbox;
 
@@ -1151,6 +945,8 @@ async function searchDestinationsByCategory(
             ? 2
             : 3)
       ),
+      osm_id: element.id,
+      osm_type: element.type,
       name,
       display_name: [name, ...addressParts].join(", "),
       lat: String(coordinates.latitude),
@@ -1242,396 +1038,76 @@ function getOverpassCoordinates(
   return { latitude, longitude };
 }
 
-async function searchNearbyTouristPlaces(
-  location: OpenStreetMapResult,
-  signal: AbortSignal
-): Promise<OpenStreetMapResult[]> {
-  const latitude = Number(location.lat);
-  const longitude = Number(location.lon);
-
-  if (
-    !Number.isFinite(latitude) ||
-    !Number.isFinite(longitude)
-  ) {
-    return [];
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function ExploreCommunityShell({ children }: { children: ReactNode }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
   }
-
-  const radius = 18000;
-  const around =
-    `(around:${radius},${latitude},${longitude})`;
-
-  const query = `
-    [out:json][timeout:20];
-    (
-      nwr["tourism"~"attraction|museum|viewpoint|theme_park|zoo|aquarium|gallery|artwork|camp_site|picnic_site"]${around};
-      nwr["leisure"~"park|garden|nature_reserve|water_park|resort|beach_resort"]${around};
-      nwr["historic"~"monument|memorial|castle|ruins|archaeological_site|heritage"]${around};
-      nwr["natural"~"beach|bay|peak|waterfall|cave_entrance|island|hot_spring"]${around};
-      nwr["waterway"="waterfall"]${around};
-      nwr["amenity"="place_of_worship"]${around};
-    );
-    out center 100;
-  `;
-
-  const response = await fetch(
-    "https://overpass-api.de/api/interpreter",
-    {
-      method: "POST",
-      signal,
-      headers: {
-        "Content-Type":
-          "application/x-www-form-urlencoded; charset=UTF-8",
-        Accept: "application/json",
-      },
-      body: new URLSearchParams({ data: query }),
-    }
-  );
-
-  if (!response.ok) {
-    return [];
-  }
-
-  const data =
-    (await response.json()) as OverpassResponse;
-
-  return (data.elements || []).flatMap(
-    (element): OpenStreetMapResult[] => {
-      const name = element.tags?.name?.trim();
-      const coordinates =
-        getOverpassCoordinates(element);
-
-      if (!name || !coordinates) {
-        return [];
-      }
-
-      const typeOffset =
-        element.type === "node"
-          ? 1
-          : element.type === "way"
-            ? 2
-            : 3;
-
-      return [
-        {
-          place_id:
-            -(element.id * 10 + typeOffset),
-          name,
-          display_name:
-            `${name}, ${location.display_name}`,
-          lat: String(coordinates.latitude),
-          lon: String(coordinates.longitude),
-          class:
-            element.tags?.tourism ||
-            element.tags?.leisure ||
-            element.tags?.historic ||
-            element.tags?.natural ||
-            "tourism",
-          type:
-            element.tags?.tourism ||
-            element.tags?.leisure ||
-            element.tags?.historic ||
-            element.tags?.natural ||
-            "attraction",
-        },
-      ];
-    }
-  );
-}
-
-const suggestedDestinations = [
-  "An Giang",
-  "Bà Rịa - Vũng Tàu",
-  "Bắc Giang",
-  "Bắc Kạn",
-  "Bạc Liêu",
-  "Bắc Ninh",
-  "Bến Tre",
-  "Bình Định",
-  "Bình Dương",
-  "Bình Phước",
-  "Bình Thuận",
-  "Cà Mau",
-  "Cần Thơ",
-  "Cao Bằng",
-  "Côn Đảo",
-  "Đà Lạt",
-  "Đà Nẵng",
-  "Đắk Lắk",
-  "Đắk Nông",
-  "Điện Biên",
-  "Đồng Nai",
-  "Đồng Tháp",
-  "Gia Lai",
-  "Hà Giang",
-  "Hà Nam",
-  "Hà Nội",
-  "Hà Tĩnh",
-  "Hạ Long",
-  "Hải Dương",
-  "Hải Phòng",
-  "Hậu Giang",
-  "Hòa Bình",
-  "Hội An",
-  "Huế",
-  "Hưng Yên",
-  "Khánh Hòa",
-  "Kiên Giang",
-  "Kon Tum",
-  "Lai Châu",
-  "Lâm Đồng",
-  "Lạng Sơn",
-  "Lào Cai",
-  "Long An",
-  "Mộc Châu",
-  "Mù Cang Chải",
-  "Mũi Né",
-  "Nam Định",
-  "Nghệ An",
-  "Nha Trang",
-  "Ninh Bình",
-  "Ninh Thuận",
-  "Phú Quốc",
-  "Phú Thọ",
-  "Phú Yên",
-  "Phan Thiết",
-  "Phong Nha",
-  "Rạch Giá",
-  "Quảng Bình",
-  "Quảng Nam",
-  "Quảng Ngãi",
-  "Quảng Ninh",
-  "Quảng Trị",
-  "Quy Nhơn",
-  "Sa Pa",
-  "Sóc Trăng",
-  "Sơn La",
-  "Tây Ninh",
-  "Tà Xùa",
-  "Thái Bình",
-  "Thái Nguyên",
-  "Thanh Hóa",
-  "Thành phố Hồ Chí Minh",
-  "Tiền Giang",
-  "Trà Vinh",
-  "Tuyên Quang",
-  "Vĩnh Long",
-  "Vĩnh Phúc",
-  "Vũng Tàu",
-  "Yên Bái",
-];
-interface DestinationImageProps {
-  name: string;
-  address?: string;
-  imageUrl?: string;
-  latitude?: number;
-  longitude?: number;
-}
-
-function convertOverpassPlace(
-  element: OverpassElement,
-  regionName: string
-): OpenStreetMapResult | null {
-  const name = element.tags?.name?.trim();
-  const coordinates = getOverpassCoordinates(element);
-
-  if (!name || !coordinates) {
-    return null;
-  }
-
-  const imageTag = element.tags?.image || "";
-  const commonsTag =
-    element.tags?.wikimedia_commons || "";
-  const imageUrl = /^https?:\/\//i.test(imageTag)
-    ? imageTag
-    : /^file:/i.test(commonsTag)
-      ? "https://commons.wikimedia.org/wiki/Special:FilePath/" +
-        encodeURIComponent(
-          commonsTag.replace(/^file:/i, "").trim()
-        ) +
-        "?width=1000"
-      : "";
-
-  const typeOffset =
-    element.type === "node"
-      ? 1
-      : element.type === "way"
-        ? 2
-        : 3;
-
-  return {
-    place_id: -(element.id * 10 + typeOffset),
-    name,
-    display_name: `${name}, ${regionName}`,
-    lat: String(coordinates.latitude),
-    lon: String(coordinates.longitude),
-    class:
-      element.tags?.tourism ||
-      element.tags?.leisure ||
-      element.tags?.historic ||
-      element.tags?.natural ||
-      element.tags?.amenity ||
-      "tourism",
-    type:
-      element.tags?.tourism ||
-      element.tags?.leisure ||
-      element.tags?.historic ||
-      element.tags?.natural ||
-      element.tags?.amenity ||
-      "attraction",
-    imageUrl,
-    wikipedia: element.tags?.wikipedia,
-    wikidata: element.tags?.wikidata,
-  };
-}
-
-async function searchTouristPlacesInRegion(
-  region: OpenStreetMapResult,
-  signal: AbortSignal
-): Promise<OpenStreetMapResult[]> {
-  let searchTarget = "";
-  let locationExpression = "";
-
-  if (
-    region.osm_type === "relation" &&
-    typeof region.osm_id === "number"
-  ) {
-    const areaId = region.osm_id + 3600000000;
-    searchTarget = `area(${areaId})->.searchArea;`;
-    locationExpression = "(area.searchArea)";
-  } else if (region.boundingbox?.length === 4) {
-    const [south, north, west, east] =
-      region.boundingbox;
-    locationExpression =
-      `(${south},${west},${north},${east})`;
-  } else {
-    return searchNearbyTouristPlaces(region, signal);
-  }
-
-  // Khi chỉ nhập tên tỉnh/thành, lấy nhiều nhóm điểm tham quan
-  // trong toàn khu vực. Khách sạn/nhà hàng chỉ được tìm khi
-  // người dùng nhập rõ loại để tránh hàng nghìn kết quả rác.
-  const filters = [
-    '["tourism"~"attraction|museum|viewpoint|theme_park|zoo|aquarium|gallery|artwork"]',
-    '["leisure"~"park|garden|nature_reserve|water_park|beach_resort"]',
-    '["historic"~"monument|memorial|castle|ruins|archaeological_site|heritage"]',
-    '["natural"~"beach|bay|peak|waterfall|cave_entrance|island|hot_spring"]',
-    '["waterway"="waterfall"]',
-    '["amenity"="place_of_worship"]',
-  ];
-
-  const placeQueries = filters
-    .map(
-      (filter) =>
-        `nwr${filter}["name"]${locationExpression};`
-    )
-    .join("\n");
-
-  const query = `
-    [out:json][timeout:25];
-    ${searchTarget}
-    (
-      ${placeQueries}
-    );
-    out center 140;
-  `;
-
-  const servers = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
-  ];
-
-  const responses = await Promise.allSettled(
-    servers.map((server) =>
-      fetchJsonWithTimeout<OverpassResponse>(
-        server,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/x-www-form-urlencoded; charset=UTF-8",
-            Accept: "application/json",
-          },
-          body: new URLSearchParams({ data: query }).toString(),
-        },
-        signal,
-        9000
-      )
-    )
-  );
-
-  const uniquePlaces = new Map<
-    string,
-    OpenStreetMapResult
-  >();
-
-  responses.forEach((response) => {
-    if (response.status !== "fulfilled") {
-      return;
-    }
-
-    (response.value.elements || []).forEach((element) => {
-      const place = convertOverpassPlace(
-        element,
-        region.display_name
-      );
-
-      if (!place) {
-        return;
-      }
-
-      const key = normalizeText(
-        `${getMapResultName(place)}-${place.lat}-${place.lon}`
-      );
-      uniquePlaces.set(key, place);
-    });
-  });
-
-  return Array.from(uniquePlaces.values())
-    .sort((first, second) =>
-      getMapResultName(first).localeCompare(
-        getMapResultName(second),
-        "vi"
-      )
-    )
-    .slice(0, 100);
-}
-
-function DestinationImage({
-  name,
-  imageUrl = "",
-}: DestinationImageProps) {
-  const [hasImageError, setHasImageError] =
-    useState(false);
-
-  useEffect(() => {
-    setHasImageError(false);
-  }, [imageUrl]);
-
-  // Chế độ ảnh chính xác: chỉ dùng URL ảnh được gắn trực tiếp
-  // với địa điểm/bài viết. Không tự đoán ảnh theo tên hoặc vị trí.
-  if (imageUrl.trim() && !hasImageError) {
-    return (
-      <img
-        className="destination-real-image"
-        src={imageUrl}
-        alt={`Hình ảnh ${name}`}
-        loading="lazy"
-        onError={() => {
-          setHasImageError(true);
-        }}
-      />
-    );
-  }
-
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
   return (
-    <span className="destination-image-placeholder">
-      🗺️
-    </span>
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: 0,
+        unreadNotificationCount: 0,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
   );
 }
 
 function ExplorePage() {
+  useEffect(() => {
+  const frame = window.requestAnimationFrame(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  });
+
+  return () => {
+    window.cancelAnimationFrame(frame);
+  };
+}, []);
+  const [favoriteToast, setFavoriteToast] = useState<{ error: boolean; text: string } | null>(null);
+  useEffect(() => {
+    if (!favoriteToast) return;
+    const timer = window.setTimeout(() => setFavoriteToast(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [favoriteToast]);
+  const [guideTab,setGuideTab]=useState("all");
+  const detailBody=useRef<HTMLDivElement>(null);
+  const { ui, language } = useSiteLanguage();
   const navigate = useNavigate();
 
   const [posts, setPosts] = useState<
@@ -1647,8 +1123,10 @@ function ExplorePage() {
     setMapSearchResults,
   ] = useState<OpenStreetMapResult[]>([]);
 
+  const initialSearch = new URLSearchParams(window.location.search).get("q") ?? "";
+  const [submittedSearch, setSubmittedSearch] = useState({ text: initialSearch, attempt: initialSearch ? 1 : 0 });
   const [searchText, setSearchText] =
-    useState("");
+    useState(initialSearch);
 
   const [isSearchFocused, setIsSearchFocused] =
     useState(false);
@@ -1666,12 +1144,48 @@ function ExplorePage() {
     setSavingDestinationName,
   ] = useState("");
 
+  const location = useLocation();
+  const [visibleCount,setVisibleCount] = useState(12);
+  useEffect(()=>setVisibleCount(12),[searchText,activeFilter]);
+  const showingCatalog = activeFilter === "all" && !searchText.trim();
+  const catalog = useExploreCatalog(showingCatalog, visibleCount);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  const catalogDestinations = useMemo<ExploreDestination[]>(() => catalog.places.map(place => ({
+    key: `wiki-${place.qid}`, name: place.name, address: place.title,
+    imageUrl: place.photo!.imageUrl, photoCredit: place.photo,
+    latitude: place.lat, longitude: place.lon, isMapResult: true,
+    posts: [], trips: [], totalLikes: 0, latestDate: '',
+  })), [catalog.places]);
+  const visiblePosts = useMemo(() => posts.filter(post => normalizeText(`${post.content} ${post.location} ${post.author?.fullName || ''}`).includes(normalizeText(searchText))), [posts, searchText]);
   const [
     selectedDestination,
     setSelectedDestination,
   ] = useState<ExploreDestination | null>(
-    null
+    () => {
+      try {
+        if(location.state?.destination && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type!=='reload')return location.state.destination as ExploreDestination;
+        sessionStorage.removeItem("explore:selected-place");
+      } catch { /* Ignore stale browser data. */ }
+      return null;
+    }
   );
+
+  const [detailPhotoSources, setDetailPhotoSources] = useState<{key:string;items:Array<NonNullable<FeaturedPlace['photo']> & {name:string}>}>({key:'',items:[]});
+  const collectDetailPhoto = useCallback((photo:NonNullable<FeaturedPlace['photo']>, name:string) => {
+    const key = selectedDestination?.key;
+    if (!key) return;
+    setDetailPhotoSources(current => {
+      const items = current.key === key ? current.items : [];
+      if (items.some(item => item.imageUrl === photo.imageUrl)) return current;
+      return {key, items:[...items,{...photo,name}]};
+    });
+  }, [selectedDestination?.key]);
+  const detailCredits = [
+    ...(selectedDestination?.photoCredit ? [{...selectedDestination.photoCredit,name:selectedDestination.name}] : []),
+    ...(detailPhotoSources.key === selectedDestination?.key ? detailPhotoSources.items : []),
+  ].filter((item,index,items)=>items.findIndex(other=>other.imageUrl===item.imageUrl)===index);
+
+  useEffect(()=>{setGuideTab("all");if(detailBody.current)detailBody.current.scrollTop=0;},[selectedDestination?.key]);
 
   const [isLoading, setIsLoading] =
     useState(true);
@@ -1700,13 +1214,30 @@ function ExplorePage() {
 
         const results =
           await Promise.allSettled([
-            axiosClient.get<PostsResponse>(
-              "/posts"
-            ),
+            (async () => {
+              const collected: ExplorePost[] = [];
+              let cursor: string | undefined;
+              do {
+                const response = await axiosClient.get<PostsResponse>("/posts", { params: { cursor } });
+                if (!isActive) break;
+                collected.push(...response.data.posts);
+                const next = response.data.nextCursor;
+                if (!response.data.hasMore || !next || next === cursor) break;
+                cursor = next;
+              } while (isActive);
+              return { data: { posts: [...new Map(collected.map(post => [post._id, post])).values()] } };
+            })(),
 
-            axiosClient.get<TripsResponse>(
-              "/trips/companions"
-            ),
+            (async () => {
+              const collected: ExploreTrip[] = [];
+              for (let page = 1; ; page++) {
+                const response = await axiosClient.get<TripsResponse>("/trips/public", { params: { page } });
+                if (!isActive) break;
+                collected.push(...response.data.trips);
+                if (!response.data.hasMore) break;
+              }
+              return { data: { trips: [...new Map(collected.map(trip => [trip._id, trip])).values()] } };
+            })(),
           ]);
 
         if (!isActive) {
@@ -1785,14 +1316,16 @@ function ExplorePage() {
   useEffect(() => {
     let isActive = true;
 
+    let requestVersion = 0;
     const getFavoriteDestinations = async () => {
+      const request = ++requestVersion;
       try {
         const response =
           await axiosClient.get<FavoriteDestinationsResponse>(
             "/favorite-destinations"
           );
 
-        if (isActive) {
+        if (isActive && request === requestVersion) {
           setFavoriteDestinations(
             response.data.favoriteDestinations || []
           );
@@ -1805,9 +1338,15 @@ function ExplorePage() {
       }
     };
 
+    const stop = subscribeRealtimeRefresh(["favorite-places-changed"], getFavoriteDestinations);
     void getFavoriteDestinations();
+    window.addEventListener("focus", getFavoriteDestinations);
+    window.addEventListener("favorite-places-changed", getFavoriteDestinations);
 
     return () => {
+      stop();
+      window.removeEventListener("focus", getFavoriteDestinations);
+      window.removeEventListener("favorite-places-changed", getFavoriteDestinations);
       isActive = false;
     };
   }, []);
@@ -1815,7 +1354,7 @@ function ExplorePage() {
   // Tìm địa danh theo tên, sau đó bổ sung các điểm du lịch,
   // vui chơi và giải trí được OpenStreetMap ghi nhận xung quanh.
   useEffect(() => {
-    const keyword = searchText.trim();
+    const keyword = submittedSearch.text.trim();
 
     if (!isValidSearchKeyword(keyword)) {
       setMapSearchResults([]);
@@ -1873,12 +1412,7 @@ function ExplorePage() {
             // Hiển thị kết quả tìm kiếm trước, sau đó bổ sung
             // ảnh chính xác từ dữ liệu Wikidata/Wikipedia.
             setMapSearchResults(categoryResults);
-
-            const categoryResultsWithImages =
-              await enrichDestinationImages(
-                categoryResults,
-                controller.signal
-              );
+            setIsSearchingLocations(false);
 
             if (controller.signal.aborted) {
               return;
@@ -1886,11 +1420,11 @@ function ExplorePage() {
 
             destinationSearchCache.set(
               cacheKey,
-              categoryResultsWithImages
+              categoryResults
             );
 
             setMapSearchResults(
-              categoryResultsWithImages
+              categoryResults
             );
 
             setSearchMessage(
@@ -1921,13 +1455,19 @@ function ExplorePage() {
             }
           };
 
-          let bestLocation:
-            | OpenStreetMapResult
-            | undefined;
 
-          for (const query of buildDestinationSearchQueries(
+
+          // Render ranked destination matches before any supplemental provider work.
+          if(keyword.trim().length>=3){
+            try {
+              const {data}=await axiosClient.get<OpenStreetMapResult[]>('/places/autocomplete',{params:{q:keyword},signal:controller.signal,timeout:9000});
+              if(controller.signal.aborted)return;
+              data.forEach(addSearchResult);
+            }catch{if(controller.signal.aborted)return;}
+          }
+          for (const query of (uniqueResults.size?[]:buildDestinationSearchQueries(
             keyword
-          )) {
+          ))) {
             const parameters = new URLSearchParams({
               format: "jsonv2",
               q: query,
@@ -1970,9 +1510,7 @@ function ExplorePage() {
 
             matchingResults.forEach(addSearchResult);
 
-            if (!bestLocation && matchingResults[0]) {
-              bestLocation = matchingResults[0];
-            }
+
 
             // Một kết quả rõ ràng đã đủ để xác định khu vực;
             // không cần tiếp tục gọi dịch vụ tìm tên địa điểm.
@@ -1984,65 +1522,13 @@ function ExplorePage() {
           // Nếu người dùng chỉ nhập tên tỉnh/thành, tìm điểm du
           // lịch trong toàn địa giới. Với một địa danh cụ thể thì
           // chỉ tìm các điểm nổi bật ở khu vực xung quanh.
-          if (bestLocation && cacheKey.length >= 3) {
-            try {
-              const administrativeTypes = new Set([
-                "administrative",
-                "state",
-                "province",
-                "city",
-                "municipality",
-                "county",
-              ]);
-
-              const isAdministrativeRegion =
-                bestLocation.class === "boundary" ||
-                administrativeTypes.has(
-                  bestLocation.type || ""
-                ) ||
-                administrativeTypes.has(
-                  bestLocation.addresstype || ""
-                );
-
-              const nearbyPlaces = isAdministrativeRegion
-                ? await searchTouristPlacesInRegion(
-                    bestLocation,
-                    controller.signal
-                  )
-                : await searchNearbyTouristPlaces(
-                    bestLocation,
-                    controller.signal
-                  );
-
-              nearbyPlaces.forEach(addSearchResult);
-            } catch (error) {
-              if (
-                error instanceof Error &&
-                error.name === "AbortError"
-              ) {
-                throw error;
-              }
-
-              // Overpass có thể quá tải: vẫn giữ các địa danh
-              // đã tìm được thay vì làm hỏng toàn bộ tìm kiếm.
-              console.warn(
-                "Không thể tải thêm điểm du lịch gần đây:",
-                error
-              );
-            }
-          }
-
           const searchResults = Array.from(
             uniqueResults.values()
           ).slice(0, 60);
 
+          if(controller.signal.aborted)return;
           setMapSearchResults(searchResults);
-
-          const searchResultsWithImages =
-            await enrichDestinationImages(
-              searchResults,
-              controller.signal
-            );
+          setIsSearchingLocations(false);
 
           if (controller.signal.aborted) {
             return;
@@ -2050,11 +1536,11 @@ function ExplorePage() {
 
           destinationSearchCache.set(
             cacheKey,
-            searchResultsWithImages
+            searchResults
           );
 
           setMapSearchResults(
-            searchResultsWithImages
+            searchResults
           );
 
           if (uniqueResults.size === 0) {
@@ -2093,7 +1579,56 @@ function ExplorePage() {
       window.clearTimeout(timeoutId);
       controller.abort();
     };
-  }, [searchText]);
+  }, [submittedSearch]);
+
+  const [createAtPlace, setCreateAtPlace] = useState(false);
+  const [relatedLoading, setRelatedLoading] = useState(false);
+  const [relatedError, setRelatedError] = useState(false);
+  const [relatedCursor, setRelatedCursor] = useState<string | null>(null);
+  const [relatedHasMore, setRelatedHasMore] = useState(false);
+  const relatedRequest = useRef<AbortController | null>(null);
+  const placeName = selectedDestination?.name;
+  const placeKey = selectedDestination?.key;
+  useEffect(() => {
+    if (!placeKey) return;
+    const frame = requestAnimationFrame(() => {
+      const body = document.querySelector<HTMLElement>(".destination-modal-body");
+      if (body) body.scrollTop = 0;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [placeKey]);
+  const loadRelatedPosts = useCallback(async (cursor: string | null) => {
+    if (!placeName || relatedRequest.current) return;
+    const controller = new AbortController(); relatedRequest.current = controller;
+    setRelatedLoading(true); setRelatedError(false);
+    try {
+      const { data } = await axiosClient.get<PostsResponse>("/posts", {
+        params: { location: placeName, ...(cursor ? { cursor } : {}) }, signal: controller.signal,
+      });
+      if (controller.signal.aborted) return;
+      setSelectedDestination(current => {
+        if (!current || current.key !== placeKey) return current;
+        const merged = new Map((cursor ? current.posts : []).map(post => [post._id, post]));
+        data.posts.filter(post => post.author?._id).forEach(post => merged.set(post._id, post));
+        return { ...current, posts: [...merged.values()] };
+      });
+      setRelatedCursor(data.nextCursor ?? null); setRelatedHasMore(data.hasMore ?? false);
+    } catch { if (!controller.signal.aborted) setRelatedError(true); }
+    finally { if (relatedRequest.current === controller) { relatedRequest.current = null; setRelatedLoading(false); } }
+  }, [placeKey, placeName]);
+  useEffect(() => {
+    setRelatedCursor(null); setRelatedHasMore(false);
+    setSelectedDestination(current => current ? { ...current, posts: [] } : current);
+    void loadRelatedPosts(null);
+    return () => { relatedRequest.current?.abort(); relatedRequest.current = null; };
+  }, [loadRelatedPosts]);
+  useEffect(() => {
+    try {
+      if (selectedDestination) {
+        sessionStorage.setItem("explore:selected-place", JSON.stringify({ ...selectedDestination, posts: [], trips: [] }));
+      } else sessionStorage.removeItem("explore:selected-place");
+    } catch { /* Storage is optional; current selection remains available. */ }
+  }, [selectedDestination]);
 
   // Khóa cuộn trang khi mở modal.
   useEffect(() => {
@@ -2130,6 +1665,7 @@ function ExplorePage() {
     };
   }, [selectedDestination]);
 
+  const weatherPlace = useMemo(()=>selectedDestination && Number.isFinite(selectedDestination.latitude) && Number.isFinite(selectedDestination.longitude) ? {name:selectedDestination.name,lat:selectedDestination.latitude!,lon:selectedDestination.longitude!}:null,[selectedDestination?.key,selectedDestination?.latitude,selectedDestination?.longitude,selectedDestination?.name]);
   // Gom các địa điểm đã có bài viết hoặc chuyến đi.
   const communityDestinations =
     useMemo(() => {
@@ -2144,7 +1680,7 @@ function ExplorePage() {
         const cleanName =
           destinationName.trim();
 
-        if (!cleanName) {
+        if (!cleanName || ["di choi", "du lich", "chua xac dinh"].includes(normalizeText(cleanName))) {
           return null;
         }
 
@@ -2190,17 +1726,10 @@ function ExplorePage() {
         }
 
         destination.posts.push(post);
+        if (!destination.imageUrl && post.imageUrls?.[0]) destination.imageUrl = post.imageUrls[0];
 
         destination.totalLikes +=
           post.likes?.length || 0;
-
-        if (
-          !destination.imageUrl &&
-          post.imageUrls?.length > 0
-        ) {
-          destination.imageUrl =
-            post.imageUrls[0];
-        }
 
         if (
           !destination.latestDate ||
@@ -2217,6 +1746,7 @@ function ExplorePage() {
       });
 
       trips.forEach((trip) => {
+        if (trip.visibility !== 'public' || ['cancelled', 'completed'].includes(trip.status || '') || new Date(trip.endDate).getTime() <= Date.now()) return;
         if (!trip.destination?.trim()) {
           return;
         }
@@ -2231,14 +1761,7 @@ function ExplorePage() {
         }
 
         destination.trips.push(trip);
-
-        if (
-          !destination.imageUrl &&
-          trip.coverImageUrl
-        ) {
-          destination.imageUrl =
-            trip.coverImageUrl;
-        }
+        if (!destination.imageUrl && trip.coverImageUrl) destination.imageUrl = trip.coverImageUrl;
 
         if (
           !destination.latestDate ||
@@ -2317,6 +1840,7 @@ function ExplorePage() {
     };
 
     if (!keyword) {
+      if (activeFilter === "all") return catalogDestinations;
       return communityDestinations.filter(
         matchesSelectedFilter
       );
@@ -2324,7 +1848,7 @@ function ExplorePage() {
 
     const results: ExploreDestination[] = [];
 
-    const existingNames = new Set<string>();
+
 
     const addDestination = (
       destination: ExploreDestination
@@ -2335,9 +1859,7 @@ function ExplorePage() {
 
       if (
         !normalizedName ||
-        existingNames.has(
-          normalizedName
-        ) ||
+        results.some(item=>item.key===destination.key || (normalizeText(item.name)===normalizedName && item.latitude!=null && item.longitude!=null && destination.latitude!=null && destination.longitude!=null && Math.hypot((item.latitude-destination.latitude)*111320,(item.longitude-destination.longitude)*111320*Math.cos(destination.latitude*Math.PI/180))<=75 && normalizeText(item.address)===normalizeText(destination.address))) ||
         !matchesSelectedFilter(
           destination
         )
@@ -2347,9 +1869,7 @@ function ExplorePage() {
 
       results.push(destination);
 
-      existingNames.add(
-        normalizedName
-      );
+
     };
 
     const matchesCategorySearch = (
@@ -2417,49 +1937,6 @@ function ExplorePage() {
 
     // Gợi ý địa điểm ngay từ chữ cái đầu tiên.
     // Ví dụ: h → Hà Nội, Hải Phòng, Huế, Hội An.
-    suggestedDestinations
-      .filter(() => !parsedSearch.category)
-      .filter((destinationName) =>
-        normalizeText(
-          destinationName
-        ).startsWith(keyword)
-      )
-      .forEach((destinationName) => {
-        const normalizedName = normalizeText(
-          destinationName
-        );
-
-        const existingDestination =
-          communityDestinations.find(
-            (destination) =>
-              normalizeText(
-                destination.name
-              ) === normalizedName
-          );
-
-        if (existingDestination) {
-          addDestination(
-            existingDestination
-          );
-
-          return;
-        }
-
-        addDestination({
-          key: `suggested-${normalizedName}`,
-          name: destinationName,
-          address: `${destinationName}, Việt Nam`,
-          imageUrl: "",
-          posts: [],
-          trips: [],
-          totalLikes: 0,
-          latestDate: "",
-          isMapResult: true,
-        });
-      });
-
-    // Với từ khóa đủ dài, bổ sung địa điểm
-    // thực tế tìm được từ OpenStreetMap.
     mapSearchResults.forEach(
       (mapResult) => {
         const destinationName =
@@ -2469,38 +1946,25 @@ function ExplorePage() {
           destinationName
         );
 
-        const normalizedAddress = normalizeText(
-          mapResult.display_name
-        );
 
         // Khi tìm theo loại và khu vực, ví dụ
         // "chùa ở Hà Nội", API đã trả về đúng
         // các địa điểm. Không lọc lại bằng toàn bộ
         // câu vì tên từng chùa không chứa nguyên câu.
-        if (
-          !parsedSearch.category &&
-          !normalizedName.includes(keyword) &&
-          !normalizedAddress.includes(keyword)
-        ) {
-          return;
-        }
-
         const existingDestination =
           communityDestinations.find(
             (destination) =>
               normalizeText(
                 destination.name
-              ) === normalizedName
+              ) === normalizedName && destination.latitude!=null && destination.longitude!=null && Math.hypot(destination.latitude-Number(mapResult.lat),destination.longitude-Number(mapResult.lon))<0.0005
           );
 
         if (existingDestination) {
           addDestination({
             ...existingDestination,
+            osmPhotoId: mapResult.osm_type && mapResult.osm_id ? `osm-${mapResult.osm_type}-${mapResult.osm_id}` : undefined,
             address: mapResult.display_name,
-            imageUrl:
-              existingDestination.imageUrl ||
-              mapResult.imageUrl ||
-              "",
+            imageUrl: "",
             latitude: Number(mapResult.lat),
             longitude: Number(mapResult.lon),
           });
@@ -2510,9 +1974,10 @@ function ExplorePage() {
 
         addDestination({
           key: `map-${mapResult.place_id}`,
+          osmPhotoId: mapResult.osm_type && mapResult.osm_id ? `osm-${mapResult.osm_type}-${mapResult.osm_id}` : undefined,
           name: destinationName,
           address: mapResult.display_name,
-          imageUrl: mapResult.imageUrl || "",
+          imageUrl: "",
           posts: [],
           trips: [],
           totalLikes: 0,
@@ -2527,10 +1992,23 @@ function ExplorePage() {
     return results;
   }, [
     activeFilter,
+    catalogDestinations,
     communityDestinations,
     mapSearchResults,
     searchText,
   ]);
+
+  const moreAvailable = activeFilter === 'with_posts' ? visibleCount < visiblePosts.length
+    : showingCatalog ? catalog.hasMore || visibleCount < filteredDestinations.length : visibleCount < filteredDestinations.length;
+  useEffect(() => {
+    const element = loadMoreRef.current;
+    if (!element || !moreAvailable || catalog.loading || isLoading) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); setVisibleCount(count => count + 12); }
+    }, { rootMargin: '200px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [moreAvailable, catalog.loading, isLoading, visibleCount, activeFilter]);
 
   const searchSuggestions = useMemo(() => {
     const keyword = normalizeText(searchText);
@@ -2589,40 +2067,18 @@ function ExplorePage() {
     searchText,
   ]);
 
-  const totalTrips = useMemo(() => {
-    return communityDestinations.reduce(
-      (total, destination) =>
-        total + destination.trips.length,
-      0
-    );
-  }, [communityDestinations]);
-
-  const totalPosts = useMemo(() => {
-    return communityDestinations.reduce(
-      (total, destination) =>
-        total + destination.posts.length,
-      0
-    );
-  }, [communityDestinations]);
-
-  const isFavoriteDestination = (
-    destinationName: string
-  ) => {
-    const normalizedName = normalizeText(
-      destinationName
-    ).replace(/\s+/g, " ");
-
-    return favoriteDestinations.some(
-      (favoriteDestination) =>
-        normalizeText(
-          favoriteDestination.name
-        ).replace(/\s+/g, " ") === normalizedName
-    );
+  const isFavoriteDestination = (destination: ExploreDestination) => {
+    return favoriteDestinations.some(saved => saved.placeId
+      ? saved.placeId === destination.key
+      : normalizeText(saved.name).replace(/\s+/g, " ") === normalizeText(destination.name).replace(/\s+/g, " "));
   };
 
+  const favoriteSaveLock = useRef(false);
   const handleToggleFavoriteDestination = async (
     destination: ExploreDestination
   ) => {
+    if (favoriteSaveLock.current) return;
+    favoriteSaveLock.current = true;
     try {
       setSavingDestinationName(
         destination.name
@@ -2633,8 +2089,10 @@ function ExplorePage() {
           "/favorite-destinations/toggle",
           {
             name: destination.name,
+            placeId: destination.key,
+            saved: !isFavoriteDestination(destination),
             address: destination.address || "",
-            imageUrl: destination.imageUrl || "",
+            imageUrl: "",
             latitude: destination.latitude ?? null,
             longitude: destination.longitude ?? null,
           }
@@ -2643,118 +2101,39 @@ function ExplorePage() {
       setFavoriteDestinations(
         response.data.favoriteDestinations || []
       );
-    } catch (error: any) {
-      window.alert(
-        error.response?.data?.message ||
-          "Không thể cập nhật địa điểm yêu thích"
-      );
+      window.dispatchEvent(new Event("favorite-places-changed"));
+      setFavoriteToast({ error: false, text: response.data.isSaved
+        ? (language === "vi" ? "\u0110\u00e3 l\u01b0u \u0111\u1ecba \u0111i\u1ec3m" : "Place saved")
+        : (language === "vi" ? "\u0110\u00e3 b\u1ecf l\u01b0u" : "Place removed") });
+    } catch {
+      setFavoriteToast({ error: true, text: language === "vi"
+        ? "Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt. Vui l\u00f2ng th\u1eed l\u1ea1i."
+        : "Unable to update saved places. Please try again." });
     } finally {
+      favoriteSaveLock.current = false;
       setSavingDestinationName("");
     }
   };
 
   return (
     <div className="explore-page">
-      <header className="explore-header">
-        <Link
-          className="explore-brand"
-          to="/home"
-        >
-          Travel Community
-        </Link>
+      {favoriteToast && <div className={"explore-favorite-toast" + (favoriteToast.error ? " error" : "")}
+        role={favoriteToast.error ? "alert" : "status"}>
+        <span>{favoriteToast.text}</span>
+        <button type="button" aria-label={language === "vi" ? "\u0110\u00f3ng" : "Close"} onClick={() => setFavoriteToast(null)}>×</button>
+      </div>}
+      <ExploreCommunityShell>
+      <section className="explore-container">
 
-        <nav className="explore-navigation">
-          <Link to="/home">
-            Trang chủ
-          </Link>
-
-          <Link
-            className="active"
-            to="/explore"
-          >
-            Khám phá
-          </Link>
-
-          <Link to="/trips">
-            Chuyến đi
-          </Link>
-
-          <Link to="/companions">
-            Tìm bạn đồng hành
-          </Link>
-        </nav>
-
-        <Link
-          className="explore-home-link"
-          to="/home"
-        >
-          Trang chủ
-        </Link>
-      </header>
-
-      <main className="explore-container">
-        <section className="explore-hero">
-          <div className="explore-hero-content">
-            <span className="explore-eyebrow">
-              KHÁM PHÁ VIỆT NAM
-            </span>
-
-            <h1>
-              Tìm điểm đến tiếp theo
-            </h1>
-
-            <p>
-              Tìm kiếm địa điểm du lịch
-              trên khắp Việt Nam và khám
-              phá bài viết, hình ảnh,
-              chuyến đi từ cộng đồng.
-            </p>
-
-            <div className="explore-hero-stats">
-              <span>
-                📍{" "}
-                {
-                  communityDestinations.length
-                }{" "}
-                địa điểm có hoạt động
-              </span>
-
-              <span>
-                📝 {totalPosts} bài viết
-              </span>
-
-              <span>
-                🧳 {totalTrips} chuyến đi
-              </span>
-            </div>
-          </div>
-
-          <div className="explore-hero-icon">
-            🗺️
-          </div>
-        </section>
-
-        <section className="explore-toolbar">
-          <div className="explore-toolbar-heading">
-            <h2>
-              Khám phá điểm đến
-            </h2>
-
-            <p>
-              {isSearchingLocations ? (
-                "Đang tìm địa điểm trên bản đồ..."
-              ) : (
-                <>
-                  Có{" "}
-                  {
-                    filteredDestinations.length
-                  }{" "}
-                  địa điểm phù hợp
-                </>
-              )}
-            </p>
-          </div>
-
+        <section className="explore-toolbar explore-travel-banner">
+  <div className="explore-toolbar-heading">
+   <h1 className="explore-banner-title">
+  {ui("Khám phá điểm đến")}
+</h1>
+    <p>
+      {ui("Tìm kiếm và khám phá những địa điểm du lịch hấp dẫn trên khắp Việt Nam.")}
+    </p>
+  </div>
           <div
             className="explore-search-wrapper"
             style={{
@@ -2767,12 +2146,13 @@ function ExplorePage() {
               htmlFor="explore-search"
             >
               <span aria-hidden="true">
-                🔎
+                <CommunityIcon name="search" />
               </span>
 
               <input
                 id="explore-search"
                 type="search"
+                onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); setSubmittedSearch(current => ({ text: searchText, attempt: current.attempt + 1 })); } }}
                 value={searchText}
                 autoComplete="off"
                 onFocus={() =>
@@ -2792,9 +2172,14 @@ function ExplorePage() {
                   setActiveFilter("all");
                   setIsSearchFocused(true);
                 }}
-                placeholder="Tìm Tà Xùa, biển Mỹ Khê, Bà Nà Hills..."
+             placeholder={ui("Bạn muốn khám phá nơi nào?")}
               />
             </label>
+
+            <button type="button" className="explore-search-button" onClick={() => setSubmittedSearch(current => ({ text: searchText, attempt: current.attempt + 1 }))}>
+              {language === "vi" ? "T\u00ecm ki\u1ebfm" : "Search"}
+            </button>
+            <small className="explore-search-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small>
 
             {isSearchFocused &&
               searchText.trim() &&
@@ -2852,9 +2237,9 @@ function ExplorePage() {
                         }}
                       >
                         <span aria-hidden="true">
-                          📍
+                          <CommunityIcon name="pin" />
                         </span>
-                        {destinationName}
+                        {<TranslatedText text={destinationName} />}
                       </button>
                     )
                   )}
@@ -2874,9 +2259,8 @@ function ExplorePage() {
             onClick={() =>
               setActiveFilter("all")
             }
-          >
-            Tất cả địa điểm
-          </button>
+          ><CommunityIcon name="compass" />
+{ui("Tất cả địa điểm")}        </button>
 
           <button
             className={
@@ -2891,9 +2275,8 @@ function ExplorePage() {
                 "with_posts"
               )
             }
-          >
-            Có bài viết
-          </button>
+          ><CommunityIcon name="image" />
+{ui("Có bài viết")}        </button>
 
           <button
             className={
@@ -2908,132 +2291,104 @@ function ExplorePage() {
                 "with_trips"
               )
             }
-          >
-            Đang có chuyến đi
-          </button>
+          ><CommunityIcon name="map" />
+{ui("Đang có chuyến đi")}        </button>
         </div>
 
         {message && (
           <div className="explore-message">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
         {searchMessage && (
           <div className="explore-message">
-            {searchMessage}
+            {<TranslatedText ui text={searchMessage} />}
           </div>
         )}
 
-        {isLoading ? (
-          <div className="explore-status">
-            Đang tải dữ liệu khám phá...
-          </div>
+        {activeFilter === "with_posts" && !isLoading ? (
+          <section className="explore-grid">
+            {visiblePosts.slice(0, visibleCount).map(post => <article className="destination-card" key={post._id}>
+              {post.imageUrls?.[0] && <Link to={`/home?post=${post._id}`}><img className="explore-post-photo" src={post.imageUrls[0]} alt={post.location || ''} loading="lazy" /></Link>}
+              <div className="destination-content"><h2>{post.author?.fullName}</h2><p>{post.content}</p>
+                <Link className="destination-detail-button" to={`/home?post=${post._id}`}>{language === 'vi' ? 'Xem b\u00e0i vi\u1ebft' : 'View post'}</Link>
+              </div>
+            </article>)}
+            {!visiblePosts.length && <p>{language === 'vi' ? 'Ch\u01b0a c\u00f3 b\u00e0i vi\u1ebft.' : 'No posts found.'}</p>}
+          </section>
+        ) : (!showingCatalog && isLoading) || (showingCatalog && catalog.loading && !filteredDestinations.length) ? (
+          <div className="explore-skeletons" role="status" aria-label="Loading">{Array.from({length:9},(_,i)=><div className="explore-skeleton" key={i}><div/><span/><span/></div>)}</div>
         ) : isSearchingLocations &&
           filteredDestinations.length ===
             0 ? (
-          <div className="explore-status">
-            Đang tìm địa điểm trên bản
-            đồ...
-          </div>
+          <div className="explore-skeletons" role="status" aria-label="Loading">{Array.from({length:9},(_,i)=><div className="explore-skeleton" key={i}><div/><span/><span/></div>)}</div>
         ) : filteredDestinations.length ===
           0 ? (
           <section className="explore-empty">
-            <span>🧭</span>
+            <span><CommunityIcon name="compass"/></span>
 
-            <h2>
-              Chưa tìm thấy địa điểm
-            </h2>
+            <h2>{ui("Chưa tìm thấy địa điểm")}            </h2>
 
-            <p>
-              Hãy thử tìm bằng tên tỉnh,
-              thành phố hoặc địa điểm du
-              lịch khác.
-            </p>
+            <p>{ui("Hãy thử tìm bằng tên tỉnh, thành phố hoặc địa điểm du lịch khác.")}            </p>
 
-            <Link to="/home">
-              Về trang chủ
-            </Link>
+            <Link to="/home">{ui("Về trang chủ")}            </Link>
           </section>
         ) : (
           <section className="explore-grid">
-            {filteredDestinations.map(
+            {filteredDestinations.slice(0,visibleCount).map(
               (destination) => (
                 <article
                   className="destination-card"
                   key={destination.key}
                 >
-                  <button
-                    className="destination-image"
-                    type="button"
-                    onClick={() =>
-                      setSelectedDestination(
-                        destination
-                      )
-                    }
-                  >
-                    <DestinationImage
-                      name={destination.name}
-                      address={destination.address}
-                      imageUrl={destination.imageUrl}
-                      latitude={destination.latitude}
-                      longitude={destination.longitude}
-                    />
-                    {destination.trips
-                      .length > 0 && (
-                      <span className="destination-trip-badge">
-                        Đang có chuyến đi
-                      </span>
-                    )}
-                  </button>
+                  <div className="destination-image strict-destination-cover">
+                    {destination.photoCredit ? <><img className="community-destination-photo" src={destination.imageUrl} alt={destination.name} loading="lazy" />
+                      </> : !destination.isMapResult && destination.imageUrl ? (
+                      <><img className="community-destination-photo" src={destination.imageUrl} alt={ui("Ảnh cộng đồng")} loading="lazy" onError={event => { event.currentTarget.hidden = true; event.currentTarget.nextElementSibling?.setAttribute("hidden", ""); }} /><span className="community-photo-label">{language === "vi" ? "Ảnh cộng đồng" : "Community photo"}</span></>
+                    ) : <VerifiedPlacePhoto id={destination.osmPhotoId} name={destination.name}
+                      latitude={destination.latitude} longitude={destination.longitude} cover showCredit={false} />}
+                    <button className="strict-destination-open" type="button"
+                      aria-label={destination.name} onClick={() => setSelectedDestination(destination)} />
+                    {destination.trips.length > 0 && <span className="destination-trip-badge">{ui("Đang có chuyến đi")}</span>}
+                  </div>
 
                   <div className="destination-content">
-                    <span className="destination-label">
-                      {destination.isMapResult
-                        ? "🌍 ĐỊA ĐIỂM TỪ BẢN ĐỒ"
-                        : "📍 ĐIỂM ĐẾN"}
-                    </span>
-
                     <h2>
-                      {destination.name}
+                      {<TranslatedText text={destination.name} />}
                     </h2>
 
                     {destination.address && (
                       <p className="destination-address">
-                        {destination.address}
+                        {<TranslatedText text={destination.address} />}
                       </p>
                     )}
 
                   <div className="destination-statistics">
-                  <span>
-                 📝 {destination.posts.length} bài viết
-                </span>
-                <span>
-                       🧳 {destination.trips.length} chuyến đi
-               </span>
-                    <span>
-               👍 {destination.totalLikes}
-              </span>
+                  {destination.posts.length>0&&<span>
+                 <CommunityIcon name="image" /> {destination.posts.length} {ui("bài viết")}                </span>}
+                {destination.trips.length>0&&<span>
+                       <CommunityIcon name="map" /> {destination.trips.length} {ui("chuyến đi")}               </span>}
+                    {destination.totalLikes>0&&<span>
+               <CommunityIcon name="heart"/> {destination.totalLikes}
+              </span>}
                 <button
                 className={
-                   isFavoriteDestination(destination.name)
+                   isFavoriteDestination(destination)
                  ? "destination-save-icon saved"
                : "destination-save-icon"
             }
                type="button"
-                disabled={
-                   savingDestinationName ===
-                 destination.name
-                 }
+                disabled={Boolean(savingDestinationName)}
                    title={
-              isFavoriteDestination(destination.name)
-                ? "Bỏ lưu địa điểm"
-                 : "Lưu địa điểm"
+              isFavoriteDestination(destination)
+                ? ui("Bỏ lưu địa điểm")
+                 : ui("Lưu địa điểm")
           }
               aria-label={
-            isFavoriteDestination(destination.name)
-                 ? "Bỏ lưu địa điểm"
-                 : "Lưu địa điểm"
+            isFavoriteDestination(destination)
+                 ? ui("Bỏ lưu địa điểm")
+                 : ui("Lưu địa điểm")
             }
              onClick={(event) => {
                 event.stopPropagation();
@@ -3058,9 +2413,7 @@ function ExplorePage() {
                           destination
                         )
                       }
-                    >
-                      Khám phá địa điểm
-                    </button>
+                    >{ui("Khám phá địa điểm")}                    </button>
 
                   </div>
                 </article>
@@ -3068,11 +2421,15 @@ function ExplorePage() {
             )}
           </section>
         )}
-      </main>
+        <div ref={loadMoreRef} className="explore-load-sentinel" aria-live="polite">
+          {showingCatalog && catalog.loading && (language === 'vi' ? '\u0110ang t\u1ea3i \u0111\u1ecba \u0111i\u1ec3m?' : 'Loading destinations...')}
+        </div>
+      </section>
+      </ExploreCommunityShell>
 
-      {selectedDestination && (
+      {selectedDestination && !createAtPlace && (
         <div
-          className="destination-modal-overlay"
+          className="destination-modal-overlay explore-guide-overlay"
           onMouseDown={() =>
             setSelectedDestination(
               null
@@ -3080,57 +2437,56 @@ function ExplorePage() {
           }
         >
           <section
-            className="destination-modal"
+            className="destination-modal explore-guide-dialog"
+            role="dialog" aria-modal="true" aria-label={ui("Khám phá điểm đến")}
             onMouseDown={(event) =>
               event.stopPropagation()
             }
           >
-            <header className="destination-modal-header">
-              <div>
-                <span>
-                  📍 ĐỊA ĐIỂM DU LỊCH
-                </span>
+           <header className="destination-modal-header">
+  <h2 className="destination-header-title">
+    {ui("Khám phá điểm đến")}
+  </h2>
 
-                <h2>
-                  {
-                    selectedDestination.name
-                  }
-                </h2>
-              </div>
+  <button
+    className="destination-modal-close"
+    type="button"
+    aria-label={ui("Đóng")}
+    onClick={() => setSelectedDestination(null)}
+  >
+    ×
+  </button>
+</header>
 
-              <button
-                className="destination-modal-close"
-                type="button"
-                aria-label="Đóng"
-                onClick={() =>
-                  setSelectedDestination(
-                    null
-                  )
-                }
-              >
-                ×
-              </button>
-            </header>
+            <div ref={detailBody} className="destination-modal-body">
+             <div className="destination-detail-hero verified-hero-container">
+  {selectedDestination.imageUrl?<img className="destination-community-hero" src={selectedDestination.imageUrl} alt={selectedDestination.name}/>:<VerifiedPlacePhoto key={selectedDestination.osmPhotoId || selectedDestination.key}
+    id={selectedDestination.osmPhotoId} name={selectedDestination.name} latitude={selectedDestination.latitude} longitude={selectedDestination.longitude} hero showCredit={false} onPhoto={collectDetailPhoto} />}
 
-            <div className="destination-modal-body">
-              <div className="destination-modal-cover">
-                <DestinationImage
-                  name={selectedDestination.name}
-                  address={selectedDestination.address}
-                  imageUrl={selectedDestination.imageUrl}
-                  latitude={selectedDestination.latitude}
-                  longitude={selectedDestination.longitude}
-                />
-              </div>
+  <div className="destination-hero-caption">
+    <h2>
+      <TranslatedText text={selectedDestination.name} />
+    </h2>
 
-              {selectedDestination.address && (
-                <p className="destination-modal-address">
-                  📍{" "}
-                  {
-                    selectedDestination.address
-                  }
-                </p>
-              )}
+    {selectedDestination.address && (
+      <p>
+        <CommunityIcon name="pin" />
+        <TranslatedText
+          text={selectedDestination.address}
+        />
+      </p>
+    )}
+  </div>
+</div>
+
+<div className="destination-guide-layout">
+  <nav className="destination-guide-tabs" aria-label={language==='vi'?'Khám phá điểm đến':'Destination sections'}>
+    {([{key:'all',icon:'compass',vi:'Tổng quan',en:'Overview'},{key:'sightseeing',icon:'map',vi:'Tham quan',en:'Attractions'},{key:'food',icon:'ticket',vi:'Ăn uống',en:'Dining'},{key:'lodging',icon:'home',vi:'Lưu trú',en:'Stays'},{key:'posts',icon:'image',vi:'Bài viết cộng đồng',en:'Community posts'}] as const).map(tab=><button type="button" key={tab.key} aria-pressed={guideTab===tab.key} onClick={()=>setGuideTab(tab.key)}><CommunityIcon name={tab.icon}/>{language==='vi'?tab.vi:tab.en}</button>)}
+  </nav>
+  <aside className="destination-guide-sidebar">
+              <div className="destination-detail-information">
+              {weatherPlace&&<HomeWeather selectedPlace={weatherPlace}/>}
+
               <div
                 className="destination-modal-statistics"
                 style={{
@@ -3140,81 +2496,33 @@ function ExplorePage() {
                   gap: "12px",
                 }}
               >
-                <span>
-                  📝 {selectedDestination.posts.length} bài viết
-                </span>
+                {selectedDestination.posts.length>0&&<span>
+                  📝 {selectedDestination.posts.length} {ui("bài viết")}                </span>}
 
-                <span>
-                  🧳 {selectedDestination.trips.length} chuyến đi
-                </span>
+                {selectedDestination.trips.length>0&&<span>
+                  🧳 {selectedDestination.trips.length} {ui("chuyến đi")}                </span>}
 
-                <span>
-                  👍 {selectedDestination.totalLikes} lượt thích
-                </span>
+                {selectedDestination.totalLikes>0&&<span>
+                  <CommunityIcon name="heart"/> {selectedDestination.totalLikes} {ui("lượt thích")}                </span>}
 
                 <button
                   className={
-                    isFavoriteDestination(
-                      selectedDestination.name
-                    )
+                    isFavoriteDestination(selectedDestination)
                       ? "destination-modal-save-button saved"
                       : "destination-modal-save-button"
                   }
                   type="button"
                   title={
-                    isFavoriteDestination(
-                      selectedDestination.name
-                    )
-                      ? "Bỏ lưu địa điểm"
-                      : "Lưu địa điểm"
+                    isFavoriteDestination(selectedDestination)
+                      ? ui("Bỏ lưu địa điểm")
+                      : ui("Lưu địa điểm")
                   }
                   aria-label={
-                    isFavoriteDestination(
-                      selectedDestination.name
-                    )
-                      ? "Bỏ lưu địa điểm"
-                      : "Lưu địa điểm"
+                    isFavoriteDestination(selectedDestination)
+                      ? ui("Bỏ lưu địa điểm")
+                      : ui("Lưu địa điểm")
                   }
-                  style={{
-                    width: "auto",
-                    minWidth: "170px",
-                    minHeight: "46px",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
-                    marginLeft: "auto",
-                    padding: "0 17px",
-                    color: isFavoriteDestination(
-                      selectedDestination.name
-                    )
-                      ? "#ffffff"
-                      : "#087f67",
-                    background: isFavoriteDestination(
-                      selectedDestination.name
-                    )
-                      ? "#087f67"
-                      : "#ffffff",
-                    border: isFavoriteDestination(
-                      selectedDestination.name
-                    )
-                      ? "1px solid #087f67"
-                      : "1px solid #b9ddd3",
-                    borderRadius: "999px",
-                    font: "inherit",
-                    fontSize: "15px",
-                    fontWeight: 750,
-                    lineHeight: 1,
-                    cursor:
-                      savingDestinationName ===
-                      selectedDestination.name
-                        ? "wait"
-                        : "pointer",
-                  }}
-                  disabled={
-                    savingDestinationName ===
-                    selectedDestination.name
-                  }
+                  disabled={Boolean(savingDestinationName)}
                   onClick={() => {
                     void handleToggleFavoriteDestination(
                       selectedDestination
@@ -3229,9 +2537,7 @@ function ExplorePage() {
                       height: "20px",
                       minWidth: "20px",
                       display: "block",
-                      fill: isFavoriteDestination(
-                        selectedDestination.name
-                      )
+                      fill: isFavoriteDestination(selectedDestination)
                         ? "currentColor"
                         : "none",
                       stroke: "currentColor",
@@ -3245,14 +2551,15 @@ function ExplorePage() {
                   <span>
                     {savingDestinationName ===
                     selectedDestination.name
-                      ? "Đang xử lý..."
-                      : isFavoriteDestination(
-                            selectedDestination.name
-                          )
-                        ? "Đã lưu địa điểm"
-                        : "Lưu địa điểm"}
+                      ? ui("Đang xử lý...")
+                      : isFavoriteDestination(selectedDestination)
+                        ? ui("Đã lưu địa điểm")
+                        : ui("Lưu địa điểm")}
                   </span>
                 </button>
+              <button type="button" className="destination-create-post-button" onClick={() => setCreateAtPlace(true)}>
+                {language === "vi" ? "T\u1ea1o b\u00e0i vi\u1ebft" : "Create post"}
+              </button>
               </div>
 
               <DestinationMap
@@ -3270,14 +2577,19 @@ function ExplorePage() {
                 }
               />
 
+              </div>
+              {selectedDestination.osmPhotoId && <Link className="destination-detail-button" to={`/trips?ai=1&place=${encodeURIComponent(selectedDestination.osmPhotoId)}`}>{language === 'vi' ? 'Th\u00eam v\u00e0o l\u1ecbch tr\u00ecnh' : 'Add to itinerary'}</Link>}
+              <Link className="destination-detail-button guide-ai-action" to="/trips?ai=1">{language === "vi" ? "Lên lịch trình AI" : "Plan with AI"}</Link>
+              </aside>
+              <div className="destination-guide-main" data-tab={guideTab}>
+
+              {weatherPlace ? <DestinationNearby onPhoto={collectDetailPhoto} key={selectedDestination.key} id={selectedDestination.osmPhotoId} active={guideTab} lat={weatherPlace.lat} lon={weatherPlace.lon}/> : <section className="destination-guide-notice"><h3>{language === "vi" ? "Khám phá xung quanh" : "Explore nearby"}</h3><p>{language === "vi" ? "Địa điểm cộng đồng chưa có tọa độ xác minh. Hãy tìm tên và khu vực trong ô tìm kiếm để chọn địa điểm trên bản đồ." : "Search for this place and select a mapped result to explore nearby."}</p><button type="button" className="nearby-retry" onClick={() => { const name = selectedDestination.name; setSelectedDestination(null); setSearchText(name); setActiveFilter("all"); setSubmittedSearch(current => ({text:name, attempt:current.attempt+1})); window.scrollTo({top:0,behavior:"instant"}); }}>{language === "vi" ? "Tìm trên bản đồ" : "Find on map"}</button></section>}
+
               {selectedDestination.trips
                 .length > 0 && (
-                <section className="destination-related-section">
+                <section className="destination-related-section destination-trips">
                   <div className="destination-section-heading">
-                    <h3>
-                      Chuyến đi đang tìm
-                      bạn đồng hành
-                    </h3>
+                    <h3>{ui("Chuyến đi đang tìm bạn đồng hành")}                    </h3>
                   </div>
 
                   <div className="destination-trip-list">
@@ -3289,7 +2601,7 @@ function ExplorePage() {
                         >
                           <div>
                             <h4>
-                              {trip.title}
+                              {<TranslatedText text={trip.title} />}
                             </h4>
 
                             <p>
@@ -3307,9 +2619,7 @@ function ExplorePage() {
                               💰{" "}
                               {formatMoney(
                                 trip.budget
-                              )}{" "}
-                              đ
-                            </p>
+                              )}{" "}{ui("đ")}{trip.budget>0&&<PerPerson/>}                            </p>
 
                             <p>
                               👥{" "}
@@ -3321,16 +2631,12 @@ function ExplorePage() {
                               /
                               {
                                 trip.maxMembers
-                              }{" "}
-                              người
-                            </p>
+                              }{" "}{ui("người")}                            </p>
                           </div>
 
                           <Link
                             to={`/trips/${trip._id}`}
-                          >
-                            Xem chuyến đi
-                          </Link>
+                          >{ui("Xem chuyến đi")}                          </Link>
                         </article>
                       )
                     )}
@@ -3338,21 +2644,24 @@ function ExplorePage() {
                 </section>
               )}
 
+
+              <div role="status">
+                {relatedLoading && (language === "vi" ? "\u0110ang t\u1ea3i b\u00e0i vi\u1ebft..." : "Loading posts...")}
+                {relatedError && <><p>{language === "vi" ? "Kh\u00f4ng th\u1ec3 t\u1ea3i b\u00e0i vi\u1ebft." : "Unable to load posts."}</p><button type="button" onClick={() => void loadRelatedPosts(relatedCursor)}>{language === "vi" ? "Th\u1eed l\u1ea1i" : "Retry"}</button></>}
+                {guideTab === "posts" && relatedHasMore && !relatedError && <button type="button" disabled={relatedLoading} onClick={() => void loadRelatedPosts(relatedCursor)}>{language === "vi" ? "Xem th\u00eam" : "Load more"}</button>}
+              </div>
               {selectedDestination.posts
                 .length > 0 && (
-                <section className="destination-related-section">
+                <section className="destination-related-section destination-posts">
                   <div className="destination-section-heading">
-                    <h3>
-                      Bài viết từ cộng
-                      đồng
-                    </h3>
+                    <h3>{ui("Bài viết từ cộng đồng")}                    </h3>
                   </div>
 
                   <div className="destination-post-list">
-                    {selectedDestination.posts.map(
+                    {selectedDestination.posts.slice(0,guideTab==="posts"?undefined:3).map(
                       (post) => (
                         <article
-                          className="destination-post-item"
+                          className={"destination-post-item destination-post-preview" + (post.imageUrls.length ? " has-thumbnail" : "")}
                           key={post._id}
                         >
                           <div className="destination-post-author">
@@ -3394,37 +2703,17 @@ function ExplorePage() {
                           </div>
 
                           <p className="destination-post-content">
-                            {post.content}
+                            {<TranslatedText text={post.content} preserve={[post.author.fullName]} />}
                           </p>
 
-                          {post.imageUrls
-                            .length > 0 && (
-                            <div className="destination-post-images">
-                              {post.imageUrls
-                                .slice(0, 2)
-                                .map(
-                                  (
-                                    imageUrl,
-                                    index
-                                  ) => (
-                                    <img
-                                      key={`${post._id}-${index}`}
-                                      src={
-                                        imageUrl
-                                      }
-                                      alt={`Ảnh ${
-                                        index +
-                                        1
-                                      }`}
-                                    />
-                                  )
-                                )}
-                            </div>
+                          {post.imageUrls[0] && (
+                            <img className="destination-post-thumbnail" src={post.imageUrls[0]}
+                              alt="" loading="lazy" />
                           )}
 
                           <div className="destination-post-footer">
                             <span>
-                              👍{" "}
+                              <CommunityIcon name="heart"/>{" "}
                               {
                                 post.likes
                                   .length
@@ -3432,16 +2721,14 @@ function ExplorePage() {
                             </span>
 
                             <span>
-                              💬{" "}
+                              <CommunityIcon name="message"/>{" "}
                               {post.commentsCount ||
                                 0}
                             </span>
 
                             <Link
                               to={`/home?post=${post._id}`}
-                            >
-                              Xem bài viết
-                            </Link>
+                            >{ui("Xem bài viết")}                            </Link>
                           </div>
                         </article>
                       )
@@ -3450,38 +2737,31 @@ function ExplorePage() {
                 </section>
               )}
 
-              {selectedDestination.posts
-                .length === 0 &&
-                selectedDestination.trips
-                  .length === 0 && (
-                  <section className="destination-no-activity">
-                    <span>🧭</span>
-
-                    <h3>
-                      Chưa có hoạt động
-                      tại địa điểm này
-                    </h3>
-
-                    <p>
-                      Hiện chưa có bài viết
-                      hoặc chuyến đi nào
-                      được chia sẻ tại{" "}
-                      {
-                        selectedDestination.name
-                      }
-                      .
-                    </p>
-
-                    <Link to="/home">
-                      Chia sẻ bài viết
-                      đầu tiên
-                    </Link>
-                  </section>
-                )}
+              {guideTab === "posts" && selectedDestination.posts.length === 0 && !relatedLoading && !relatedError && (
+                <section className="destination-no-activity">
+                  <p>{language === "vi" ? "Ch\u01b0a c\u00f3 b\u00e0i vi\u1ebft v\u1ec1 \u0111\u1ecba \u0111i\u1ec3m n\u00e0y. H\u00e3y l\u00e0 ng\u01b0\u1eddi \u0111\u1ea7u ti\u00ean chia s\u1ebb!" : "No posts about this place yet. Be the first to share!"}</p>
+                </section>
+              )}
+              </div>
+            </div>
+            {detailCredits.length > 0 && <details className="destination-photo-sources">
+              <summary>{language === 'vi' ? 'Ngu\u1ed3n \u1ea3nh' : 'Photo sources'}</summary>
+              <ul>{detailCredits.map(photo => <li key={photo.imageUrl}>
+                <strong>{photo.name}</strong>{' / '}{photo.author}{' / '}
+                <a href={photo.sourceUrl} target="_blank" rel="noreferrer">{language === 'vi' ? 'Ngu\u1ed3n' : 'Source'}</a>{' / '}
+                {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}
+              </li>)}</ul>
+            </details>}
             </div>
           </section>
         </div>
       )}
+      {createAtPlace && selectedDestination && <CreatePostModal initialLocation={selectedDestination.name}
+        onClose={() => setCreateAtPlace(false)} onPostCreated={post => {
+          setPosts(current => [post, ...current.filter(item => item._id !== post._id)]);
+          setSelectedDestination(current => current ? { ...current, posts: [post, ...current.posts.filter(item => item._id !== post._id)] } : current);
+          setCreateAtPlace(false);
+        }} />}
     </div>
   );
 }

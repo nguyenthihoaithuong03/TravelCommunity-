@@ -1,3 +1,4 @@
+import { getSocketIO } from "../config/socket.js";
 import type { Response } from "express";
 
 import type {
@@ -7,6 +8,8 @@ import type {
 import User from "../models/User.js";
 
 interface FavoriteDestinationBody {
+  placeId?: string;
+  saved?: boolean;
   name?: string;
   address?: string;
   imageUrl?: string;
@@ -103,6 +106,8 @@ export const toggleFavoriteDestination = async (
 
     const {
       name,
+      placeId,
+      saved,
       address,
       imageUrl,
       latitude,
@@ -120,6 +125,10 @@ export const toggleFavoriteDestination = async (
       });
     }
 
+    if ((placeId !== undefined && (typeof placeId !== "string" || !placeId.trim() || placeId.length > 250)) ||
+        (saved !== undefined && typeof saved !== "boolean")) {
+      return res.status(400).json({ success: false, message: "Invalid favorite destination input" });
+    }
     const destinationName = name.trim();
 
     if (destinationName.length > 200) {
@@ -200,83 +209,37 @@ export const toggleFavoriteDestination = async (
       });
     }
 
-    const user = await User.findOne({
-      _id: userId,
-      isActive: true,
-    }).select("favoriteDestinations");
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message:
-          "Không tìm thấy tài khoản người dùng",
-      });
-    }
-
-    const currentDestinations =
-      user.favoriteDestinations || [];
-
-    const normalizedName = normalizeText(
-      destinationName
-    );
-
-    const existingDestination =
-      currentDestinations.find(
-        (destination) => {
-          return (
-            normalizeText(
-              destination.name
-            ) === normalizedName
-          );
-        }
-      );
-
-    if (existingDestination) {
-      user.favoriteDestinations =
-        currentDestinations.filter(
-          (destination) => {
-            return (
-              normalizeText(
-                destination.name
-              ) !== normalizedName
-            );
-          }
-        );
-
-      await user.save();
-
-      return res.status(200).json({
-        success: true,
-        message:
-          "Đã bỏ lưu địa điểm yêu thích",
-        isSaved: false,
-        favoriteDestinations:
-          user.favoriteDestinations,
-      });
-    }
-
-    user.favoriteDestinations = [
-      ...currentDestinations,
-      {
-        name: destinationName,
-        address: address?.trim() || "",
-        imageUrl: imageUrl?.trim() || "",
-        latitude: latitude ?? null,
-        longitude: longitude ?? null,
-        savedAt: new Date(),
-      },
-    ];
-
-    await user.save();
-
-    return res.status(200).json({
-      success: true,
-      message:
-        "Đã lưu địa điểm vào danh sách yêu thích",
-      isSaved: true,
-      favoriteDestinations:
-        user.favoriteDestinations,
+    const result = await User.db.transaction(async session => {
+      const user = await User.findOne({ _id: userId, isActive: true })
+        .select("favoriteDestinations").session(session);
+      if (!user) return null;
+      const current = user.favoriteDestinations || [];
+      const normalizedPlaceId = placeId?.trim();
+      const matches = (item: (typeof current)[number]) =>
+        normalizedPlaceId && item.placeId ? item.placeId === normalizedPlaceId
+          : normalizeText(item.name) === normalizeText(destinationName);
+      const existing = current.find(matches);
+      const isSaved = saved ?? !existing;
+      // Transaction retries concurrent writes using a fresh snapshot, not hydrated-array equality.
+      // Only change this destination; never replace the complete favorites array.
+      if (isSaved && !existing) {
+        await User.updateOne({ _id: userId, isActive: true }, { $push: { favoriteDestinations: {
+          placeId: normalizedPlaceId, name: destinationName, address: address?.trim() || "",
+          imageUrl: imageUrl?.trim() || "", latitude: latitude ?? null,
+          longitude: longitude ?? null, savedAt: new Date(),
+        } } }, { session, runValidators: true });
+      } else if (!isSaved && existing) {
+        const match = existing.placeId ? { placeId: existing.placeId }
+          : { name: { $in: current.filter(matches).map(item => item.name) }, placeId: { $in: [null, ""] } };
+        await User.updateOne({ _id: userId, isActive: true },
+          { $pull: { favoriteDestinations: match } }, { session });
+      }
+      const updated = await User.findById(userId).select("favoriteDestinations").session(session);
+      return { success: true, isSaved, favoriteDestinations: updated?.favoriteDestinations || [] };
     });
+    if (!result) return res.status(404).json({ success: false, message: "User not found" });
+    getSocketIO()?.to(`user:${userId}`).emit("favorite-places-changed");
+    return res.status(200).json(result);
   } catch (error) {
     console.error(
       "Lỗi lưu địa điểm yêu thích:",

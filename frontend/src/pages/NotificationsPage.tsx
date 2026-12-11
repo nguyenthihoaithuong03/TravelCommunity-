@@ -1,173 +1,68 @@
-import {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-import { Link, useNavigate } from "react-router-dom";
-
-import axiosClient from "../api/axiosClient";
-import socketClient from "../socketClient";
+import CommunityIcon from "../components/layout/CommunityIcon";
+import NotificationMessage from "../components/notifications/NotificationMessage";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import { useNotifications, type NotificationType } from "../components/notifications/NotificationContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
+import { useState } from "react";
 import "../styles/notifications.css";
 
-type NotificationType =
-  | "follow"
-  | "like_post"
-  | "comment"
-  | "reply";
-
-interface NotificationSender {
-  _id: string;
-  fullName: string;
-  avatarUrl?: string;
-}
-
-interface NotificationData {
-  _id: string;
-  recipient: string;
-  sender: NotificationSender;
-  type: NotificationType;
-  post: string | null;
-  comment: string | null;
-  message: string;
-  isRead: boolean;
-  createdAt: string;
-}
-
-interface NotificationsResponse {
-  success: boolean;
-  notifications: NotificationData[];
-}
-
-interface ReadNotificationResponse {
-  success: boolean;
-  notification: NotificationData;
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function NotificationsCommunityShell({ children, count }: { children: ReactNode; count: number }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
+  }
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: 0,
+        unreadNotificationCount: count,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} unreadNotificationCount={count} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
+  );
 }
 
 function NotificationsPage() {
-  const navigate = useNavigate();
-
-  const [notifications, setNotifications] =
-    useState<NotificationData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isReadingAll, setIsReadingAll] = useState(false);
-  const [message, setMessage] = useState("");
-
-  const getNotifications = useCallback(
-    async (showLoading = true) => {
-      try {
-        if (showLoading) {
-          setIsLoading(true);
-        }
-
-        const response =
-          await axiosClient.get<NotificationsResponse>(
-            "/notifications"
-          );
-
-        setNotifications(response.data.notifications);
-
-        setMessage("");
-      } catch (error: any) {
-        setMessage(
-          error.response?.data?.message ||
-            "Không thể lấy thông báo"
-        );
-
-        if (error.response?.status === 401) {
-          socketClient.disconnect();
-
-          localStorage.removeItem("token");
-          localStorage.removeItem("user");
-
-          navigate("/login");
-        }
-      } finally {
-        if (showLoading) {
-          setIsLoading(false);
-        }
-      }
-    },
-    [navigate]
-  );
-
-  // Lấy danh sách khi mở trang.
-  useEffect(() => {
-    void getNotifications();
-  }, [getNotifications]);
-
-  // Nhận thông báo mới ngay khi đang mở trang.
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-
-    if (!storedUser) {
-      return;
-    }
-
-    let currentUserId = "";
-
-    try {
-      const parsedUser = JSON.parse(storedUser) as {
-        _id?: string;
-      };
-
-      currentUserId = parsedUser._id || "";
-    } catch (error) {
-      console.error(
-        "Thông tin người dùng không hợp lệ:",
-        error
-      );
-
-      return;
-    }
-
-    if (!currentUserId) {
-      return;
-    }
-
-    const joinNotificationRoom = () => {
-      socketClient.emit(
-        "join-user",
-        currentUserId
-      );
-    };
-
-    const handleNewNotification = () => {
-      /*
-       * Lấy lại từ API để sender được populate
-       * đầy đủ tên và ảnh đại diện, đồng thời
-       * tránh chèn trùng thông báo.
-       */
-      void getNotifications(false);
-    };
-
-    socketClient.on(
-      "connect",
-      joinNotificationRoom
-    );
-
-    socketClient.on(
-      "new-notification",
-      handleNewNotification
-    );
-
-    if (!socketClient.connected) {
-      socketClient.connect();
-    } else {
-      joinNotificationRoom();
-    }
-
-    return () => {
-      socketClient.off(
-        "connect",
-        joinNotificationRoom
-      );
-
-      socketClient.off(
-        "new-notification",
-        handleNewNotification
-      );
-    };
-  }, [getNotifications]);
+  const { ui, language } = useSiteLanguage();
+  const {
+    notifications, unreadCount, hasMore, isLoadingMore, loadMore, isLoading, isReadingAll, message,
+    openNotification: handleOpenNotification,
+    markAllAsRead: handleMarkAllAsRead,
+  } = useNotifications();
 
   const getFirstLetter = (fullName: string) => {
     return fullName.trim().charAt(0).toUpperCase() || "U";
@@ -178,99 +73,29 @@ function NotificationsPage() {
   ) => {
     switch (type) {
       case "follow":
-        return "👤";
+        return <CommunityIcon name="user"/>;
+      case "friend_request":
+        return <CommunityIcon name="users"/>;
+      case "friend_accepted":
+        return <CommunityIcon name="check-circle"/>;
       case "like_post":
-        return "👍";
+        return <CommunityIcon name="heart" active/>;
       case "comment":
-        return "💬";
+        return <CommunityIcon name="message"/>;
       case "reply":
-        return "↩️";
+        return <CommunityIcon name="message"/>;
       default:
-        return "🔔";
+        return <CommunityIcon name="bell"/>;
     }
   };
-
-  const handleOpenNotification = async (
-    notification: NotificationData
-  ) => {
-    try {
-      if (!notification.isRead) {
-        const response =
-          await axiosClient.patch<ReadNotificationResponse>(
-            `/notifications/${notification._id}/read`
-          );
-
-        setNotifications((currentNotifications) =>
-          currentNotifications.map((currentNotification) =>
-            currentNotification._id === notification._id
-              ? response.data.notification
-              : currentNotification
-          )
-        );
-      }
-
-      if (notification.type === "follow") {
-        navigate(`/users/${notification.sender._id}`);
-        return;
-      }
-
-      if (notification.post) {
-        navigate(`/home?post=${notification.post}`);
-      }
-    } catch (error: any) {
-      setMessage(
-        error.response?.data?.message ||
-          "Không thể mở thông báo"
-      );
-    }
-  };
-
-  const handleMarkAllAsRead = async () => {
-    try {
-      setIsReadingAll(true);
-
-      await axiosClient.patch(
-        "/notifications/read-all"
-      );
-
-      setNotifications((currentNotifications) =>
-        currentNotifications.map((notification) => ({
-          ...notification,
-          isRead: true,
-        }))
-      );
-    } catch (error: any) {
-      setMessage(
-        error.response?.data?.message ||
-          "Không thể đánh dấu thông báo"
-      );
-    } finally {
-      setIsReadingAll(false);
-    }
-  };
-
-  const unreadCount = notifications.filter(
-    (notification) => !notification.isRead
-  ).length;
 
   return (
     <div className="notifications-page">
-      <header className="notifications-header">
-        <Link to="/home">Travel Community</Link>
-
-        <button
-          type="button"
-          onClick={() => navigate("/home")}
-        >
-          Trang chủ
-        </button>
-      </header>
-
-      <main className="notifications-container">
+      <NotificationsCommunityShell count={unreadCount}>
+      <section className="notifications-container">
         <div className="notifications-title-row">
           <div>
-            <h1>Thông báo</h1>
-            <p>{unreadCount} thông báo chưa đọc</p>
+            <h1>{ui("Thông báo")}</h1>
           </div>
 
           {unreadCount > 0 && (
@@ -280,29 +105,25 @@ function NotificationsPage() {
               onClick={handleMarkAllAsRead}
             >
               {isReadingAll
-                ? "Đang xử lý..."
-                : "Đánh dấu tất cả đã đọc"}
+                ? ui("Đang xử lý...")
+                : ui("Đánh dấu tất cả đã đọc")}
             </button>
           )}
         </div>
 
         {message && (
           <div className="notifications-message">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
-        {isLoading ? (
-          <div className="notifications-status">
-            Đang tải thông báo...
-          </div>
+        {isLoading && notifications.length === 0 ? (
+          <div className="notifications-status">{ui("Đang tải thông báo...")}          </div>
         ) : notifications.length === 0 ? (
           <div className="notifications-empty">
-            <span>🔔</span>
-            <h2>Chưa có thông báo</h2>
-            <p>
-              Các hoạt động mới sẽ xuất hiện tại đây.
-            </p>
+            <span><CommunityIcon name="bell"/></span>
+            <h2>{ui("Chưa có thông báo")}</h2>
+            <p>{ui("Các hoạt động mới sẽ xuất hiện tại đây.")}            </p>
           </div>
         ) : (
           <section className="notifications-list">
@@ -320,14 +141,14 @@ function NotificationsPage() {
                 }
               >
                 <div className="notification-avatar">
-                  {notification.sender.avatarUrl ? (
+                  {notification.sender?.avatarUrl ? (
                     <img
                       src={notification.sender.avatarUrl}
                       alt={notification.sender.fullName}
                     />
                   ) : (
                     getFirstLetter(
-                      notification.sender.fullName
+                      notification.sender?.fullName || "?"
                     )
                   )}
 
@@ -337,7 +158,7 @@ function NotificationsPage() {
                 </div>
 
                 <div className="notification-content">
-                  <p>{notification.message}</p>
+                  <p>{<NotificationMessage notification={notification} />}</p>
                   <time>
                     {new Date(
                       notification.createdAt
@@ -352,7 +173,9 @@ function NotificationsPage() {
             ))}
           </section>
         )}
-      </main>
+        {hasMore && <button type="button" disabled={isLoadingMore || isLoading} onClick={() => void loadMore()} className="notifications-load-more">{isLoadingMore ? (language === "vi" ? "\u0110ang t\u1ea3i..." : "Loading...") : (language === "vi" ? "T\u1ea3i th\u00eam" : "Load more")}</button>}
+      </section>
+      </NotificationsCommunityShell>
     </div>
   );
 }

@@ -1,3 +1,10 @@
+import AvatarMenu from "../components/AvatarMenu";
+import { VIETNAM_PROVINCES } from "../data/vietnamProvinces";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
 import {
   type ChangeEvent,
   type FormEvent,
@@ -23,6 +30,7 @@ interface UserData {
   hometown?: string;
   bio?: string;
   travelInterests?: string[];
+  desiredDestinations?: string[];
   travelStyle?: TravelStyle | null;
   budgetLevel?: BudgetLevel | null;
 }
@@ -44,6 +52,7 @@ interface ProfileForm {
   hometown: string;
   bio: string;
   travelInterests: string[];
+  desiredDestinations: string;
   travelStyle: TravelStyle;
   budgetLevel: BudgetLevel;
   avatarUrl: string;
@@ -56,6 +65,7 @@ const emptyForm: ProfileForm = {
   hometown: "",
   bio: "",
   travelInterests: [],
+  desiredDestinations: "",
   travelStyle: "",
   budgetLevel: "",
   avatarUrl: "",
@@ -97,7 +107,55 @@ function toDateInputValue(value?: string | null) {
   return date.toISOString().slice(0, 10);
 }
 
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function ProfileCommunityShell({ children }: { children: ReactNode }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
+  }
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: 0,
+        unreadNotificationCount: 0,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
+  );
+}
+
 function ProfilePage() {
+  const { ui } = useSiteLanguage();
   const navigate = useNavigate();
   const [form, setForm] = useState<ProfileForm>(emptyForm);
   const [email, setEmail] = useState("");
@@ -138,6 +196,7 @@ function ProfilePage() {
       hometown: user.hometown || "",
       bio: user.bio || "",
       travelInterests: user.travelInterests || [],
+      desiredDestinations: (user.desiredDestinations || []).join("; "),
       travelStyle: user.travelStyle || "",
       budgetLevel: user.budgetLevel || "",
       avatarUrl: user.avatarUrl || "",
@@ -268,6 +327,7 @@ function ProfilePage() {
           hometown: form.hometown.trim(),
           bio: form.bio.trim(),
           travelInterests: form.travelInterests,
+          desiredDestinations: form.desiredDestinations.split(";").map(value => value.trim()).filter(Boolean),
           travelStyle: form.travelStyle,
           budgetLevel: form.budgetLevel,
           avatarUrl: form.avatarUrl,
@@ -290,68 +350,35 @@ function ProfilePage() {
   };
 
   if (isLoading) {
-    return <div className="edit-profile-status">Đang tải hồ sơ...</div>;
+    return <div className="edit-profile-status">{ui("Đang tải hồ sơ...")}</div>;
   }
 
   return (
     <div className="edit-profile-page">
-      <header className="edit-profile-header">
-        <Link to="/home" className="edit-profile-brand">Travel Community</Link>
-        <Link to="/home" className="edit-profile-back-link">Quay lại trang chủ</Link>
-      </header>
-
-      <main className="edit-profile-container">
+      <ProfileCommunityShell>
+      <section className="edit-profile-container">
         <section className="edit-profile-card">
           <div className="edit-profile-title-block">
-            <div className="edit-profile-avatar-area">
-              <div className="edit-profile-avatar">
-                {form.avatarUrl ? (
-                  <img
-                    src={form.avatarUrl}
-                    alt="Ảnh đại diện"
-                    className="edit-profile-avatar-image"
-                  />
-                ) : (
-                  <span>{form.fullName.trim().charAt(0).toUpperCase() || "U"}</span>
-                )}
-              </div>
-
-              <label className="edit-profile-avatar-button">
-                {isUploading ? "Đang tải..." : "Đổi ảnh"}
-                <input
-                  type="file"
-                  accept="image/*"
-                  disabled={isUploading}
-                  onChange={handleAvatarChange}
-                  className="edit-profile-hidden-input"
-                />
-              </label>
-            </div>
-
-            <div>
-              <h1 className="edit-profile-title">Chỉnh sửa hồ sơ</h1>
-              <p className="edit-profile-subtitle">
-                Cập nhật thông tin để mọi người hiểu hơn về bạn.
-              </p>
-            </div>
+            <AvatarMenu src={form.avatarUrl} name={form.fullName} disabled={isUploading} onFileChange={handleAvatarChange}/>
+            <h1 className="edit-profile-title">{form.fullName}</h1>
           </div>
+
 
           {message && (
             <div className={`edit-profile-message ${isError ? "error" : "success"}`}>
-              {message}
+              {<TranslatedText ui text={message} />}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="edit-profile-form">
             <div className="edit-profile-section-heading">
               <div>
-                <h2 className="edit-profile-section-title">Thông tin cá nhân</h2>
-                <p className="edit-profile-section-description">Những thông tin cơ bản trên hồ sơ của bạn</p>
+                <h2 className="edit-profile-section-title">{ui("Thông tin cá nhân")}</h2>
               </div>
             </div>
             <div className="edit-profile-fields-grid">
               <label className="edit-profile-field">
-                <span>Họ và tên *</span>
+                <span>{ui("Họ và tên *")}</span>
                 <input
                   className="edit-profile-input"
                   name="fullName"
@@ -363,12 +390,12 @@ function ProfilePage() {
               </label>
 
               <label className="edit-profile-field">
-                <span>Email</span>
-                <input className="edit-profile-input disabled" value={email} disabled />
+                <span>{ui("Email")}</span>
+                <input className="edit-profile-input disabled" value={email} readOnly />
               </label>
 
               <label className="edit-profile-field">
-                <span>Ngày sinh</span>
+                <span>{ui("Ngày sinh")}</span>
                 <input
                   className="edit-profile-input"
                   type="date"
@@ -380,55 +407,59 @@ function ProfilePage() {
               </label>
 
               <label className="edit-profile-field">
-                <span>Giới tính</span>
+                <span>{ui("Giới tính")}</span>
                 <select className="edit-profile-input" name="gender" value={form.gender} onChange={handleChange}>
-                  <option value="">Chưa chọn</option>
-                  <option value="female">Nữ</option>
-                  <option value="male">Nam</option>
-                  <option value="other">Khác</option>
+                  <option value="">{ui("Chưa chọn")}</option>
+                  <option value="female">{ui("Nữ")}</option>
+                  <option value="male">{ui("Nam")}</option>
+                  <option value="other">{ui("Khác")}</option>
                 </select>
               </label>
 
               <label className="edit-profile-field">
-                <span>Quê quán</span>
-                <input
+                <span>{ui("Quê quán")}</span>
+                <select
                   className="edit-profile-input"
                   name="hometown"
                   value={form.hometown}
-                  maxLength={100}
-                  placeholder="Ví dụ: Gia Lai"
                   onChange={handleChange}
-                />
-              </label>
-
-              <label className="edit-profile-field">
-                <span>Phong cách du lịch</span>
-                <select className="edit-profile-input" name="travelStyle" value={form.travelStyle} onChange={handleChange}>
-                  <option value="">Chưa chọn</option>
-                  <option value="relaxation">Nghỉ dưỡng</option>
-                  <option value="exploration">Khám phá</option>
-                  <option value="adventure">Phiêu lưu</option>
+                >
+                  <option value="">{ui("Chọn tỉnh/thành phố")}</option>
+                  {form.hometown && !VIETNAM_PROVINCES.includes(form.hometown) && (
+                    <option value={form.hometown} translate="no">{form.hometown}</option>
+                  )}
+                  {VIETNAM_PROVINCES.map(province => (
+                    <option key={province} value={province} translate="no">{province}</option>
+                  ))}
                 </select>
               </label>
 
               <label className="edit-profile-field">
-                <span>Mức ngân sách</span>
+                <span>{ui("Phong cách du lịch")}</span>
+                <select className="edit-profile-input" name="travelStyle" value={form.travelStyle} onChange={handleChange}>
+                  <option value="">{ui("Chưa chọn")}</option>
+                  <option value="relaxation">{ui("Nghỉ dưỡng")}</option>
+                  <option value="exploration">{ui("Khám phá")}</option>
+                  <option value="adventure">{ui("Phiêu lưu")}</option>
+                </select>
+              </label>
+
+              <label className="edit-profile-field">
+                <span>{ui("Mức ngân sách")}</span>
                 <select className="edit-profile-input" name="budgetLevel" value={form.budgetLevel} onChange={handleChange}>
-                  <option value="">Chưa chọn</option>
-                  <option value="low">Tiết kiệm</option>
-                  <option value="medium">Trung bình</option>
-                  <option value="high">Thoải mái</option>
+                  <option value="">{ui("Chưa chọn")}</option>
+                  <option value="low">{ui("Tiết kiệm")}</option>
+                  <option value="medium">{ui("Trung bình")}</option>
+                  <option value="high">{ui("Thoải mái")}</option>
                 </select>
               </label>
 
             </div>
 
-            <div className="edit-profile-section-divider" />
 
             <div className="edit-profile-section-heading">
               <div>
-                <h2 className="edit-profile-section-title">Sở thích du lịch</h2>
-                <p className="edit-profile-section-description">Chọn một hoặc nhiều sở thích phù hợp với bạn</p>
+                <h2 className="edit-profile-section-title">{ui("Sở thích du lịch")}</h2>
               </div>
             </div>
 
@@ -444,19 +475,24 @@ function ProfilePage() {
                     onClick={() => handleToggleInterest(interest)}
                     className={`edit-profile-interest-chip ${isSelected ? "selected" : ""}`}
                   >
-                    <span>{interest}</span>
-                    {isSelected && <span className="edit-profile-check-mark">✓</span>}
+                    <span>{<TranslatedText ui text={interest} />}</span>
+                    {isSelected && <svg className="edit-profile-check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>}
                   </button>
                 );
               })}
             </div>
 
-            <div className="edit-profile-section-divider" />
+
+            <label className="edit-profile-field">
+              <span>{ui("\u0110i\u1ec3m \u0111\u1ebfn mong mu\u1ed1n (t\u00f9y ch\u1ecdn)")}</span>
+              <input className="edit-profile-input" name="desiredDestinations" value={form.desiredDestinations} onChange={handleChange} maxLength={2009} />
+              <small>{ui("Tối đa 10 điểm, cách nhau bằng dấu ;. Có thể để trống hoặc xóa bất cứ lúc nào.")}</small>
+            </label>
+
 
             <div className="edit-profile-section-heading">
               <div>
-                <h2 className="edit-profile-section-title">Giới thiệu về bạn</h2>
-                <p className="edit-profile-section-description">Chia sẻ ngắn gọn để kết nối với những người cùng sở thích</p>
+                <h2 className="edit-profile-section-title">{ui("Giới thiệu về bạn")}</h2>
               </div>
             </div>
 
@@ -466,26 +502,28 @@ function ProfilePage() {
                 name="bio"
                 value={form.bio}
                 maxLength={500}
-                rows={5}
-                placeholder="Chia sẻ đôi chút về bạn..."
+                rows={4}
+                aria-label={ui("Giới thiệu về bạn")}
+                placeholder={ui("Chia sẻ đôi chút về bạn...")}
                 onChange={handleChange}
               />
-              <small className="edit-profile-hint">{form.bio.length}/500 ký tự</small>
+              <small className="edit-profile-hint">{form.bio.length}{ui("/500 ký tự")}</small>
             </label>
 
             <div className="edit-profile-actions">
-              <Link to="/home" className="edit-profile-cancel-button">Hủy</Link>
+              <Link to="/home" className="edit-profile-cancel-button">{ui("Hủy")}</Link>
               <button
                 type="submit"
                 disabled={isSaving || isUploading}
                 className="edit-profile-save-button"
               >
-                {isSaving ? "Đang lưu..." : "Lưu thay đổi"}
+                {isSaving ? ui("Đang lưu...") : ui("Lưu thay đổi")}
               </button>
             </div>
           </form>
         </section>
-      </main>
+      </section>
+      </ProfileCommunityShell>
     </div>
   );
 }

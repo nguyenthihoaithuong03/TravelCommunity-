@@ -1,0 +1,11 @@
+.tc-trip-image-picker { border:1px solid #d7e1dd; border-radius:14px; padding:14px; min-width:0; }
+.tc-trip-image-picker p { font-size:15px; color:#66756f; margin:6px 0 12px; }
+.tc-trip-image-picker .tc-trip-upload { position:relative; display:flex; align-items:center; justify-content:center; gap:10px; padding:22px 12px; border:1px dashed #8cbdb3; border-radius:12px; background:#f4faf8; color:#18776b; cursor:pointer; }
+.tc-trip-upload input[type=file] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.tc-trip-upload:focus-within { outline:2px solid #238c7d; outline-offset:2px; }
+.tc-trip-previews { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:10px; margin-top:12px; }
+.tc-trip-thumbnail { position:relative; min-width:0; }
+.tc-trip-thumbnail img { display:block; width:100%; aspect-ratio:1.25; object-fit:cover; border-radius:10px; }
+.tc-trip-image-picker .tc-trip-remove { position:absolute; top:5px; right:5px; display:grid; place-items:center; width:28px; height:28px; min-height:0; padding:0; border:0; border-radius:50%; color:white; background:#000a; cursor:pointer; }
+.tc-trip-image-picker .tc-trip-remove:hover { background:#176e62; }
+.tc-trip-image-picker:disabled .tc-trip-upload,.tc-trip-image-picker button:disabled { opacity:.55; cursor:not-allowed; }

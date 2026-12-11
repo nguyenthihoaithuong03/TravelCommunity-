@@ -6,6 +6,9 @@ import mongoose, {
 
 export type NotificationType =
   | "follow"
+  | "friend_request"
+  | "friend_rejected"
+  | "friend_accepted"
   | "like_post"
   | "comment"
   | "reply"
@@ -16,7 +19,10 @@ export type NotificationType =
   | "trip_invite_cancelled"
   | "trip_join_accepted"
   | "trip_join_rejected"
-  | "trip_join_cancelled";
+  | "trip_join_cancelled"
+  | "trip_cancelled"
+  | "trip_member_left"
+  | "trip_member_removed";
 
 export interface INotification extends Document {
   recipient: Types.ObjectId;
@@ -33,6 +39,9 @@ export interface INotification extends Document {
 
 const notificationTypes: NotificationType[] = [
   "follow",
+  "friend_request",
+  "friend_rejected",
+  "friend_accepted",
   "like_post",
   "comment",
   "reply",
@@ -44,6 +53,9 @@ const notificationTypes: NotificationType[] = [
   "trip_join_accepted",
   "trip_join_rejected",
   "trip_join_cancelled",
+  "trip_cancelled",
+  "trip_member_left",
+  "trip_member_removed",
 ];
 
 const notificationSchema = new Schema<INotification>(

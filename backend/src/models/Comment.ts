@@ -6,6 +6,7 @@ import mongoose, {
 
 export interface IComment extends Document {
   post: Types.ObjectId;
+  photoId: string | null;
   author: Types.ObjectId;
 
   // Nếu null: bình luận gốc
@@ -30,6 +31,7 @@ const commentSchema = new Schema<IComment>(
       index: true,
     },
 
+    photoId: { type: String, default: null, index: true },
     author: {
       type: Schema.Types.ObjectId,
       ref: "User",

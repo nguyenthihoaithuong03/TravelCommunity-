@@ -1,0 +1,50 @@
+/* Scoped to the create-post modal; existing edit modal and feed are unchanged. */
+body .post-modal.cp-redesign {
+  width: min(680px, calc(100vw - 32px)); max-width: 680px;
+  max-height: 92vh; max-height: 92dvh; padding: 0; border: 1px solid #fff;
+  border-radius: 24px; background: linear-gradient(145deg,#fff 65%,#f4f8fc);
+  box-shadow: 0 20px 65px #143c492b; overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: #c3d9d9 transparent; color: #153244; box-sizing: border-box;
+}
+body .cp-redesign .post-modal-header {
+  position: relative; padding: 23px 24px; border: 0; min-height: 90px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(110deg,#f6f8fc 24%,#e1f6f5);
+  overflow: hidden; isolation: isolate;
+}
+.cp-redesign .post-modal-header::before { content: ''; position: absolute; z-index: -1; right: 0; bottom: 0; width: 48%; height: 86%; background: url('./createPostMountains.svg') right bottom / contain no-repeat; opacity: .85; pointer-events: none; }
+.cp-redesign .cp-heading { display:flex; align-items:center; gap:12px; min-width:0; }
+.cp-redesign .cp-heading-icon { flex:0 0 42px; height:42px; border-radius:16px; display:grid; place-items:center; background:#dff3f1; color:#008d8c; }
+.cp-redesign .cp-heading-icon svg { width:27px;height:27px; }
+body .cp-redesign .post-modal-header h2 { font-size:24px; line-height:1.25; margin:0; color:#123748; }
+.cp-redesign .cp-heading p { font-size:12px; margin:5px 0 0; color:#526775; line-height:1.4; }
+body .cp-redesign .post-modal-header button { width:34px; height:34px; flex:0 0 34px; border:0; border-radius:50%; background:#ffffffd9; color:#34505c; display:grid;place-items:center; padding:0; font-size:22px; }
+body .cp-redesign form { padding:18px 24px 22px; display:flex; flex-direction:column; gap:0; }
+body .cp-redesign .cp-label { display:flex; align-items:center; gap:8px; margin:0 0 9px; font-size:14px; font-weight:600; line-height:1.4; color:#163348; }
+.cp-redesign .cp-icon { width:19px; height:19px; flex-shrink:0; color:#008d8c; }
+body .cp-redesign textarea#postContent { width:100%; box-sizing:border-box; min-height:112px; height:125px; margin:0; padding:13px 16px; border:1px solid #d3e9e9; border-radius:16px; background:linear-gradient(125deg,#f0faf9,#f6f5fc); font:inherit; font-size:14px; line-height:1.6; resize:vertical; color:#193747; }
+body .cp-redesign textarea:focus,body .cp-redesign input:focus,body .cp-redesign select:focus { outline:2px solid #008d8c44; outline-offset:1px; border-color:#78c6c2; }
+body .cp-redesign .post-character-count { margin:5px 0 15px; font-size:12px; text-align:right; color:#71828c; }
+body .cp-redesign .create-post-place { margin:0 0 16px; }
+body .cp-redesign .create-post-place-input { gap:9px; }
+body .cp-redesign .create-post-place-anchor input,body .cp-redesign .post-visibility-select { min-height:42px; height:42px; border:1px solid #dbe9ec; border-radius:22px; background:#f3f8fa; font-size:14px; font-weight:500; padding-left:15px; box-sizing:border-box; }
+body .cp-redesign .create-post-place-input > button { border-radius:22px; background:linear-gradient(120deg,#16a99f,#007e82); padding:0 18px; font-size:13px; font-weight:600; }
+body .cp-redesign .create-post-place-input > button:disabled { opacity:.65; cursor:not-allowed; }
+body .cp-redesign .post-visibility-select { margin:0 0 17px; padding-right:18px; }
+.cp-redesign .cp-media { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; align-items:stretch; margin:0 0 20px; }
+body .cp-redesign .cp-upload { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; min-height:112px; border:1px dashed #90ceca; background:linear-gradient(145deg,#f7fcfc,#eaf7f6); border-radius:14px; padding:9px; margin:0; cursor:pointer; color:#12656c; font-size:12px; font-weight:600; box-sizing:border-box; }
+body .cp-redesign .cp-upload[hidden] { display:none; }
+.cp-redesign .cp-upload svg { width:29px;height:29px;color:#008d8c; }
+body .cp-redesign .cp-upload small { font-size:10px; font-weight:400; line-height:1.35; color:#657985; margin:0; }
+.cp-redesign .cp-upload:only-child { grid-column:1/-1; }
+body .cp-redesign .post-images-input { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; padding:0; margin:0; }
+.cp-redesign .cp-media:focus-within .cp-upload { outline:2px solid #008d8c55; }
+body .cp-redesign .post-image-previews { display:contents; }
+body .cp-redesign .post-image-preview { position:relative; width:100%; height:112px; min-width:0; margin:0; border:0; border-radius:14px; overflow:hidden; }
+body .cp-redesign .post-image-preview img { width:100%; height:100%; object-fit:cover; display:block; }
+body .cp-redesign .post-image-preview button { position:absolute; right:6px; top:6px; width:25px;height:25px; border:0; border-radius:50%; background:#fffffff2; color:#34495a; display:grid;place-items:center; padding:0; font-size:18px; }
+body .cp-redesign .submit-post-button { margin:0; min-height:44px; border:0; border-radius:25px; background:linear-gradient(115deg,#34c7b4,#008d8c 56%,#087d87); color:white; font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:9px; box-shadow:0 6px 16px #008d8c24; }
+body .cp-redesign .submit-post-button .cp-icon { color:#fff; }
+body .cp-redesign .submit-post-button:disabled { opacity:.5; box-shadow:none; }
+body .cp-redesign .post-modal-message { margin:0 0 12px; }
+@media(max-width:520px){body .post-modal.cp-redesign{width:calc(100vw - 18px);border-radius:18px;max-height:94dvh;}body .cp-redesign .post-modal-header{padding:17px 15px;}body .cp-redesign .post-modal-header h2{font-size:21px;}body .cp-redesign form{padding:15px;} .cp-redesign .cp-media{grid-template-columns:repeat(2,minmax(0,1fr));}body .cp-redesign .create-post-place-input > button{padding:0 12px;} .cp-redesign .cp-heading p{font-size:11px;}}

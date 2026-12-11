@@ -1,0 +1,71 @@
+{
+  "before": {
+    "total": 31634,
+    "candidatePairsWithin100m": 563,
+    "missingAddress": 20406,
+    "missingProvince": 31631
+  },
+  "plan": [
+    {
+      "keep": "osm-node-12001850340",
+      "drop": "osm-node-12052349047",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-12761829429",
+      "drop": "osm-node-12761829923",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13245988901",
+      "drop": "osm-node-13245993101",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13590773501",
+      "drop": "osm-node-13590791001",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13590970201",
+      "drop": "osm-node-13590970801",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13629743723",
+      "drop": "osm-node-13629745380",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13936952501",
+      "drop": "osm-node-13936946801",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-13990311204",
+      "drop": "osm-node-13990316802",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-14090981802",
+      "drop": "osm-node-14090987501",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-14247048153",
+      "drop": "osm-node-14256799730",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-14318787201",
+      "drop": "osm-node-14318789601",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    },
+    {
+      "keep": "osm-node-14318830301",
+      "drop": "osm-node-14318821601",
+      "reason": "identical normalized name, kind and exact coordinates; compatible address; no references"
+    }
+  ],
+  "skipped": []
+}

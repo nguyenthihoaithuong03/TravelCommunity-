@@ -1,13 +1,29 @@
-import { useEffect, useState } from "react";
+import AvatarMenu from '../components/AvatarMenu';
+import CompanionTripSummary from "../components/CompanionTripSummary";
+import CommunityIcon from "../components/layout/CommunityIcon";
+import CommentSection from '../components/CommentSection';
+import PostPhotoGallery from '../components/PostPhotoGallery';
+import { subscribeRealtimeRefresh } from "../hooks/subscribeRealtimeRefresh";
+import SavedPlaces from "../components/SavedPlaces";
+import PostShareMenu from "../components/PostShareMenu";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import axiosClient from "../api/axiosClient";
 import CreatePostModal, {
   type PostData,
 } from "../components/CreatePostModal";
+import EditPostModal from "../components/EditPostModal";
 import PostDetailModal from "../components/PostDetailModal";
+import FriendshipActions from "../components/FriendshipActions";
 import "../styles/home.css";
 import "../styles/publicProfile.css";
+import "../styles/friendship.css";
 
 interface PublicUserData {
   _id: string;
@@ -17,6 +33,7 @@ interface PublicUserData {
   hometown?: string;
   travelInterests?: string[];
   travelStyle?: string;
+  friendsCount: number;
   followersCount: number;
   followingCount: number;
   isFollowing: boolean;
@@ -26,13 +43,6 @@ interface PublicUserData {
 interface UserProfileResponse {
   success: boolean;
   user: PublicUserData;
-}
-
-interface FollowResponse {
-  success: boolean;
-  message: string;
-  isFollowing: boolean;
-  followersCount: number;
 }
 
 type ProfilePostData = PostData & {
@@ -54,6 +64,7 @@ interface ConnectionUser {
 }
 
 interface ConnectionsResponse {
+  friends: ConnectionUser[];
   success: boolean;
   followers: ConnectionUser[];
   following: ConnectionUser[];
@@ -70,19 +81,65 @@ interface LikePostResponse {
   likes: string[];
 }
 
-interface SharePostResponse {
-  success: boolean;
-  sharesCount: number;
+
+
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function PublicProfileCommunityShell({ children }: { children: ReactNode }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
+  }
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: 0,
+        unreadNotificationCount: 0,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
+  );
 }
 
 function PublicProfilePage() {
+  const { ui, language } = useSiteLanguage();
   const { userId } = useParams<{ userId: string }>();
+  const [activeTab, setActiveTab] = useState<"posts" | "about" | "interests" | "saved">("posts");
+  useEffect(() => { setActiveTab("posts"); }, [userId]);
   const navigate = useNavigate();
 
   const [profile, setProfile] =
     useState<PublicUserData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isFollowing, setIsFollowing] = useState(false);
   const [message, setMessage] = useState("");
   const [posts, setPosts] =
     useState<ProfilePostData[]>([]);
@@ -91,7 +148,7 @@ function PublicProfilePage() {
   const [postsMessage, setPostsMessage] =
     useState("");
   const [connectionType, setConnectionType] =
-    useState<"followers" | "following" | null>(null);
+    useState<"friends" | "followers" | "following" | null>(null);
   const [connections, setConnections] =
     useState<ConnectionUser[]>([]);
   const [isLoadingConnections, setIsLoadingConnections] =
@@ -110,7 +167,45 @@ function PublicProfilePage() {
     ? JSON.parse(storedUser)
     : null;
 
+  const [avatarUploading,setAvatarUploading]=useState(false);
+  const [avatarMessage,setAvatarMessage]=useState('');
+  const changeAvatar: import('react').ChangeEventHandler<HTMLInputElement> = async event => {
+    const file=event.target.files?.[0]; event.target.value=''; if(!file)return;
+    if(!file.type.startsWith('image/')){setAvatarMessage(ui('Vui lòng chọn một tệp hình ảnh'));return;}
+    if(file.size>5*1024*1024){setAvatarMessage(ui('Ảnh đại diện không được vượt quá 5 MB'));return;}
+    setAvatarUploading(true);setAvatarMessage('');
+    try {
+      const data=new FormData();data.append('avatar',file);
+      const response=await axiosClient.post<{avatarUrl:string;user:StoredUserData}>('/users/avatar',data);
+      setProfile(previous=>previous?{...previous,avatarUrl:response.data.avatarUrl}:previous);
+      localStorage.setItem('user',JSON.stringify({...currentUser,...response.data.user,avatarUrl:response.data.avatarUrl}));
+    } catch {setAvatarMessage(ui('Không thể tải ảnh đại diện'));}
+    finally {setAvatarUploading(false);}
+  };
   const isOwnProfile = currentUser?._id === userId;
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const profileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setIsProfileMenuOpen(false); }, [userId]);
+  useEffect(() => {
+    if (!isProfileMenuOpen || !isOwnProfile) return;
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !profileMenuRef.current?.contains(event.target)) setIsProfileMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsProfileMenuOpen(false);
+        profileMenuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [isProfileMenuOpen, isOwnProfile]);
+
 
   const currentSelectedPost = selectedPost
     ? posts.find(
@@ -119,7 +214,10 @@ function PublicProfilePage() {
     : null;
 
   useEffect(() => {
+    let active = true;
+    let version = 0;
     const getProfile = async () => {
+      const request = ++version;
       if (!userId) {
         setMessage("Mã người dùng không hợp lệ");
         setIsLoading(false);
@@ -132,8 +230,13 @@ function PublicProfilePage() {
             `/users/${userId}`
           );
 
-        setProfile(response.data.user);
+        if (active && request === version) {
+          setProfile(response.data.user);
+          setMessage("");
+        }
       } catch (error: any) {
+        console.error("Unable to load user profile:", error);
+        if (!active || request !== version) return;
         setMessage(
           error.response?.data?.message ||
             "Không thể lấy hồ sơ người dùng"
@@ -145,15 +248,20 @@ function PublicProfilePage() {
           navigate("/login");
         }
       } finally {
-        setIsLoading(false);
+        if (active && request === version) setIsLoading(false);
       }
     };
 
-    getProfile();
+    void getProfile();
+    const stop = subscribeRealtimeRefresh(["friendship-updated"], getProfile);
+    return () => { active = false; stop(); };
   }, [navigate, userId]);
 
   useEffect(() => {
+    let active = true;
+    let version = 0;
     const getUserPosts = async () => {
+      const request = ++version;
       if (!userId) {
         setIsLoadingPosts(false);
         return;
@@ -165,6 +273,7 @@ function PublicProfilePage() {
             `/posts/user/${userId}`
           );
 
+        if (!active || request !== version) return;
         setPosts(
           [...response.data.posts].sort(
             (firstPost, secondPost) =>
@@ -173,86 +282,47 @@ function PublicProfilePage() {
           )
         );
       } catch (error: any) {
+        if (!active || request !== version) return;
         setPostsMessage(
           error.response?.data?.message ||
             "Không thể lấy bài viết"
         );
       } finally {
-        setIsLoadingPosts(false);
+        if (active && request === version) setIsLoadingPosts(false);
       }
     };
 
-    getUserPosts();
+    void getUserPosts();
+    const stop = subscribeRealtimeRefresh(["post-updated", "friendship-updated"], getUserPosts);
+    return () => { active = false; stop(); };
   }, [userId]);
 
-  const handleToggleFollow = async () => {
-    if (!userId || isFollowing) {
-      return;
-    }
-
-    try {
-      setIsFollowing(true);
-      setMessage("");
-
-      const response =
-        await axiosClient.patch<FollowResponse>(
-          `/users/${userId}/follow`
-        );
-
-      setProfile((currentProfile) =>
-        currentProfile
-          ? {
-              ...currentProfile,
-              isFollowing: response.data.isFollowing,
-              followersCount:
-                response.data.followersCount,
-            }
-          : currentProfile
-      );
-
-      setMessage(response.data.message);
-
-      window.setTimeout(() => {
-        setMessage("");
-      }, 2000);
-    } catch (error: any) {
-      setMessage(
-        error.response?.data?.message ||
-          "Không thể thực hiện theo dõi"
-      );
-    } finally {
-      setIsFollowing(false);
-    }
+  const handleOpenConnections = (type: "friends" | "followers" | "following") => {
+    setConnectionType(type);
   };
-
-  const handleOpenConnections = async (
-    type: "followers" | "following"
-  ) => {
-    if (!userId) {
-      return;
-    }
-
-    try {
-      setConnectionType(type);
-      setConnections([]);
-      setConnectionsMessage("");
-      setIsLoadingConnections(true);
-
-      const response =
-        await axiosClient.get<ConnectionsResponse>(
-          `/users/${userId}/connections`
-        );
-
-      setConnections(response.data[type]);
-    } catch (error: any) {
-      setConnectionsMessage(
-        error.response?.data?.message ||
-          "Không thể lấy danh sách theo dõi"
-      );
-    } finally {
-      setIsLoadingConnections(false);
-    }
-  };
+  useEffect(() => {
+    if (!userId || !connectionType) return;
+    let active = true;
+    let version = 0;
+    setConnections([]);
+    setIsLoadingConnections(true);
+    const load = async () => {
+      const request = ++version;
+      try {
+        const { data } = await axiosClient.get<ConnectionsResponse>(`/users/${userId}/connections`);
+        if (!active || request !== version) return;
+        setConnections(data[connectionType]);
+        setConnectionsMessage("");
+      } catch {
+        if (active && request === version) setConnectionsMessage("Unable to load connections");
+      } finally {
+        if (active && request === version) setIsLoadingConnections(false);
+      }
+    };
+    void load();
+    const stop = subscribeRealtimeRefresh(["friendship-updated"], load);
+    return () => { active = false; stop(); };
+  }, [userId, connectionType]);
 
   const handleCloseConnections = () => {
     setConnectionType(null);
@@ -264,13 +334,7 @@ function PublicProfilePage() {
     return fullName.trim().charAt(0).toUpperCase() || "U";
   };
 
-  const formatTripDate = (date: string) => {
-    return new Date(date).toLocaleDateString("vi-VN");
-  };
 
-  const formatTripBudget = (budget: number) => {
-    return `${budget.toLocaleString("vi-VN")} đ`;
-  };
 
   const hasLikedPost = (post: ProfilePostData) => {
     if (!currentUser?._id) {
@@ -321,209 +385,159 @@ function PublicProfilePage() {
     );
   };
 
-  const handleSharePost = async (post: ProfilePostData) => {
-    const postUrl =
-      `${window.location.origin}/home?post=${post._id}`;
-
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `Bài viết của ${post.author.fullName}`,
-          text: post.content,
-          url: postUrl,
-        });
-      } else {
-        await navigator.clipboard.writeText(postUrl);
-        window.alert("Đã sao chép đường dẫn bài viết");
-      }
-
-      const response =
-        await axiosClient.patch<SharePostResponse>(
-          `/posts/${post._id}/share`
-        );
-
-      setPosts((currentPosts) =>
-        currentPosts.map((currentPost) =>
-          currentPost._id === post._id
-            ? {
-                ...currentPost,
-                sharesCount: response.data.sharesCount,
-              }
-            : currentPost
-        )
-      );
-    } catch (error: any) {
-      if (error?.name !== "AbortError") {
-        setPostsMessage(
-          error.response?.data?.message ||
-            "Không thể chia sẻ bài viết"
-        );
-      }
-    }
+  const [editingPost,setEditingPost]=useState<PostData|null>(null);
+  const handleDeleteOwnPost=async(postId:string)=>{
+    const target=posts.find(p=>p._id===postId);
+    if(!currentUser?._id||target?.author._id!==currentUser._id||target.postType==='companion_trip')return;
+    if(!window.confirm(ui('Bạn có chắc chắn muốn xóa bài viết này?')))return;
+    try{await axiosClient.delete(`/posts/${postId}`);setPosts(items=>items.filter(p=>p._id!==postId));setSelectedPost(p=>p?._id===postId?null:p);}
+    catch{window.alert(ui('Không thể xóa bài viết. Vui lòng thử lại.'));}
   };
+  const [shareTarget, setShareTarget] = useState<ProfilePostData | null>(null);
+  const handleSharePost = (post: ProfilePostData) => setShareTarget(post);
+
 
   if (isLoading) {
     return (
-      <div className="public-profile-status">
-        Đang tải hồ sơ...
-      </div>
+      <div className="public-profile-status">{ui("Đang tải hồ sơ...")}      </div>
     );
   }
 
   if (!profile) {
     return (
       <div className="public-profile-status">
-        <p>{message || "Không tìm thấy người dùng"}</p>
-        <Link to="/home">Quay lại trang chủ</Link>
+        <p>{<TranslatedText ui text={message || "Không tìm thấy người dùng"} />}</p>
+        <Link to="/home">{ui("Quay lại trang chủ")}</Link>
       </div>
     );
   }
 
   return (
     <div className="public-profile-page">
-      <header className="public-profile-header">
-        <Link className="public-profile-brand" to="/home">
-          Travel Community
-        </Link>
-
-        <Link className="back-home-link" to="/home">
-          Trang chủ
-        </Link>
-      </header>
-
-      <main className="public-profile-container">
+      <PublicProfileCommunityShell>
+      <section className="public-profile-container">
         <section className="public-profile-cover">
+          <img className="profile-cover-image" src="/stickers/travel-mountain.svg" alt="" />
+        </section>
+
+        <section className="public-profile-summary">
+          {isOwnProfile ? <AvatarMenu className="public-profile-avatar-control" src={profile.avatarUrl} name={profile.fullName} disabled={avatarUploading} onFileChange={changeAvatar}/> : (
           <div className="public-profile-avatar">
             {profile.avatarUrl ? (
               <img
                 src={profile.avatarUrl}
-                alt={`Ảnh đại diện của ${profile.fullName}`}
+                alt={ui("Ảnh đại diện của {name}", { name: profile.fullName })}
               />
             ) : (
               getFirstLetter(profile.fullName)
             )}
           </div>
-        </section>
-
-        <section className="public-profile-summary">
-          <div>
+          )}
+          {avatarMessage&&<p role="alert" className="profile-avatar-message">{avatarMessage}</p>}
+          <div className="profile-identity">
             <h1>{profile.fullName}</h1>
 
             <div className="public-profile-counts">
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenConnections("followers")
-                }
-              >
-                <strong>{profile.followersCount}</strong>{" "}
-                người theo dõi
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenConnections("following")
-                }
-              >
-                <strong>{profile.followingCount}</strong>{" "}
-                đang theo dõi
-              </button>
+              <button type="button" onClick={() => handleOpenConnections("friends")}><strong>{profile.friendsCount}</strong><span>{ui("B\u1ea1n b\u00e8")}</span></button>
+              <button type="button" onClick={() => handleOpenConnections("following")}><strong>{profile.followingCount}</strong><span>{ui("\u0110ang theo d\u00f5i")}</span></button>
+              <button type="button" onClick={() => handleOpenConnections("followers")}><strong>{profile.followersCount}</strong><span>{ui("Ng\u01b0\u1eddi theo d\u00f5i")}</span></button>
             </div>
           </div>
 
-          {isOwnProfile ? (
-            <button
-              type="button"
-              onClick={() => navigate("/profile")}
-            >
-              Chỉnh sửa hồ sơ
-            </button>
-          ) : (
-            <button
-              className={
-                profile.isFollowing
-                  ? "follow-button following"
-                  : "follow-button"
-              }
-              type="button"
-              disabled={isFollowing}
-              onClick={handleToggleFollow}
-            >
-              {isFollowing
-                ? "Đang xử lý..."
-                : profile.isFollowing
-                  ? "Đang theo dõi"
-                  : "+ Theo dõi"}
-            </button>
+          {isOwnProfile && (
+            <div className="profile-owner-menu" ref={profileMenuRef}>
+              <button type="button" className="profile-owner-menu-trigger" ref={profileMenuButtonRef}
+                aria-label={ui("Ch\u1ec9nh s\u1eeda h\u1ed3 s\u01a1")} aria-expanded={isProfileMenuOpen}
+                aria-controls={isProfileMenuOpen ? "profile-owner-options" : undefined}
+                onClick={() => setIsProfileMenuOpen(open => !open)}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+                </svg>
+              </button>
+              {isProfileMenuOpen && (
+                <div className="profile-owner-dropdown" id="profile-owner-options">
+                  <button type="button" onClick={() => { setIsProfileMenuOpen(false); navigate("/profile"); }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m16 3 5 5L9 20l-6 1 1-6L16 3Z" /><path d="m14 5 5 5" />
+                    </svg>
+                    <span>{ui("Ch\u1ec9nh s\u1eeda h\u1ed3 s\u01a1")}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {!isOwnProfile && (
+            <div className="public-profile-social-actions">
+              {userId && (
+                <FriendshipActions
+                  key={userId}
+                  userId={userId}
+                  onMessage={(text, kind) => { if (kind === "error") console.error("Friendship action failed:", text); }}
+                />
+              )}
+            </div>
           )}
         </section>
 
-        {message && (
-          <div className="public-profile-message">
-            {message}
-          </div>
-        )}
-
         <nav
           className="public-profile-tabs"
-          aria-label="Các phần của trang cá nhân"
+          aria-label={ui("Các phần của trang cá nhân")}
         >
-          <a className="active" href="#profile-posts">
-            Bài viết
-          </a>
-          <a href="#profile-about">Giới thiệu</a>
-          <a href="#profile-interests">Sở thích</a>
+          <a className={activeTab === "posts" ? "active" : undefined} aria-current={activeTab === "posts" ? "page" : undefined} href="#profile-posts" onClick={(event) => { event.preventDefault(); setActiveTab("posts"); }}>{ui("Bài viết")}          </a>
+          <a className={activeTab === "about" ? "active" : undefined} aria-current={activeTab === "about" ? "page" : undefined} href="#profile-about" onClick={(event) => { event.preventDefault(); setActiveTab("about"); }}>{ui("Giới thiệu")}</a>
+          <a className={activeTab === "interests" ? "active" : undefined} aria-current={activeTab === "interests" ? "page" : undefined} href="#profile-interests" onClick={(event) => { event.preventDefault(); setActiveTab("interests"); }}>{ui("Sở thích")}</a>
+        {isOwnProfile && <a className={activeTab === "saved" ? "active" : undefined} aria-current={activeTab === "saved" ? "page" : undefined} href="#profile-saved-places" onClick={(event) => { event.preventDefault(); setActiveTab("saved"); }}>{language === "vi" ? "\u0110\u1ecba \u0111i\u1ec3m \u0111\u00e3 l\u01b0u" : "Saved places"}</a>}
         </nav>
 
+        {isOwnProfile && activeTab === "saved" && <SavedPlaces key={currentUser?._id} />}
         <div className="public-profile-body">
-        <section className="public-profile-grid">
-          <article
+        {(activeTab === "about" || activeTab === "interests") && <section className="public-profile-grid">
+          {activeTab === "about" && <article
             className="public-profile-card"
             id="profile-about"
           >
-            <h2>Giới thiệu</h2>
+            <h2>{ui("Giới thiệu")}</h2>
 
             <p>
-              {profile.bio ||
-                "Người dùng chưa thêm phần giới thiệu."}
+              {<TranslatedText ui text={profile.bio ||
+                "Người dùng chưa thêm phần giới thiệu."} />}
             </p>
 
             {profile.hometown && (
-              <p>🏠 Đến từ {profile.hometown}</p>
+              <p>{ui("🏠 Đến từ")} {<TranslatedText text={profile.hometown} />}</p>
             )}
 
             {profile.travelStyle && (
-              <p>🎒 Phong cách: {profile.travelStyle}</p>
+              <p>{ui("🎒 Phong cách:")} {ui(({ relaxation: "Nghỉ dưỡng", exploration: "Khám phá", adventure: "Phiêu lưu" } as Record<string, string>)[profile.travelStyle] || profile.travelStyle)}</p>
             )}
 
-            <p>
-              📅 Tham gia từ{" "}
+            <p>{ui("📅 Tham gia từ")}{" "}
               {new Date(profile.createdAt).toLocaleDateString(
                 "vi-VN"
               )}
             </p>
-          </article>
+          </article>}
 
-          <article
+          {activeTab === "interests" && <article
             className="public-profile-card"
             id="profile-interests"
           >
-            <h2>Sở thích du lịch</h2>
+            <h2>{ui("Sở thích du lịch")}</h2>
 
             {profile.travelInterests?.length ? (
               <div className="travel-interest-list">
                 {profile.travelInterests.map((interest) => (
-                  <span key={interest}>{interest}</span>
+                  <span key={interest}>{<TranslatedText ui text={interest} />}</span>
                 ))}
               </div>
             ) : (
-              <p>Chưa cập nhật sở thích du lịch.</p>
+              <p>{ui("Chưa cập nhật sở thích du lịch.")}</p>
             )}
-          </article>
-        </section>
+          </article>}
+        </section>}
 
-        <section
+        {activeTab === "posts" && <section
           className="public-profile-posts"
           id="profile-posts"
         >
@@ -544,64 +558,39 @@ function PublicProfilePage() {
                 <button
                   type="button"
                   onClick={() => setIsCreatePostOpen(true)}
-                >
-                  Bạn đang nghĩ gì?
-                </button>
+                >{ui("Bạn đang nghĩ gì?")}                </button>
               </div>
 
               <div className="profile-composer-actions">
                 <button
                   type="button"
                   onClick={() => setIsCreatePostOpen(true)}
-                >
-                  🖼️ Ảnh/video
-                </button>
+                ><CommunityIcon name="image"/>{ui("Ảnh/video")}                </button>
                 <button
                   type="button"
                   onClick={() => setIsCreatePostOpen(true)}
-                >
-                  📍 Địa điểm
-                </button>
+                ><CommunityIcon name="pin"/>{ui("Địa điểm")}                </button>
                 <button
                   type="button"
                   onClick={() => navigate("/trips")}
-                >
-                  🗺️ Chuyến đi
-                </button>
+                ><CommunityIcon name="map"/>{ui("Chuyến đi")}                </button>
               </div>
             </article>
           )}
 
-          <div className="profile-posts-toolbar">
-            <h2>Bài viết</h2>
-
-            {isOwnProfile && (
-              <button
-                type="button"
-                onClick={() => setIsCreatePostOpen(true)}
-              >
-                + Tạo bài viết
-              </button>
-            )}
-          </div>
-
           {isLoadingPosts ? (
-            <div className="profile-post-status">
-              Đang tải bài viết...
-            </div>
+            <div className="profile-post-status">{ui("Đang tải bài viết...")}            </div>
           ) : postsMessage ? (
             <div className="profile-post-status error">
-              {postsMessage}
+              {<TranslatedText ui text={postsMessage} />}
             </div>
           ) : posts.length === 0 ? (
-            <div className="profile-post-status">
-              Người dùng chưa có bài viết nào.
-            </div>
+            <div className="profile-post-status">{ui("Người dùng chưa có bài viết nào.")}            </div>
           ) : (
             <div className="public-profile-post-list">
               {posts.map((post) => (
                 <article
-                  className="public-profile-post-card"
+                  className={`public-profile-post-card${post.postType === "companion_trip" ? " companion-post" : ""}`}
                   key={post._id}
                 >
                   <div className="profile-post-header">
@@ -621,133 +610,41 @@ function PublicProfilePage() {
                       <p>
                         {new Date(
                           post.createdAt
-                        ).toLocaleString("vi-VN")}
+                        ).toLocaleString(language === "vi" ? "vi-VN" : "en-US", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
 
-                        {post.location && (
-                          <> {" · "}📍 {post.location}</>
+                        {post.postType !== "companion_trip" && post.location && (
+                          <> {" · "}<CommunityIcon name="pin"/> {<TranslatedText text={post.location} />}</>
                         )}
                       </p>
 
-                      {post.postType ===
-                        "companion_trip" && (
-                        <span className="companion-post-label">
-                          🧭 Đang tìm bạn đồng hành
-                        </span>
-                      )}
+                      
                     </div>
                   </div>
 
                   {post.content && (
                     <p className="profile-post-content">
-                      {post.content}
+                      {<TranslatedText text={post.content} preserve={[post.author.fullName]} />}
                     </p>
                   )}
 
-                  {post.imageUrls?.length > 0 && (
-                    <div
-                      className={
-                        post.imageUrls.length === 1
-                          ? "profile-post-images one"
-                          : "profile-post-images many"
-                      }
-                    >
-                      {post.imageUrls.map(
-                        (imageUrl, index) => (
-                          <img
-                            key={`${post._id}-${index}`}
-                            src={imageUrl}
-                            alt={`Ảnh bài viết ${index + 1}`}
-                          />
-                        )
-                      )}
-                    </div>
-                  )}
+                  <PostPhotoGallery onEditPost={currentUser?._id === post.author._id && post.postType !== 'companion_trip' ? ()=>setEditingPost(post):undefined} onDeletePost={currentUser?._id === post.author._id && post.postType !== 'companion_trip' ? ()=>{void handleDeleteOwnPost(post._id);}:undefined} onManageTrip={currentUser?._id === post.author._id && post.postType === 'companion_trip' && post.trip ? ()=>navigate(`/trips/${post.trip?._id}`):undefined} createdAt={post.createdAt} postId={post._id} authorAvatar={post.author?.avatarUrl} content={post.content} renderComments={(photoId,onCount)=>currentUser?._id ? <CommentSection key={photoId} photoId={photoId} inputId={`photo-comment-${photoId}`} postId={post._id} currentUserId={currentUser._id} currentUserName={currentUser.fullName || ''} currentUserAvatar={currentUser.avatarUrl} onCommentsCountChange={onCount}/> : null} images={post.imageUrls ?? []} authorName={post.author?.fullName ?? ""} likes={post.likes?.length ?? 0} comments={post.commentsCount ?? 0} shares={post.sharesCount ?? 0} liked={hasLikedPost(post)} liking={likingPostId===post._id} onLike={()=>handleToggleLikePost(post._id)} onComment={()=>setSelectedPost(post)} onShare={()=>handleSharePost(post)} />
 
-                  {post.postType ===
+{post.postType ===
                     "companion_trip" &&
                     post.trip && (
-                    <section className="companion-trip-summary">
-                      <div className="companion-trip-heading">
-                        <div>
-                          <span className="companion-trip-eyebrow">
-                            CHUYẾN ĐI ĐANG TUYỂN THÀNH VIÊN
-                          </span>
-
-                          <h3>{post.trip.title}</h3>
-                        </div>
-
-                        <span
-                          className="companion-trip-capacity"
-                          style={{
-                            width: "fit-content",
-                            minWidth: "max-content",
-                            maxWidth: "max-content",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flex: "0 0 auto",
-                            padding: "9px 16px",
-                            margin: 0,
-                            color: "#955400",
-                            background: "#ffedb5",
-                            borderRadius: "999px",
-                            fontSize: "17px",
-                            fontWeight: 800,
-                            lineHeight: 1.15,
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {Math.min(
-                            post.trip.members.length + 1,
-                            post.trip.maxMembers
-                          )}
-                          /{post.trip.maxMembers} người
-                        </span>
-                      </div>
-
-                      <div className="companion-trip-information">
-                        <span>
-                          📍 {post.trip.destination}
-                        </span>
-
-                        <span>
-                          📅 {formatTripDate(
-                            post.trip.startDate
-                          )}{" "}
-                          - {formatTripDate(
-                            post.trip.endDate
-                          )}
-                        </span>
-
-                        <span>
-                          💰 {formatTripBudget(
-                            post.trip.budget
-                          )}
-                        </span>
-                      </div>
-
-                      <button
-                        className="view-companion-trip-button"
-                        type="button"
-                        onClick={() =>
-                          navigate(`/trips/${post.trip?._id}`)
-                        }
-                      >
-                        Xem chi tiết
-                      </button>
-                    </section>
+                    <CompanionTripSummary trip={post.trip}/>
                   )}
 
                 <div className="feed-post-actions compact-actions">
   {/* Thích */}
-  <button
+  <button title={hasLikedPost(post) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")} aria-label={hasLikedPost(post) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")}
     className={
       hasLikedPost(post)
         ? "compact-action liked"
         : "compact-action"
     }
     type="button"
-    aria-label="Thích bài viết"
+   
     aria-pressed={hasLikedPost(post)}
     disabled={likingPostId === post._id}
     onClick={() =>
@@ -758,11 +655,9 @@ function PublicProfilePage() {
       <span>...</span>
     ) : (
       <>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 10v11H3V10h4Zm4.3 11H9V10.2l3.8-7.1c.4-.8 1.4-1.2 2.2-.8.7.3 1.1 1.1.9 1.8L15 8h4.3c1.5 0 2.6 1.4 2.2 2.8l-2.1 7.5c-.4 1.6-1.9 2.7-3.5 2.7h-4.6Z" />
-        </svg>
+        <CommunityIcon name="heart" active={hasLikedPost(post)}/>
 
-        <span>{post.likes?.length ?? 0}</span>
+        <span>{language === "vi" ? "Yêu thích" : "Love"}</span><span>{post.likes?.length ?? 0}</span>
       </>
     )}
   </button>
@@ -771,7 +666,7 @@ function PublicProfilePage() {
   <button
     className="compact-action"
     type="button"
-    title="Xem bình luận"
+    title={ui("Xem bình luận")}
     onClick={() => setSelectedPost(post)}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -785,7 +680,7 @@ function PublicProfilePage() {
   <button
     className="compact-action"
     type="button"
-    title="Chia sẻ"
+    title={ui("Chia sẻ")}
     onClick={() => setSelectedPost(post)}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -800,9 +695,10 @@ function PublicProfilePage() {
               ))}
             </div>
           )}
-        </section>
+        </section>}
         </div>
-      </main>
+      </section>
+      </PublicProfileCommunityShell>
 
       {connectionType && (
         <div
@@ -817,33 +713,26 @@ function PublicProfilePage() {
           >
             <header className="connections-header">
               <h2>
-                {connectionType === "followers"
-                  ? "Người theo dõi"
-                  : "Đang theo dõi"}
+                {connectionType === "friends" ? ui("B\u1ea1n b\u00e8") : connectionType === "followers"
+                  ? ui("Người theo dõi")
+                  : ui("Đang theo dõi")}
               </h2>
-
               <button
                 type="button"
-                aria-label="Đóng"
+                aria-label={ui("Đóng")}
                 onClick={handleCloseConnections}
-              >
-                ×
-              </button>
+              >{ui("×")}              </button>
             </header>
 
             <div className="connections-list">
               {isLoadingConnections ? (
-                <p className="connections-status">
-                  Đang tải danh sách...
-                </p>
+                <p className="connections-status">{ui("Đang tải danh sách...")}                </p>
               ) : connectionsMessage ? (
                 <p className="connections-status error">
-                  {connectionsMessage}
+                  {<TranslatedText ui text={connectionsMessage} />}
                 </p>
               ) : connections.length === 0 ? (
-                <p className="connections-status">
-                  Chưa có tài khoản nào.
-                </p>
+                <p className="connections-status">{ui("Chưa có tài khoản nào.")}                </p>
               ) : (
                 connections.map((connection) => (
                   <Link
@@ -869,10 +758,10 @@ function PublicProfilePage() {
                       <strong>{connection.fullName}</strong>
 
                       <p>
-                        {connection.bio ||
+                        {<TranslatedText ui text={connection.bio ||
                           (connection.hometown
                             ? `Đến từ ${connection.hometown}`
-                            : "Thành viên Travel Community")}
+                            : "Thành viên Travel Community")} />}
                       </p>
                     </div>
                   </Link>
@@ -883,6 +772,8 @@ function PublicProfilePage() {
         </div>
       )}
 
+      {shareTarget && <PostShareMenu postId={shareTarget._id}
+        onShared={(count) => setPosts(current => current.map(post => post._id === shareTarget._id ? { ...post, sharesCount: count } : post))} onClose={() => setShareTarget(null)} />}
       {currentSelectedPost && currentUser?._id && (
         <PostDetailModal
           post={currentSelectedPost}
@@ -904,9 +795,13 @@ function PublicProfilePage() {
             handleCommentsCountChange
           }
           onSharePost={handleSharePost}
+          onEditPost={post=>{setSelectedPost(null);setEditingPost(post);}}
+          onDeletePost={id=>{setSelectedPost(null);void handleDeleteOwnPost(id);}}
+          onManageTrip={post=>{setSelectedPost(null);navigate(`/trips/${post.trip?._id}`);}}
         />
       )}
 
+      {editingPost&&<EditPostModal post={editingPost} onClose={()=>setEditingPost(null)} onPostUpdated={updated=>setPosts(items=>items.map(p=>p._id===updated._id?{...p,...updated}:p))}/>}
       {isCreatePostOpen && (
         <CreatePostModal
           onClose={() => setIsCreatePostOpen(false)}

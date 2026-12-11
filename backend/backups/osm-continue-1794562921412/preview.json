@@ -1,0 +1,242 @@
+[
+  {
+    "id": "osm-node-106093998",
+    "name": "Pezzi Coffee & Grills",
+    "oldAddress": "10 Ngõ 9 Phố Liễu Giai",
+    "newAddress": "10 Ngõ 9 Phố Liễu Giai, Phường Ngọc Hà, Thành phố Hà Nội, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hà Nội"
+  },
+  {
+    "id": "osm-node-1164597191",
+    "name": "Thác Datanla",
+    "oldAddress": "11.901238, 108.448976",
+    "newAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Lâm Đồng"
+  },
+  {
+    "id": "osm-node-2487497939",
+    "name": "Nhà Ngỉ Nam Hương 879 Thiên Lôi",
+    "oldAddress": "20.829913, 106.690346",
+    "newAddress": "Phường Lê Chân, Thành phố Hải Phòng, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hải Phòng"
+  },
+  {
+    "id": "osm-node-4040096161",
+    "name": "Cami",
+    "oldAddress": "Trần Hưng Đạo",
+    "newAddress": "Trần Hưng Đạo, Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh An Giang"
+  },
+  {
+    "id": "osm-node-4353673000",
+    "name": "Châu Long hotel",
+    "oldAddress": "22.332786, 103.842018",
+    "newAddress": "Phường Sa Pa, Tỉnh Lào Cai, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Lào Cai"
+  },
+  {
+    "id": "osm-node-4601970793",
+    "name": "Khách Sạn Hương Giang",
+    "oldAddress": "Hùng Vương",
+    "newAddress": "Hùng Vương, Phường Vân Phú, Tỉnh Phú Thọ, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Phú Thọ"
+  },
+  {
+    "id": "osm-node-4810074529",
+    "name": "food stall z COM hen bun hen",
+    "oldAddress": "16.475832, 107.581477",
+    "newAddress": "Phường Phú Xuân, Thành phố Huế, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Huế"
+  },
+  {
+    "id": "osm-node-5153761923",
+    "name": "Phùng Hung",
+    "oldAddress": "15.877040, 108.326323",
+    "newAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Đà Nẵng"
+  },
+  {
+    "id": "osm-node-5358515323",
+    "name": "Chua Dau Long",
+    "oldAddress": "20.259850, 105.966436",
+    "newAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Ninh Bình"
+  },
+  {
+    "id": "osm-node-5582994701",
+    "name": "Hoa Thu Homestay",
+    "oldAddress": "Con Cuông, Nghệ An",
+    "newAddress": "Xã Con Cuông, Tỉnh Nghệ An, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Nghệ An"
+  },
+  {
+    "id": "osm-node-6057950186",
+    "name": "Duong Thuong revolutionary base",
+    "oldAddress": "22.979511, 105.185435",
+    "newAddress": "Xã Đường Thượng, Tỉnh Tuyên Quang, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Tuyên Quang"
+  },
+  {
+    "id": "osm-node-6426193209",
+    "name": "Nha Nghi Thui Mai",
+    "oldAddress": "22.346585, 105.140959",
+    "newAddress": "Xã Minh Quang, Tỉnh Tuyên Quang, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Tuyên Quang"
+  },
+  {
+    "id": "osm-node-6718506994",
+    "name": "Bahn Mi",
+    "oldAddress": "16.464774, 107.590504",
+    "newAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Huế"
+  },
+  {
+    "id": "osm-node-7099261004",
+    "name": "18 Tầng",
+    "oldAddress": "10.596765, 107.054699",
+    "newAddress": "Phường Phú Mỹ, Thành phố Hồ Chí Minh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "id": "osm-node-7418418085",
+    "name": "Bánh Canh Ghẹ Tuyết Thu",
+    "oldAddress": "10.796650, 106.654595",
+    "newAddress": "Phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "id": "osm-node-9585983488",
+    "name": "Nhà Hàng Nướng BBQ",
+    "oldAddress": "10.804280, 106.737860",
+    "newAddress": "Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "id": "osm-node-10610613305",
+    "name": "Ban beo quan",
+    "oldAddress": "13.082870, 109.299960",
+    "newAddress": "Phường Tuy Hoà, Tỉnh Đắk Lắk, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Đắk Lắk"
+  },
+  {
+    "id": "osm-node-11383252453",
+    "name": "Amelie Apartments",
+    "oldAddress": "12.297962, 109.215365",
+    "newAddress": "Phường Bắc Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Khánh Hoà"
+  },
+  {
+    "id": "osm-node-11714852373",
+    "name": "white hotel",
+    "oldAddress": "21.858672, 106.753777",
+    "newAddress": "Phường Tam Thanh, Tỉnh Lạng Sơn, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Lạng Sơn"
+  },
+  {
+    "id": "osm-node-12092826929",
+    "name": "Giang Restaurant",
+    "oldAddress": "10A Phố Khúc Hạo, Hà Nội, Thành phố Hà Nội",
+    "newAddress": "10A Phố Khúc Hạo, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hà Nội"
+  },
+  {
+    "id": "osm-node-12497402096",
+    "name": "The22 Coffee",
+    "oldAddress": "22 Hoa Cau, Ho Chi Minh City",
+    "newAddress": "22 Hoa Cau, Ho Chi Minh City, Phường Cầu Kiệu, Thành phố Hồ Chí Minh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "id": "osm-node-12833350535",
+    "name": "Hải Sản Ốc 68",
+    "oldAddress": "16.051627, 108.246335",
+    "newAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Đà Nẵng"
+  },
+  {
+    "id": "osm-node-13249111447",
+    "name": "Núi Phia Toọc",
+    "oldAddress": "21.862468, 106.524906",
+    "newAddress": "Xã Văn Quan, Tỉnh Lạng Sơn, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Lạng Sơn"
+  },
+  {
+    "id": "osm-node-13529296428",
+    "name": "Cơm tấm Khương cs2",
+    "oldAddress": "10.837768, 106.636551",
+    "newAddress": "Phường An Hội Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hồ Chí Minh"
+  },
+  {
+    "id": "osm-node-13893381501",
+    "name": "Làng Vũ Đại",
+    "oldAddress": "11.941561, 108.465457",
+    "newAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Lâm Đồng"
+  },
+  {
+    "id": "osm-node-14280273933",
+    "name": "The Tones Coffee",
+    "oldAddress": "10.707689, 105.124445",
+    "newAddress": "Phường Châu Đốc, Tỉnh An Giang, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh An Giang"
+  },
+  {
+    "id": "osm-way-421774218",
+    "name": "Phong Nha River House",
+    "oldAddress": "17.594328, 106.285070",
+    "newAddress": "Xã Phong Nha, Tỉnh Quảng Trị, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Tỉnh Quảng Trị"
+  },
+  {
+    "id": "osm-way-704153616",
+    "name": "Bắc Bộ Phủ",
+    "oldAddress": "12 Phố Ngô Quyền",
+    "newAddress": "12 Phố Ngô Quyền, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Hà Nội"
+  },
+  {
+    "id": "osm-way-1117984265",
+    "name": "Nhà nghỉ Phú Thái",
+    "oldAddress": "508/22, Đường Đồng Khởi",
+    "newAddress": "508/22, Đường Đồng Khởi, Phường Tam Hiệp, Thành phố Đồng Nai, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Đồng Nai"
+  },
+  {
+    "id": "osm-way-1395755634",
+    "name": "Công viên Tiên Phong",
+    "oldAddress": "Bắc Ninh, Bac Ninh",
+    "newAddress": "Phường Vũ Ninh, Thành phố Bắc Ninh, Việt Nam",
+    "oldProvince": "",
+    "newProvince": "Thành phố Bắc Ninh"
+  }
+]

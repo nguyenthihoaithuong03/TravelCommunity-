@@ -91,6 +91,7 @@ const findOwnedTrip = async (
     _id: tripId,
     owner: userId,
     isActive: true,
+    status: { $in: ["planning", "ongoing"] },
   }).select("owner startDate endDate");
 };
 

@@ -18,11 +18,14 @@ export interface ITrip extends Document {
   owner: Types.ObjectId;
   title: string;
   destination: string;
+  destinationPlace?: {id:string;name:string;address:string;province:string;latitude:number;longitude:number;lat:number;lon:number};
   description: string;
   startDate: Date;
   endDate: Date;
   budget: number;
+  aiGroupSize?: number;
   coverImageUrl: string;
+  imageUrls: string[];
   members: Types.ObjectId[];
   status: TripStatus;
 
@@ -66,6 +69,7 @@ const tripSchema = new Schema<ITrip>(
       ],
     },
 
+    destinationPlace: { type: new Schema({ id:String, name:String, address:String, province:String, latitude:Number, longitude:Number, lat:Number, lon:Number }, { _id:false }), required:false },
     destination: {
       type: String,
       required: [
@@ -107,6 +111,7 @@ const tripSchema = new Schema<ITrip>(
       ],
     },
 
+    aiGroupSize: { type: Number, min: 1, max: 100 },
     budget: {
       type: Number,
       min: [
@@ -116,6 +121,7 @@ const tripSchema = new Schema<ITrip>(
       default: 0,
     },
 
+    imageUrls: { type: [String], default: [], validate: { validator: (urls: string[]) => urls.length <= 5, message: "Maximum 5 trip images" } },
     coverImageUrl: {
       type: String,
       default: "",

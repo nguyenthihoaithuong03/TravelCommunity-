@@ -1,6 +1,17 @@
+import {tripPhase} from "../../../shared/tripRegistration.mts";
+import PerPerson from "../components/PerPerson";
+import { useTripUpdates } from "../hooks/useTripUpdates";
+import { TranslatedImage } from "../components/TranslatedText";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import type { ReactNode } from "react";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunitySidebar from "../components/layout/CommunitySidebar";
+import CommunityIcon from "../components/layout/CommunityIcon";
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -25,7 +36,7 @@ interface CompanionMember {
 
 interface CompanionTrip {
   _id: string;
-  owner: CompanionOwner;
+  owner: CompanionOwner | null;
   title: string;
   destination: string;
   description: string;
@@ -51,6 +62,9 @@ interface CompanionTripsResponse {
 }
 
 type JoinRequestStatus =
+  | "unknown"
+  | "accepted"
+  | "rejected"
   | "none"
   | "pending"
   | "owner"
@@ -62,8 +76,59 @@ interface JoinRequestStatusResponse {
   invitationId: string | null;
 }
 
+// Presentation only: reuse the signed-in account snapshot without new requests.
+function CompanionsCommunityShell({ children }: { children: ReactNode }) {
+  const { ui } = useSiteLanguage();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  let account: { id?: string; _id?: string; fullName?: string; avatarUrl?: string } = {};
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem("user") || "null");
+    if (stored && typeof stored === "object") account = stored;
+  } catch {
+    // Missing display data does not change authentication.
+  }
+  const currentUserId = typeof account._id === "string" ? account._id
+    : typeof account.id === "string" ? account.id : undefined;
+  const fullName = typeof account.fullName === "string" ? account.fullName : "";
+  const avatarUrl = typeof account.avatarUrl === "string" ? account.avatarUrl : "";
+  return (
+    <CommunityLayout currentUserId={currentUserId}
+      header={{
+        fullName,
+        avatar: avatarUrl ? <img src={avatarUrl} alt={fullName} /> : (fullName.charAt(0).toUpperCase() || "U"),
+        pendingInvitationCount: 0,
+        unreadNotificationCount: 0,
+        isSideMenuOpen: isMenuOpen,
+        onOpenMenu: () => setIsMenuOpen(true),
+      }}
+      beforeContent={isMenuOpen && (
+        <div className="community-menu-overlay" onClick={() => setIsMenuOpen(false)}
+          onKeyDown={(event) => { if (event.key === "Escape") setIsMenuOpen(false); }}>
+          <section className="community-menu-panel" role="dialog" aria-modal="true"
+            aria-label={ui("Menu")} onClick={(event) => event.stopPropagation()}>
+            <div className="community-menu-heading">
+              <strong>Travel Community</strong>
+              <button type="button" autoFocus aria-label={ui("Đóng menu")} onClick={() => setIsMenuOpen(false)}>{ui("×")}</button>
+            </div>
+            <div onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a")) setIsMenuOpen(false);
+            }}>
+              <CommunitySidebar currentUserId={currentUserId} />
+            </div>
+          </section>
+        </div>
+      )}>
+      {children}
+    </CommunityLayout>
+  );
+}
+
 function CompanionsPage() {
+  const tripRevision = useTripUpdates();
+  const { ui } = useSiteLanguage();
   const navigate = useNavigate();
+  const { language } = useSiteLanguage();
+  const pendingActions = useRef(new Set<string>());
 
   const [trips, setTrips] = useState<
     CompanionTrip[]
@@ -87,6 +152,7 @@ function CompanionsPage() {
     useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
     const getCompanionTrips = async () => {
       try {
         setIsLoading(true);
@@ -96,7 +162,8 @@ function CompanionsPage() {
           await axiosClient.get<CompanionTripsResponse>(
             "/trips/companions"
           );
-        const loadedTrips = response.data.trips;
+        const loadedTrips = response.data.trips.filter(trip => trip.owner?._id);
+        if (!active) return;
 
         setTrips(loadedTrips);
 
@@ -110,18 +177,20 @@ function CompanionsPage() {
 
               return [
                 trip._id,
-                statusResponse.data.requestStatus,
+                statusResponse.data.success ? statusResponse.data.requestStatus : "unknown",
               ] as const;
             } catch {
-              return [trip._id, "none"] as const;
+              return [trip._id, "unknown"] as const;
             }
           })
         );
 
+        if (!active) return;
         setRequestStatuses(
           Object.fromEntries(statusResults)
         );
       } catch (error: any) {
+        if (!active) return;
         setMessage(
           error.response?.data?.message ||
             "Không thể lấy danh sách chuyến đi"
@@ -133,23 +202,27 @@ function CompanionsPage() {
           navigate("/login");
         }
       } finally {
-        setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     };
 
     getCompanionTrips();
-  }, [navigate]);
+    return () => { active = false; };
+  }, [navigate, tripRevision]);
 
+  const [recruitmentNow,setRecruitmentNow]=useState(Date.now);
+  useEffect(()=>{const timer=window.setInterval(()=>setRecruitmentNow(Date.now()),15000);return()=>window.clearInterval(timer);},[]);
   const filteredTrips = useMemo(() => {
+    const openTrips=trips.filter(trip=>tripPhase(trip,recruitmentNow)==="recruiting");
     const keyword = searchText
       .trim()
       .toLocaleLowerCase("vi");
 
     if (!keyword) {
-      return trips;
+      return openTrips;
     }
 
-    return trips.filter((trip) => {
+    return openTrips.filter((trip) => {
       return (
         trip.title
           .toLocaleLowerCase("vi")
@@ -162,7 +235,7 @@ function CompanionsPage() {
           .includes(keyword)
       );
     });
-  }, [searchText, trips]);
+  }, [searchText, trips,recruitmentNow]);
 
   const formatDate = (value: string) => {
     return new Date(value).toLocaleDateString(
@@ -190,6 +263,9 @@ function CompanionsPage() {
   const handleSendJoinRequest = async (
     tripId: string
   ) => {
+    if (!["none", "rejected"].includes(requestStatuses[tripId] ?? "unknown")) return;
+    if (pendingActions.current.has(tripId)) return;
+    pendingActions.current.add(tripId);
     try {
       setProcessingTripId(tripId);
       setMessage("");
@@ -216,13 +292,16 @@ function CompanionsPage() {
           "Không thể gửi yêu cầu tham gia"
       );
     } finally {
-      setProcessingTripId(null);
+      pendingActions.current.delete(tripId);
+      setProcessingTripId(current => current === tripId ? null : current);
     }
   };
 
   const handleCancelJoinRequest = async (
     tripId: string
   ) => {
+    if (pendingActions.current.has(tripId)) return;
+    pendingActions.current.add(tripId);
     try {
       setProcessingTripId(tripId);
       setMessage("");
@@ -233,7 +312,7 @@ function CompanionsPage() {
 
       setRequestStatuses((currentStatuses) => ({
         ...currentStatuses,
-        [tripId]: "none",
+        [tripId]: "rejected",
       }));
 
       setMessage("Đã hủy yêu cầu tham gia");
@@ -243,91 +322,58 @@ function CompanionsPage() {
           "Không thể hủy yêu cầu tham gia"
       );
     } finally {
-      setProcessingTripId(null);
+      pendingActions.current.delete(tripId);
+      setProcessingTripId(current => current === tripId ? null : current);
     }
   };
 
   return (
     <div className="companions-page">
-      <header className="companions-header">
-        <Link
-          className="companions-brand"
-          to="/home"
-        >
-          Travel Community
-        </Link>
-
-        <button
-          type="button"
-          onClick={() => navigate("/home")}
-        >
-          Trang chủ
-        </button>
-      </header>
-
-      <main className="companions-container">
+      <CompanionsCommunityShell>
+      <section className="companions-container">
         <section className="companions-hero">
           <div>
-            <span className="companions-eyebrow">
-              KẾT NỐI CỘNG ĐỒNG
-            </span>
+            <span className="companions-eyebrow">{ui("KẾT NỐI CỘNG ĐỒNG")}            </span>
 
-            <h1>Tìm bạn đồng hành</h1>
-
-            <p>
-              Khám phá các chuyến đi công khai và
-              tìm những người có cùng sở thích du
-              lịch với bạn.
-            </p>
+            <h1>{ui("Tìm bạn đồng hành")}</h1>
           </div>
 
-          <div className="companions-hero-icon">
-            🧭
-          </div>
+
         </section>
 
         <section className="companions-toolbar">
           <div>
-            <h2>Chuyến đi đang tuyển thành viên</h2>
+            <h2>{ui("Chuyến đi đang tuyển thành viên")}</h2>
 
-            <p>
-              Có {filteredTrips.length} chuyến đi phù
-              hợp
-            </p>
+            <p>{ui("Có")} {filteredTrips.length} {ui("chuyến đi phù hợp")}            </p>
           </div>
 
           <input
             type="search"
+            aria-label={ui("Tìm chuyến đi đồng hành")}
             value={searchText}
             onChange={(event) =>
               setSearchText(event.target.value)
             }
-            placeholder="Tìm theo địa điểm hoặc tên chuyến đi..."
+            placeholder={ui("Tìm theo địa điểm hoặc tên chuyến đi...")}
           />
         </section>
 
         {message && (
           <div className="companions-message">
-            {message}
+            {<TranslatedText ui text={message} />}
           </div>
         )}
 
         {isLoading ? (
-          <div className="companions-status">
-            Đang tải danh sách chuyến đi...
-          </div>
+          <div className="companions-status">{ui("Đang tải danh sách chuyến đi...")}          </div>
         ) : filteredTrips.length === 0 ? (
           <div className="companions-empty">
-            <span>🗺️</span>
-            <h2>Chưa có chuyến đi phù hợp</h2>
-            <p>
-              Hãy thử tìm bằng từ khóa khác hoặc tạo
-              một chuyến đi công khai.
-            </p>
+            <span><CommunityIcon name="map" /></span>
+            <h2>{ui("Chưa có chuyến đi phù hợp")}</h2>
+            <p>{ui("Hãy thử tìm bằng từ khóa khác hoặc tạo một chuyến đi công khai.")}            </p>
 
-            <Link to="/trips">
-              Tạo chuyến đi
-            </Link>
+            <Link to="/trips">{ui("Tạo chuyến đi")}            </Link>
           </div>
         ) : (
           <section className="companions-list">
@@ -338,49 +384,47 @@ function CompanionsPage() {
               >
                 <div className="companion-trip-cover">
                   {trip.coverImageUrl ? (
-                    <img
+                    <TranslatedImage
                       src={trip.coverImageUrl}
                       alt={trip.title}
                     />
                   ) : (
-                    <span>🗺️</span>
+                    <span><CommunityIcon name="map" /></span>
                   )}
 
-                  <span className="companion-trip-status">
-                    Đang tìm bạn đồng hành
-                  </span>
+                  <span className="companion-trip-status">{ui("Đang tìm bạn đồng hành")}                  </span>
                 </div>
 
                 <div className="companion-trip-content">
                   <div className="companion-owner">
                     <div className="companion-owner-avatar">
-                      {trip.owner.avatarUrl ? (
+                      {trip.owner?.avatarUrl ? (
                         <img
-                          src={trip.owner.avatarUrl}
-                          alt={trip.owner.fullName}
+                          src={trip.owner?.avatarUrl}
+                          alt={trip.owner?.fullName ?? ""}
                         />
                       ) : (
                         getFirstLetter(
-                          trip.owner.fullName
+                          trip.owner?.fullName ?? ""
                         )
                       )}
                     </div>
 
                     <div>
                       <strong>
-                        {trip.owner.fullName}
+                        {trip.owner?.fullName ?? ""}
                       </strong>
-                      <span>Người tổ chức</span>
+                      <span>{ui("Người tổ chức")}</span>
                     </div>
                   </div>
 
                   <div className="companion-trip-heading">
                     <div>
                       <span>
-                        📍 {trip.destination}
+                        <CommunityIcon name="pin" /> {<TranslatedText text={trip.destination} />}
                       </span>
 
-                      <h2>{trip.title}</h2>
+                      <h2>{<TranslatedText text={trip.title} />}</h2>
                     </div>
 
                     <span className="companion-capacity">
@@ -388,38 +432,33 @@ function CompanionsPage() {
                         trip.members.length + 1,
                         trip.maxMembers
                       )}
-                      /{trip.maxMembers} người
-                    </span>
+                      /{trip.maxMembers} {ui("người")}                    </span>
                   </div>
 
                   {trip.description && (
                     <p className="companion-description">
-                      {trip.description}
+                      {<TranslatedText text={trip.description} />}
                     </p>
                   )}
 
                   <div className="companion-trip-information">
                     <span>
-                      📅 {formatDate(trip.startDate)}
+                      <CommunityIcon name="calendar"/> {formatDate(trip.startDate)}
                       {" – "}
                       {formatDate(trip.endDate)}
                     </span>
 
                     <span>
-                      💰 {formatMoney(trip.budget)} đ
-                    </span>
+                      <CommunityIcon name="wallet"/> {formatMoney(trip.budget)} {ui("đ")}{trip.budget>0&&<PerPerson/>}                    </span>
                   </div>
 
                   <div className="companion-trip-actions">
                     <Link
                       className="companion-detail-link"
                       to={`/trips/${trip._id}`}
-                    >
-                      Xem chi tiết chuyến đi
-                    </Link>
+                    >{ui("Xem chi tiết chuyến đi")}                    </Link>
 
-                    {requestStatuses[trip._id] ===
-                      "none" && (
+                    {(requestStatuses[trip._id] === "none" || requestStatuses[trip._id] === "rejected") && (
                       <button
                         className="send-join-request-button"
                         type="button"
@@ -433,8 +472,8 @@ function CompanionsPage() {
                         }
                       >
                         {processingTripId === trip._id
-                          ? "Đang gửi..."
-                          : "Yêu cầu tham gia"}
+                          ? ui("Đang gửi...")
+                          : ui("Yêu cầu tham gia")}
                       </button>
                     )}
 
@@ -453,16 +492,23 @@ function CompanionsPage() {
                         }
                       >
                         {processingTripId === trip._id
-                          ? "Đang hủy..."
-                          : "Hủy yêu cầu"}
+                          ? ui("Đang hủy...")
+                          : ui("Hủy yêu cầu")}
                       </button>
                     )}
 
+                    {requestStatuses[trip._id] === "unknown" && <span className="join-request-label" role="status">
+                      {language === "vi" ? "Kh\u00f4ng th\u1ec3 t\u1ea3i tr\u1ea1ng th\u00e1i y\u00eau c\u1ea7u" : "Unable to load request status"}
+                    </span>}
+                    {requestStatuses[trip._id] === "accepted" && <span className="join-request-label">
+                      {language === "vi" ? "Y\u00eau c\u1ea7u \u0111\u00e3 \u0111\u01b0\u1ee3c ch\u1ea5p nh\u1eadn" : "Request accepted"}
+                    </span>}
+                    {requestStatuses[trip._id] === "rejected" && <span className="join-request-label">
+                      {language === "vi" ? "Y\u00eau c\u1ea7u \u0111\u00e3 b\u1ecb t\u1eeb ch\u1ed1i/h\u1ee7y" : "Request rejected/cancelled"}
+                    </span>}
                     {requestStatuses[trip._id] ===
                       "member" && (
-                      <span className="join-request-label member">
-                        ✓ Bạn đã tham gia
-                      </span>
+                      <span className="join-request-label member">{ui("✓ Bạn đã tham gia")}                      </span>
                     )}
                   </div>
                 </div>
@@ -470,7 +516,8 @@ function CompanionsPage() {
             ))}
           </section>
         )}
-      </main>
+      </section>
+      </CompanionsCommunityShell>
     </div>
   );
 }

@@ -34,3 +34,13 @@ const uploadImage = multer({
 });
 
 export default uploadImage;
+// Chat uses the same memory storage, with a separate whitelist and size policy.
+export const uploadChatMedia = multer({
+  storage,
+  limits: { fileSize: 25 * 1024 * 1024, files: 1, fields: 3 },
+  fileFilter: (_req, file, callback) => {
+    const allowed = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm"];
+    if (!allowed.includes(file.mimetype)) return callback(new Error("Unsupported chat file type"));
+    callback(null, true);
+  },
+});

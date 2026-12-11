@@ -1,6 +1,9 @@
+import { postPhotos } from "../controllers/postPhotoController.js";
 import { Router } from "express";
 
 import {
+  getPostById,
+  getSharedPostPreview,
   createPost,
   deletePost,
   getPosts,
@@ -50,4 +53,10 @@ router.patch(
   protect,
   sharePost
 );
+router.get("/:postId/shared-preview", protect, getSharedPostPreview);
+
+router.get("/:postId/photos", protect, postPhotos);
+router.put("/:postId/photos/:photoId/like", protect, postPhotos);
+router.get("/:postId", protect, getPostById);
+
 export default router;

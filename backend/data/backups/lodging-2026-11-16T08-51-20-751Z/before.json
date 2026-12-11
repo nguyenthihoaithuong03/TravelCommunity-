@@ -1,0 +1,2912 @@
+{
+  "database": "test",
+  "createdAt": "2026-11-16T08:51:20.752Z",
+  "records": [
+    {
+      "_id": "osm-node-10753465495",
+      "address": "Đại lộ Phạm Hộ Pháp, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.2991119,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1326541,
+          11.2991119
+        ]
+      },
+      "longitude": 106.1326541,
+      "name": "Nhà Khách Đạo Cao Đài",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10753465495",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "nha khach dao cao dai",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12100266844",
+      "address": "PG2-12A, Đường 30 Tháng 4, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3200939,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1009963,
+          11.3200939
+        ]
+      },
+      "longitude": 106.1009963,
+      "name": "Indochina Hotel - Tây Ninh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12100266844",
+      "updatedAt": "2026-11-12T06:28:28.910Z",
+      "normalizedName": "indochina hotel - tay ninh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12363453301",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3197093,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1008767,
+          11.3197093
+        ]
+      },
+      "longitude": 106.1008767,
+      "name": "Arina Hotel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12363453301",
+      "updatedAt": "2026-11-12T06:28:31.164Z",
+      "normalizedName": "arina hotel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12785993785",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3018477,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1139232,
+          11.3018477
+        ]
+      },
+      "longitude": 106.1139232,
+      "name": "The Sun Hotel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12785993785",
+      "updatedAt": "2026-11-12T06:28:33.934Z",
+      "normalizedName": "the sun hotel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-13394314213",
+      "address": "Căn C5 Khu Thương Mại Mai Anh, Trường Chinh, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3218042,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1092003,
+          11.3218042
+        ]
+      },
+      "longitude": 106.1092003,
+      "name": "HOTEL Cây Thị - Khách Sạn Tây Ninh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/13394314213",
+      "updatedAt": "2026-11-12T06:28:38.349Z",
+      "normalizedName": "hotel cay thi - khach san tay ninh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437179791",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3188439,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0884641,
+          11.3188439
+        ]
+      },
+      "longitude": 106.0884641,
+      "name": "Nguyen gia guesthouse",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437179791",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "nguyen gia guesthouse",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437215189",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3150857,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0976265,
+          11.3150857
+        ]
+      },
+      "longitude": 106.0976265,
+      "name": "Nha Nghi Quyen Motel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437215189",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "nha nghi quyen motel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437215190",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3152102,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0979955,
+          11.3152102
+        ]
+      },
+      "longitude": 106.0979955,
+      "name": "Viet Phuong Hotel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437215190",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "viet phuong hotel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437215191",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3179106,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0986625,
+          11.3179106
+        ]
+      },
+      "longitude": 106.0986625,
+      "name": "Nhat Quy Hotel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437215191",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "nhat quy hotel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437215192",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3167508,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0812076,
+          11.3167508
+        ]
+      },
+      "longitude": 106.0812076,
+      "name": "Anh Duong Guesthouse",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437215192",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "anh duong guesthouse",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4437215289",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3179965,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.102015,
+          11.3179965
+        ]
+      },
+      "longitude": 106.102015,
+      "name": "Thuy Oanh Motel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4437215289",
+      "updatedAt": "2026-11-12T06:27:50.478Z",
+      "normalizedName": "thuy oanh motel",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4583439989",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.306856,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1311994,
+          11.306856
+        ]
+      },
+      "longitude": 106.1311994,
+      "name": "Nhà Nghỉ Hiểu My",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4583439989",
+      "updatedAt": "2026-11-12T06:27:51.989Z",
+      "normalizedName": "nha nghi hieu my",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6093040186",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3064345,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1068071,
+          11.3064345
+        ]
+      },
+      "longitude": 106.1068071,
+      "name": "Massage Vieetnam",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6093040186",
+      "updatedAt": "2026-11-12T06:28:06.799Z",
+      "normalizedName": "massage vieetnam",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6404659885",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.2661694,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1387466,
+          11.2661694
+        ]
+      },
+      "longitude": 106.1387466,
+      "name": "nhà thảo",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6404659885",
+      "updatedAt": "2026-11-12T06:28:09.405Z",
+      "normalizedName": "nha thao",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440346641",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3045436,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1415433,
+          11.3045436
+        ]
+      },
+      "longitude": 106.1415433,
+      "name": "KS. Thảo Nghi",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440346641",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ks. thao nghi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6575801860",
+      "address": "90 Lê Duẩn, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3193862,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1004961,
+          11.3193862
+        ]
+      },
+      "longitude": 106.1004961,
+      "name": "Vinpearl hotel",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6575801860",
+      "updatedAt": "2026-11-12T06:28:11.015Z",
+      "normalizedName": "vinpearl hotel",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:23.373Z",
+        "longitude": 106.1004961,
+        "latitude": 11.3193862
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-664546727",
+      "address": "2 Lê Văn Tám, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "lodging",
+      "latitude": 11.3130442,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0939088,
+          11.3130442
+        ]
+      },
+      "longitude": 106.0939088,
+      "name": "Nhà khách Hoa Hồng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/664546727",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "nha khach hoa hong",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:36.153Z",
+        "longitude": 106.0939088,
+        "latitude": 11.3130442
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4717149688",
+      "address": "Xã Thạnh Đức, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2094675,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1499236,
+          11.2094675
+        ]
+      },
+      "longitude": 106.1499236,
+      "name": "Qua Com",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4717149688",
+      "updatedAt": "2026-11-12T06:27:52.787Z",
+      "normalizedName": "qua com",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6958985795",
+      "address": "49 NGUYỄN LƯƠNG BẰNG, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2479875,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1957248,
+          11.2479875
+        ]
+      },
+      "longitude": 106.1957248,
+      "name": "VƯỜN CHÔM CHÔM THÁI Vân Dũng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6958985795",
+      "updatedAt": "2026-11-12T06:28:13.527Z",
+      "normalizedName": "vuon chom chom thai van dung",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:24.730Z",
+        "longitude": 106.1957248,
+        "latitude": 11.2479875
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12393259191",
+      "address": "Xã Dương Minh Châu, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3422486,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1885832,
+          11.3422486
+        ]
+      },
+      "longitude": 106.1885832,
+      "name": "NhutNe",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12393259191",
+      "updatedAt": "2026-11-12T06:28:31.164Z",
+      "normalizedName": "nhutne",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6239153123",
+      "address": "Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.363675,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1774869,
+          11.363675
+        ]
+      },
+      "longitude": 106.1774869,
+      "name": "Tượng đài Dũng sĩ Núi Bà Đen",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6239153123",
+      "updatedAt": "2026-11-12T06:28:06.801Z",
+      "normalizedName": "tuong dai dung si nui ba den",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-1162904824",
+      "address": "Khu phố Ninh Phú, Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3828837,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1722873,
+          11.3828837
+        ]
+      },
+      "longitude": 106.1722873,
+      "name": "Khu du lịch Núi Bà Đen",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1162904824",
+      "updatedAt": "2026-11-12T06:28:52.938Z",
+      "normalizedName": "khu du lich nui ba den",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces",
+          "Nominatim cache checked 2026-11-13T07:32:09.614Z"
+        ],
+        "checkedAt": "2026-11-13T07:33:20.074Z",
+        "longitude": 106.1722873,
+        "latitude": 11.3828837
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-666404226",
+      "address": "Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3668042,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1782855,
+          11.3668042
+        ]
+      },
+      "longitude": 106.1782855,
+      "name": "Phòng Xem phim Tư liệu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/666404226",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "phong xem phim tu lieu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-11817767980",
+      "address": "Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.4031686,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1607465,
+          11.4031686
+        ]
+      },
+      "longitude": 106.1607465,
+      "name": "Núi Phụng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11817767980",
+      "updatedAt": "2026-11-12T06:28:28.362Z",
+      "normalizedName": "nui phung",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-666456055",
+      "address": "Xã Dương Minh Châu, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3863671,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.23156,
+          11.3863671
+        ]
+      },
+      "longitude": 106.23156,
+      "name": "Công viên Dương Minh Châu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/666456055",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "cong vien duong minh chau",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-992642704",
+      "address": "Xã Dương Minh Châu, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3806964,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.2244802,
+          11.3806964
+        ]
+      },
+      "longitude": 106.2244802,
+      "name": "Công viên",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/992642704",
+      "updatedAt": "2026-11-12T06:28:52.398Z",
+      "normalizedName": "cong vien",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-666455934",
+      "address": "Xã Cầu Khởi, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3628292,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.2719871,
+          11.3628292
+        ]
+      },
+      "longitude": 106.2719871,
+      "name": "Di tích lịch sử căn cứ dương minh châu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/666455934",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "di tich lich su can cu duong minh chau",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6430972695",
+      "address": "Xã Tân Châu, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.5542214,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1612575,
+          11.5542214
+        ]
+      },
+      "longitude": 106.1612575,
+      "name": "Chiến thắng Junction City",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6430972695",
+      "updatedAt": "2026-11-12T06:28:09.405Z",
+      "normalizedName": "chien thang junction city",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-5140991321",
+      "address": "Xã Thạnh Bình, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.4638169,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0102496,
+          11.4638169
+        ]
+      },
+      "longitude": 106.0102496,
+      "name": "Tháp Chót Mạt",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5140991321",
+      "updatedAt": "2026-11-12T06:27:55.667Z",
+      "normalizedName": "thap chot mat",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-11817767981",
+      "address": "Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3863329,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1535448,
+          11.3863329
+        ]
+      },
+      "longitude": 106.1535448,
+      "name": "Núi Heo",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11817767981",
+      "updatedAt": "2026-11-12T06:28:28.362Z",
+      "normalizedName": "nui heo",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6221020242",
+      "address": "Phường Bình Minh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3368403,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1113831,
+          11.3368403
+        ]
+      },
+      "longitude": 106.1113831,
+      "name": "Đài Liệt sĩ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6221020242",
+      "updatedAt": "2026-11-12T06:28:06.801Z",
+      "normalizedName": "dai liet si",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440645894",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3269486,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1290235,
+          11.3269486
+        ]
+      },
+      "longitude": 106.1290235,
+      "name": "Trà Sữa",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440645894",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "tra sua",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440646504",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3262198,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1300003,
+          11.3262198
+        ]
+      },
+      "longitude": 106.1300003,
+      "name": "Tiệm Bánh Kim Anh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440646504",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "tiem banh kim anh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440647792",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3259561,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1300428,
+          11.3259561
+        ]
+      },
+      "longitude": 106.1300428,
+      "name": "Cà phê Susu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440647792",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe susu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440321012",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3199354,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1307225,
+          11.3199354
+        ]
+      },
+      "longitude": 106.1307225,
+      "name": "Cà phê Thanh Tuyền",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440321012",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe thanh tuyen",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440321217",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3186514,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1308924,
+          11.3186514
+        ]
+      },
+      "longitude": 106.1308924,
+      "name": "Nhà Hàng Sinh Thái Lạc Viên",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440321217",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "nha hang sinh thai lac vien",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440320854",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3180198,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1318905,
+          11.3180198
+        ]
+      },
+      "longitude": 106.1318905,
+      "name": "cafe bida Bảo Giọt Đắng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440320854",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe bida bao giot dang",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440309227",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3133139,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1316569,
+          11.3133139
+        ]
+      },
+      "longitude": 106.1316569,
+      "name": "Quán ăn chay Phúc Tâm",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440309227",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan an chay phuc tam",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440288799",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3151259,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1288971,
+          11.3151259
+        ]
+      },
+      "longitude": 106.1288971,
+      "name": "Cà phê A Phú",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440288799",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe a phu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440291665",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3159319,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1300832,
+          11.3159319
+        ]
+      },
+      "longitude": 106.1300832,
+      "name": "Dao",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440291665",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "dao",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440320279",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3173327,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1310694,
+          11.3173327
+        ]
+      },
+      "longitude": 106.1310694,
+      "name": "Cafe hạt SALINA",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440320279",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe hat salina",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440312533",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3172008,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1284504,
+          11.3172008
+        ]
+      },
+      "longitude": 106.1284504,
+      "name": "Lò bánh mì Nguyễn Trọng Cát",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440312533",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "lo banh mi nguyen trong cat",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440262106",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3141464,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1215738,
+          11.3141464
+        ]
+      },
+      "longitude": 106.1215738,
+      "name": "Cà Phê Thúy-Nga Music Tây-Ninh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440262106",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe thuy-nga music tay-ninh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440264600",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3079846,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1225465,
+          11.3079846
+        ]
+      },
+      "longitude": 106.1225465,
+      "name": "Cà phê Gia Nguyễn",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440264600",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe gia nguyen",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4612170032",
+      "address": "Đường Nguyễn Văn Rốp, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3033695,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1175483,
+          11.3033695
+        ]
+      },
+      "longitude": 106.1175483,
+      "name": "Xiên que phố",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4612170032",
+      "updatedAt": "2026-11-12T06:27:51.990Z",
+      "normalizedName": "xien que pho",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4420035591",
+      "address": "112 Đường Chánh Môn A, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3038448,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1189619,
+          11.3038448
+        ]
+      },
+      "longitude": 106.1189619,
+      "name": "Cafe Hương Thầm",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4420035591",
+      "updatedAt": "2026-11-12T06:27:49.703Z",
+      "normalizedName": "cafe huong tham",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:11.455Z",
+        "longitude": 106.1189619,
+        "latitude": 11.3038448
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440266862",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3075195,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1209964,
+          11.3075195
+        ]
+      },
+      "longitude": 106.1209964,
+      "name": "Cà phê Hội Ngộ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440266862",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe hoi ngo",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440256790",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3082692,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1233605,
+          11.3082692
+        ]
+      },
+      "longitude": 106.1233605,
+      "name": "Tiệm Cà phê Số 27",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440256790",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "tiem ca phe so 27",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12788044189",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3094805,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1257037,
+          11.3094805
+        ]
+      },
+      "longitude": 106.1257037,
+      "name": "168",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12788044189",
+      "updatedAt": "2026-11-12T06:28:33.934Z",
+      "normalizedName": "168",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440268536",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3129751,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1253425,
+          11.3129751
+        ]
+      },
+      "longitude": 106.1253425,
+      "name": "Cà phê Bảo Ngân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440268536",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe bao ngan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440268423",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3126142,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1256539,
+          11.3126142
+        ]
+      },
+      "longitude": 106.1256539,
+      "name": "Cà phê Sinh Đôi",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440268423",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe sinh doi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440264920",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3119826,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1251089,
+          11.3119826
+        ]
+      },
+      "longitude": 106.1251089,
+      "name": "Anh coffee",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440264920",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "anh coffee",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440269536",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3120242,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1256752,
+          11.3120242
+        ]
+      },
+      "longitude": 106.1256752,
+      "name": "Cafe Thanh Trà",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440269536",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe thanh tra",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440337834",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.308513,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1328535,
+          11.308513
+        ]
+      },
+      "longitude": 106.1328535,
+      "name": "Nhà hàng Thu Thảo",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440337834",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "nha hang thu thao",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440338404",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3084707,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1324591,
+          11.3084707
+        ]
+      },
+      "longitude": 106.1324591,
+      "name": "Cafe My Dung",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440338404",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe my dung",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440336235",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3076006,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1323667,
+          11.3076006
+        ]
+      },
+      "longitude": 106.1323667,
+      "name": "Tiệm 3 Tấn",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440336235",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "tiem 3 tan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440335899",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3073045,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1341167,
+          11.3073045
+        ]
+      },
+      "longitude": 106.1341167,
+      "name": "Cafe Domino",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440335899",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe domino",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440336205",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3062773,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1324222,
+          11.3062773
+        ]
+      },
+      "longitude": 106.1324222,
+      "name": "Cà phê Song Thi",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440336205",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe song thi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440336206",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3069963,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1323605,
+          11.3069963
+        ]
+      },
+      "longitude": 106.1323605,
+      "name": "Coffee Cards Carpentry",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440336206",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "coffee cards carpentry",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6237731397",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3039065,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1313259,
+          11.3039065
+        ]
+      },
+      "longitude": 106.1313259,
+      "name": "Cửu Trùng Thiên",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6237731397",
+      "updatedAt": "2026-11-12T06:28:06.801Z",
+      "normalizedName": "cuu trung thien",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-3431148154",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3038902,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1304851,
+          11.3038902
+        ]
+      },
+      "longitude": 106.1304851,
+      "name": "Thái tử Tất Đạt Đa cưỡi ngựa",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3431148154",
+      "updatedAt": "2026-11-12T06:27:45.957Z",
+      "normalizedName": "thai tu tat dat da cuoi ngua",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-5575773758",
+      "address": "Lý Thường Kiệt, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3038911,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1294985,
+          11.3038911
+        ]
+      },
+      "longitude": 106.1294985,
+      "name": "Cửa Chánh Môn",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5575773758",
+      "updatedAt": "2026-11-12T06:28:03.441Z",
+      "normalizedName": "cua chanh mon",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10750215115",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3038962,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1301125,
+          11.3038962
+        ]
+      },
+      "longitude": 106.1301125,
+      "name": "Bửu tháp Đức Hộ Pháp",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10750215115",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "buu thap duc ho phap",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10830817805",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3039036,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1321062,
+          11.3039036
+        ]
+      },
+      "longitude": 106.1321062,
+      "name": "Cây Bồ Đề Giác Ngộ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10830817805",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "cay bo de giac ngo",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10743134758",
+      "address": "843M+H6 Hòa Thành District, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3039347,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1330652,
+          11.3039347
+        ]
+      },
+      "longitude": 106.1330652,
+      "name": "Tòa Thánh Đại Đạo Tam Kỳ Phổ Độ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10743134758",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "toa thanh dai dao tam ky pho do",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-1169561166",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3040329,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1334477,
+          11.3040329
+        ]
+      },
+      "longitude": 106.1334477,
+      "name": "Khu vực của Tòa Thánh Đại Đạo Tam Kỳ Phổ Độ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1169561166",
+      "updatedAt": "2026-11-12T06:28:52.938Z",
+      "normalizedName": "khu vuc cua toa thanh dai dao tam ky pho do",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10718504505",
+      "address": "843M+GJR Hòa Thành District, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3039754,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1340778,
+          11.3039754
+        ]
+      },
+      "longitude": 106.1340778,
+      "name": "Bửu Tháp Đức Giáo Tông - Lê Văn Trung",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10718504505",
+      "updatedAt": "2026-11-12T06:28:21.940Z",
+      "normalizedName": "buu thap duc giao tong - le van trung",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440339827",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3052022,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.136811,
+          11.3052022
+        ]
+      },
+      "longitude": 106.136811,
+      "name": "Quán ăn gia đình Vân Sơn",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440339827",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan an gia dinh van son",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440339484",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3055731,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1364467,
+          11.3055731
+        ]
+      },
+      "longitude": 106.1364467,
+      "name": "Nhà hàng Lan Phương",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440339484",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "nha hang lan phuong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440340858",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3051014,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1384688,
+          11.3051014
+        ]
+      },
+      "longitude": 106.1384688,
+      "name": "Cafe Đồng Xanh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440340858",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe dong xanh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440340396",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3056052,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1379785,
+          11.3056052
+        ]
+      },
+      "longitude": 106.1379785,
+      "name": "Quán ăn Vũng Rau Muống",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440340396",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan an vung rau muong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440363789",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3065215,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.145073,
+          11.3065215
+        ]
+      },
+      "longitude": 106.145073,
+      "name": "Bò Tơ Thanh Thúy",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440363789",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "bo to thanh thuy",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440355768",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3064268,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1429058,
+          11.3064268
+        ]
+      },
+      "longitude": 106.1429058,
+      "name": "Cà phê Thủy Tiên",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440355768",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe thuy tien",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440352048",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3054747,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1429648,
+          11.3054747
+        ]
+      },
+      "longitude": 106.1429648,
+      "name": "Phở Bình Phương",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440352048",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "pho binh phuong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440347694",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3057272,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1426805,
+          11.3057272
+        ]
+      },
+      "longitude": 106.1426805,
+      "name": "Quán ăn Tuyết Nhung",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440347694",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan an tuyet nhung",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440347213",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3052275,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.142128,
+          11.3052275
+        ]
+      },
+      "longitude": 106.142128,
+      "name": "Cà phê Minh Phượng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440347213",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe minh phuong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440358570",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3074052,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1427878,
+          11.3074052
+        ]
+      },
+      "longitude": 106.1427878,
+      "name": "Cafe Phương Trang",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440358570",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe phuong trang",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440356706",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3067214,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.142541,
+          11.3067214
+        ]
+      },
+      "longitude": 106.142541,
+      "name": "F Cafe",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440356706",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "f cafe",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440365651",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3074262,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1440002,
+          11.3074262
+        ]
+      },
+      "longitude": 106.1440002,
+      "name": "Cà phê Đam Mê",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440365651",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe dam me",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440367090",
+      "address": "Phường Ninh Thạnh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3078629,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1450355,
+          11.3078629
+        ]
+      },
+      "longitude": 106.1450355,
+      "name": "Quán Nhậu Ngân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440367090",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan nhau ngan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440629223",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2943584,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1346172,
+          11.2943584
+        ]
+      },
+      "longitude": 106.1346172,
+      "name": "Cà phê Tigon",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440629223",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe tigon",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440628965",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2939677,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1346497,
+          11.2939677
+        ]
+      },
+      "longitude": 106.1346497,
+      "name": "Bánh Bao Chay Thanh Yến",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440628965",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "banh bao chay thanh yen",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440628904",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2942547,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1362027,
+          11.2942547
+        ]
+      },
+      "longitude": 106.1362027,
+      "name": "Quán cà phê Hồ Hà",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440628904",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan ca phe ho ha",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440632639",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2927158,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1366825,
+          11.2927158
+        ]
+      },
+      "longitude": 106.1366825,
+      "name": "Quán cà phê Thế Đăng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440632639",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan ca phe the dang",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440629956",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2926361,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1345928,
+          11.2926361
+        ]
+      },
+      "longitude": 106.1345928,
+      "name": "Quán Vườn Tràm",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440629956",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan vuon tram",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440636172",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2912806,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1364548,
+          11.2912806
+        ]
+      },
+      "longitude": 106.1364548,
+      "name": "Quán số 1",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440636172",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan so 1",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440639171",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2928594,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1378371,
+          11.2928594
+        ]
+      },
+      "longitude": 106.1378371,
+      "name": "Quán cà phê Tuyết Mai",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440639171",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan ca phe tuyet mai",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12501100169",
+      "address": "Phạm Hùng, Phường Hoà Thành, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2744096,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1278154,
+          11.2744096
+        ]
+      },
+      "longitude": 106.1278154,
+      "name": "Nạc Grill Garden",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12501100169",
+      "updatedAt": "2026-11-12T06:28:32.886Z",
+      "normalizedName": "nac grill garden",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440379271",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2828251,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.128273,
+          11.2828251
+        ]
+      },
+      "longitude": 106.128273,
+      "name": "Quán ăn Trinh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440379271",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan an trinh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440378418",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2829447,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1332897,
+          11.2829447
+        ]
+      },
+      "longitude": 106.1332897,
+      "name": "Cà phê Ngọc Thu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440378418",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe ngoc thu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440375844",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2839892,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1316554,
+          11.2839892
+        ]
+      },
+      "longitude": 106.1316554,
+      "name": "Quán cà phê Nhật Quang",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440375844",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan ca phe nhat quang",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440376614",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2847069,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1313464,
+          11.2847069
+        ]
+      },
+      "longitude": 106.1313464,
+      "name": "Cà phê Khang",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440376614",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe khang",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440375819",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.283447,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1310131,
+          11.283447
+        ]
+      },
+      "longitude": 106.1310131,
+      "name": "Lò bánh mì Hồng Đào",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440375819",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "lo banh mi hong dao",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10833873535",
+      "address": "843M+H6 Hòa Thành District, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2830625,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1298125,
+          11.2830625
+        ]
+      },
+      "longitude": 106.1298125,
+      "name": "Long Hoa Thị",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10833873535",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "long hoa thi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-336030481",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2870573,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.129974,
+          11.2870573
+        ]
+      },
+      "longitude": 106.129974,
+      "name": "Công viên Hòa Thành",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/336030481",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "cong vien hoa thanh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-11161307937",
+      "address": "247 Pham Van Dong, Phường Hoà Thành, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2875226,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1231684,
+          11.2875226
+        ]
+      },
+      "longitude": 106.1231684,
+      "name": "Phuoc Tai",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11161307937",
+      "updatedAt": "2026-11-12T06:28:23.502Z",
+      "normalizedName": "phuoc tai",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:05:37.355Z",
+        "longitude": 106.1231684,
+        "latitude": 11.2875226
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440632043",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2914002,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1333569,
+          11.2914002
+        ]
+      },
+      "longitude": 106.1333569,
+      "name": "Quán cà phê 126",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440632043",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "quan ca phe 126",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440629955",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2921338,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1336821,
+          11.2921338
+        ]
+      },
+      "longitude": 106.1336821,
+      "name": "Cafe BIBO",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440629955",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "cafe bibo",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440629236",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2936009,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1335195,
+          11.2936009
+        ]
+      },
+      "longitude": 106.1335195,
+      "name": "Phố Tàu Hủ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440629236",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "pho tau hu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6440630818",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2935371,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1340643,
+          11.2935371
+        ]
+      },
+      "longitude": 106.1340643,
+      "name": "Cà phê Hoa Cau",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6440630818",
+      "updatedAt": "2026-11-12T06:28:09.406Z",
+      "normalizedName": "ca phe hoa cau",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-3690166359",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2952165,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1340754,
+          11.2952165
+        ]
+      },
+      "longitude": 106.1340754,
+      "name": "Cửa Số 07",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/3690166359",
+      "updatedAt": "2026-11-12T06:27:45.959Z",
+      "normalizedName": "cua so 07",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-1164606537",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2998648,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1323427,
+          11.2998648
+        ]
+      },
+      "longitude": 106.1323427,
+      "name": "Báo Ân Từ - Điện Thờ Phật Mẫu",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1164606537",
+      "updatedAt": "2026-11-12T06:28:52.938Z",
+      "normalizedName": "bao an tu - dien tho phat mau",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10796648604",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2992677,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1340315,
+          11.2992677
+        ]
+      },
+      "longitude": 106.1340315,
+      "name": "Đầu Sư Đường",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10796648604",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "dau su duong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10796591857",
+      "address": "842M+278 Hòa Thành District, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3000484,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1331912,
+          11.3000484
+        ]
+      },
+      "longitude": 106.1331912,
+      "name": "Báo Ân Từ",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10796591857",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "bao an tu",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10820819105",
+      "address": "842M+55 Hòa Thành District, Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3005062,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.132951,
+          11.3005062
+        ]
+      },
+      "longitude": 106.132951,
+      "name": "Hộ Pháp Đường",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10820819105",
+      "updatedAt": "2026-11-12T06:28:23.500Z",
+      "normalizedName": "ho phap duong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-1165380353",
+      "address": "Phường Long Hoa, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3003939,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1324155,
+          11.3003939
+        ]
+      },
+      "longitude": 106.1324155,
+      "name": "The office of Defender of Dharma Area",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/1165380353",
+      "updatedAt": "2026-11-12T06:28:52.938Z",
+      "normalizedName": "the office of defender of dharma area",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143561",
+      "address": "Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2930468,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.115102,
+          11.2930468
+        ]
+      },
+      "longitude": 106.115102,
+      "name": "Bửu tháp Bảo Pháp Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143561",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "buu thap bao phap chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143562",
+      "address": "Đường Phạm Văn Đồng, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2939912,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1142231,
+          11.2939912
+        ]
+      },
+      "longitude": 106.1142231,
+      "name": "Bửu tháp Bảo Đạo Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143562",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "buu thap bao dao chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143715",
+      "address": "Đường Lạc Long Quân, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2951454,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.112754,
+          11.2951454
+        ]
+      },
+      "longitude": 106.112754,
+      "name": "Bửu tháp Khai Đạo Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143715",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "buu thap khai dao chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143563",
+      "address": "Đường Phạm Văn Đồng, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2947261,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1135155,
+          11.2947261
+        ]
+      },
+      "longitude": 106.1135155,
+      "name": "Bửu tháp Khai Pháp Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143563",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "buu thap khai phap chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143980",
+      "address": "Đường Lạc Long Quân, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2949843,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1102549,
+          11.2949843
+        ]
+      },
+      "longitude": 106.1102549,
+      "name": "Bửu tháp Tiếp Pháp Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143980",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "buu thap tiep phap chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-381143716",
+      "address": "Đường Lạc Long Quân, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.2948792,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1108672,
+          11.2948792
+        ]
+      },
+      "longitude": 106.1108672,
+      "name": "Lê Phủ Từ - Bửu tháp Bảo Thế Chơn Quân",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/381143716",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "le phu tu - buu thap bao the chon quan",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4740974623",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2970101,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1060102,
+          11.2970101
+        ]
+      },
+      "longitude": 106.1060102,
+      "name": "Quan Con",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4740974623",
+      "updatedAt": "2026-11-12T06:27:52.788Z",
+      "normalizedName": "quan con",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-5235888621",
+      "address": "Đường 30 Tháng 4, Phường Thanh Điền, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2968553,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1058329,
+          11.2968553
+        ]
+      },
+      "longitude": 106.1058329,
+      "name": "Ngọc Tuyết",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5235888621",
+      "updatedAt": "2026-11-12T06:27:58.093Z",
+      "normalizedName": "ngoc tuyet",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-4989109821",
+      "address": "227 Đường Nguyễn Trãi, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.2989765,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1051105,
+          11.2989765
+        ]
+      },
+      "longitude": 106.1051105,
+      "name": "Quán ăn gia đình Tre Xanh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/4989109821",
+      "updatedAt": "2026-11-12T06:27:54.797Z",
+      "normalizedName": "quan an gia dinh tre xanh",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:15.278Z",
+        "longitude": 106.1051105,
+        "latitude": 11.2989765
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-10558404909",
+      "address": "011 Lê Văn Tám, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3114874,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0939411,
+          11.3114874
+        ]
+      },
+      "longitude": 106.0939411,
+      "name": "Hủ Tíu Cô Hà",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/10558404909",
+      "updatedAt": "2026-11-12T06:28:21.939Z",
+      "normalizedName": "hu tiu co ha",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:05:15.930Z",
+        "longitude": 106.0939411,
+        "latitude": 11.3114874
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-664557312",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3132227,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0957647,
+          11.3132227
+        ]
+      },
+      "longitude": 106.0957647,
+      "name": "Di tích Khám đường Tây Ninh",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/664557312",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "di tich kham duong tay ninh",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-336053457",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.312804,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0976834,
+          11.312804
+        ]
+      },
+      "longitude": 106.0976834,
+      "name": "Công viên 30 tháng 4",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/336053457",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "cong vien 30 thang 4",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-8692203670",
+      "address": "262a Huỳnh Công Giản, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3057344,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1108467,
+          11.3057344
+        ]
+      },
+      "longitude": 106.1108467,
+      "name": "The A coffee & Escape game",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/8692203670",
+      "updatedAt": "2026-11-12T06:28:19.328Z",
+      "normalizedName": "the a coffee & escape game",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:29.173Z",
+        "longitude": 106.1108467,
+        "latitude": 11.3057344
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-938248425",
+      "address": "262A Huỳnh Công Giản, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3057781,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1108826,
+          11.3057781
+        ]
+      },
+      "longitude": 106.1108826,
+      "name": "The A Coffee & Escape Game",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/938248425",
+      "updatedAt": "2026-11-12T06:28:52.398Z",
+      "normalizedName": "the a coffee & escape game",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:38.084Z",
+        "longitude": 106.1108826,
+        "latitude": 11.3057781
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12360987701",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3198293,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1008395,
+          11.3198293
+        ]
+      },
+      "longitude": 106.1008395,
+      "name": "YAMA Coffee Tea Dessert",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12360987701",
+      "updatedAt": "2026-11-12T06:28:31.164Z",
+      "normalizedName": "yama coffee tea dessert",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12363451601",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3196483,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1011843,
+          11.3196483
+        ]
+      },
+      "longitude": 106.1011843,
+      "name": "New Caffe and Food",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12363451601",
+      "updatedAt": "2026-11-12T06:28:31.164Z",
+      "normalizedName": "new caffe and food",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6575801861",
+      "address": "Trương Tùng Quân, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3188569,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1041321,
+          11.3188569
+        ]
+      },
+      "longitude": 106.1041321,
+      "name": "Quán ăn 39c",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6575801861",
+      "updatedAt": "2026-11-12T06:28:11.015Z",
+      "normalizedName": "quan an 39c",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-5336409122",
+      "address": "98 Nguyễn Chí Thanh, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3161078,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1060534,
+          11.3161078
+        ]
+      },
+      "longitude": 106.1060534,
+      "name": "Ruby’s Coffee House",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5336409122",
+      "updatedAt": "2026-11-12T06:27:59.166Z",
+      "normalizedName": "ruby’s coffee house",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:17.328Z",
+        "longitude": 106.1060534,
+        "latitude": 11.3161078
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-5939980185",
+      "address": "116B Nguyễn Chí Thanh, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3175017,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1065716,
+          11.3175017
+        ]
+      },
+      "longitude": 106.1065716,
+      "name": "Coffee 3S",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/5939980185",
+      "updatedAt": "2026-11-12T06:28:05.900Z",
+      "normalizedName": "coffee 3s",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:20.463Z",
+        "longitude": 106.1065716,
+        "latitude": 11.3175017
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-6575801859",
+      "address": "9A Trương Tùng Quân, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3184042,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1052336,
+          11.3184042
+        ]
+      },
+      "longitude": 106.1052336,
+      "name": "La Dem Bistro",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/6575801859",
+      "updatedAt": "2026-11-12T06:28:11.015Z",
+      "normalizedName": "la dem bistro",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:07:23.373Z",
+        "longitude": 106.1052336,
+        "latitude": 11.3184042
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12174794642",
+      "address": "255 Nguyễn Chí Thanh, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3244451,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1096672,
+          11.3244451
+        ]
+      },
+      "longitude": 106.1096672,
+      "name": "Bò Tây Ninh - Nón Lá",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12174794642",
+      "updatedAt": "2026-11-12T06:28:30.414Z",
+      "normalizedName": "bo tay ninh - non la",
+      "addressEvidence": {
+        "sources": [
+          "osmplaces"
+        ],
+        "checkedAt": "2026-11-13T07:06:54.528Z",
+        "longitude": 106.1096672,
+        "latitude": 11.3244451
+      },
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-12174772253",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3244589,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1087719,
+          11.3244589
+        ]
+      },
+      "longitude": 106.1087719,
+      "name": "La Dem Bistro",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/12174772253",
+      "updatedAt": "2026-11-12T06:28:30.414Z",
+      "normalizedName": "la dem bistro",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-336022282",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3240636,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1031469,
+          11.3240636
+        ]
+      },
+      "longitude": 106.1031469,
+      "name": "Công viên Xuân Hồng",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/336022282",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "cong vien xuan hong",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-336053459",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3151556,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0944821,
+          11.3151556
+        ]
+      },
+      "longitude": 106.0944821,
+      "name": "Công viên Thắng Lợi",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/336053459",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "cong vien thang loi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-336053458",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3156797,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0938626,
+          11.3156797
+        ]
+      },
+      "longitude": 106.0938626,
+      "name": "Công viên Thắng Lợi",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/336053458",
+      "updatedAt": "2026-11-12T06:28:47.738Z",
+      "normalizedName": "cong vien thang loi",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-way-664573950",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "sightseeing",
+      "latitude": 11.3174719,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.0921105,
+          11.3174719
+        ]
+      },
+      "longitude": 106.0921105,
+      "name": "Nhà Đốc phủ sứ Nguyễn Văn Kiên",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/way/664573950",
+      "updatedAt": "2026-11-12T06:28:49.951Z",
+      "normalizedName": "nha doc phu su nguyen van kien",
+      "province": "Tỉnh Tây Ninh"
+    },
+    {
+      "_id": "osm-node-11450615769",
+      "address": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+      "checkedAt": "2026-11-11T09:34:08.993036+00:00",
+      "kind": "food",
+      "latitude": 11.3262204,
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          106.1023736,
+          11.3262204
+        ]
+      },
+      "longitude": 106.1023736,
+      "name": "Restaurant Minh Ký 6-12h, 16-22h",
+      "source": "OpenStreetMap",
+      "sourceUrl": "https://www.openstreetmap.org/node/11450615769",
+      "updatedAt": "2026-11-12T06:28:26.118Z",
+      "normalizedName": "restaurant minh ky 6-12h, 16-22h",
+      "province": "Tỉnh Tây Ninh"
+    }
+  ]
+}

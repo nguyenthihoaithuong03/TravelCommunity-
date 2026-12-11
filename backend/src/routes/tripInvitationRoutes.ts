@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import {
+  getSentTripInvitations,
   cancelJoinRequest,
   cancelTripInvitation,
   getJoinRequestStatus,
@@ -75,5 +76,7 @@ router.delete(
   protect,
   cancelTripInvitation
 );
+
+router.get("/trips/:tripId/sent", protect, getSentTripInvitations);
 
 export default router;

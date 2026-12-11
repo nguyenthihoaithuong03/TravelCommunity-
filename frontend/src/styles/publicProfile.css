@@ -1,125 +1,48 @@
+
 /* =========================================================
    1. THIẾT LẬP CHUNG CHO TRANG CÁ NHÂN
    ========================================================= */
 .public-profile-page {
-  min-height: 100vh;
-  color: #17211e;
-  background: #f0f3f2;
-  font-size: 18px;
+  min-height: 100vh; color: var(--tc-ink-900); background: var(--tc-background); font-size: var(--tc-text-body);
 }
-
-/* =========================================================
-   2. THANH ĐIỀU HƯỚNG TRÊN CÙNG
-   ========================================================= */
-.public-profile-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 max(24px, calc((100% - 1400px) / 2));
-  background: rgb(255 255 255 / 97%);
-  border-bottom: 1px solid #dce4e1;
-  box-shadow: 0 2px 12px rgb(31 55 48 / 5%);
-}
-
-.public-profile-brand {
-  color: #087f66;
-  font-size: 31px;
-  font-weight: 850;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-}
-
-.back-home-link {
-  padding: 11px 17px;
-  color: #40504b;
-  background: #edf2f0;
-  border-radius: 10px;
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 /* =========================================================
    3. KHUNG NỘI DUNG VÀ ẢNH BÌA
    ========================================================= */
-.public-profile-container {
-  width: min(1400px, calc(100% - 40px));
-  margin: 22px auto 70px;
+.public-profile-page .public-profile-container {
+  width: 100%; min-width: 0; margin: 0;
 }
 
-.public-profile-cover {
-  position: relative;
-  height: 330px;
-  border-radius: 20px 20px 0 0;
-  background:
-    radial-gradient(circle at 80% 20%, rgb(255 255 255 / 13%) 0 95px, transparent 97px),
-    linear-gradient(125deg, #075f4d, #079777 57%, #2dc6a0);
+.public-profile-page .public-profile-cover {
+  padding: 20px 20px 0; background: #fff; border: 1px solid var(--tc-line); border-bottom: 0; border-radius: 10px 10px 0 0;
 }
-
 /* Ảnh đại diện nằm chồng lên ảnh bìa */
-.public-profile-avatar {
-  position: absolute;
-  bottom: -82px;
-  left: 42px;
-  width: 184px;
-  height: 184px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: #fff;
-  background: #0ba780;
-  border: 6px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 5px 18px rgb(13 60 48 / 20%);
-  font-size: 64px;
-  font-weight: 800;
+.public-profile-page .public-profile-avatar {
+  display: grid; place-items: center; width: 80px; height: 80px; overflow: hidden; color: #fff; background: #0a9b78; border-radius: 50%; font-size: 30px; font-weight: 700;
 }
 
-.public-profile-avatar img,
-.profile-post-avatar img,
-.connection-avatar img {
+.public-profile-page .public-profile-avatar img,
+.public-profile-page .profile-post-avatar img,
+.public-profile-page .connection-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 /* =========================================================
    4. THÔNG TIN TÓM TẮT CỦA NGƯỜI DÙNG
    ========================================================= */
-.public-profile-summary {
-  min-height: 158px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 32px 40px 30px 256px;
-  background: #fff;
-  border: 1px solid #dce4e1;
-  border-top: 0;
-  border-radius: 0;
+.public-profile-page .public-profile-summary {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-4); padding: 16px 20px 20px; background: #fff; border: 1px solid var(--tc-line); border-top: 0;
 }
 
-.public-profile-summary h1 {
-  margin: 0 0 8px;
-  font-size: 42px;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+.public-profile-page .public-profile-summary h1 {
+  margin: 0 0 8px; font-size: var(--tc-text-profile-name); line-height: var(--tc-leading-heading); overflow-wrap: anywhere;
 }
 
-.public-profile-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  color: #63716c;
-  font-size: 19px;
-  font-weight: 600;
+.public-profile-page .public-profile-counts {
+  display: flex; flex-wrap: wrap; gap: var(--tc-space-3); color: var(--tc-ink-500); font-size: var(--tc-text-secondary);
 }
 
-.public-profile-counts button {
+.public-profile-page .public-profile-counts button {
   padding: 0;
   color: inherit;
   background: transparent;
@@ -128,75 +51,46 @@
   cursor: pointer;
 }
 
-.public-profile-summary > button,
-.follow-button {
-  min-height: 46px;
+.public-profile-page .public-profile-summary > button,
+.public-profile-page .follow-button {
+  min-height: 40px;
   padding: 0 22px;
   color: #fff;
-  background: #087f66;
+  background: var(--tc-primary-700);
   border: 0;
-  border-radius: 10px;
-  font-size: 18px;
-  font-weight: 750;
+  border-radius: var(--tc-radius-sm);
+  font-size: var(--tc-text-button);
+  font-weight: var(--tc-weight-button);
   cursor: pointer;
 }
 
-.follow-button.following {
+.public-profile-page .follow-button.following {
   color: #34433e;
   background: #e7edeb;
 }
-
 /* Thông báo theo dõi hoặc cập nhật hồ sơ */
-.public-profile-message {
-  margin-top: 14px;
-  padding: 12px 16px;
-  color: #08715b;
-  background: #e4f5ef;
-  border: 1px solid #cfeadf;
-  border-radius: 10px;
-  text-align: center;
-}
 
 /* =========================================================
    5. THANH TAB BÀI VIẾT, GIỚI THIỆU VÀ SỞ THÍCH
    ========================================================= */
-.public-profile-tabs {
-  height: 64px;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  margin-top: 0;
-  padding: 0 14px;
-  background: #fff;
-  border: 1px solid #dce4e1;
-  border-top: 1px solid #edf1ef;
-  border-radius: 0 0 18px 18px;
-  box-shadow: 0 5px 18px rgb(31 55 48 / 5%);
+.public-profile-page .public-profile-tabs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 12px; background: #fff; border: 1px solid var(--tc-line); border-radius: 0 0 10px 10px;
 }
 
-.public-profile-tabs a {
-  position: relative;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  padding: 0 18px;
-  color: #64716d;
-  border-radius: 9px 9px 0 0;
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration: none;
+.public-profile-page .public-profile-tabs a {
+  position: relative; display: flex; align-items: center; min-height: 40px; padding: 0 12px; color: var(--tc-ink-600); font-size: var(--tc-text-secondary); text-decoration: none;
 }
 
-.public-profile-tabs a:hover {
-  color: #087f66;
+.public-profile-page .public-profile-tabs a:hover {
+  color: var(--tc-primary-700);
   background: #f0f6f4;
 }
 
-.public-profile-tabs a.active {
-  color: #087f66;
+.public-profile-page .public-profile-tabs a.active {
+  color: var(--tc-primary-700);
 }
 
-.public-profile-tabs a.active::after {
+.public-profile-page .public-profile-tabs a.active::after {
   position: absolute;
   right: 14px;
   bottom: 0;
@@ -205,185 +99,166 @@
   content: "";
   background: #0b9a7b;
 }
-
 /* =========================================================
    6. BỐ CỤC NỘI DUNG HAI CỘT
    Cột trái: giới thiệu; cột phải: bài viết
    ========================================================= */
-.public-profile-body {
-  display: grid;
-  grid-template-columns: 410px minmax(0, 1fr);
-  align-items: start;
-  gap: 22px;
-  margin-top: 22px;
+.public-profile-page .public-profile-body {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-4); margin-top: 16px;
 }
-
 /* Cột giới thiệu và sở thích được giữ cố định khi cuộn */
-.public-profile-grid {
-  position: sticky;
-  top: 92px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+.public-profile-page .public-profile-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: var(--tc-space-4); position: static;
 }
 
-.public-profile-card,
-.public-profile-post-card {
+.public-profile-page .public-profile-card,
+.public-profile-page .public-profile-post-card {
   background: #fff;
   border: 1px solid #dce4e1;
-  border-radius: 16px;
+  border-radius: var(--tc-radius-sm);
   box-shadow: 0 6px 20px rgb(31 55 48 / 5%);
 }
 
-.public-profile-card {
-  padding: 27px;
+.public-profile-page .public-profile-card {
+  padding: 16px;
 }
 
-.public-profile-card h2 {
-  margin: 0 0 15px;
-  font-size: 26px;
+.public-profile-page .public-profile-card h2 {
+  margin: 0 0 12px; font-size: var(--tc-text-heading);
 }
 
-.public-profile-card p {
-  margin: 10px 0;
-  color: #596963;
-  font-size: 18px;
-  line-height: 1.65;
+.public-profile-page .public-profile-card p {
+  margin: 8px 0; color: var(--tc-ink-500); font-size: var(--tc-text-body); line-height: var(--tc-leading);
 }
 
-.travel-interest-list {
+.public-profile-page .travel-interest-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--tc-space-2);
 }
 
-.travel-interest-list span {
+.public-profile-page .travel-interest-list span {
   padding: 8px 12px;
   color: #08745e;
   background: #e5f5f0;
   border: 1px solid #d2eee5;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: var(--tc-text-body);
   font-weight: 700;
 }
-
 /* =========================================================
    7. KHU VỰC TẠO BÀI VIẾT
    ========================================================= */
-.public-profile-posts {
+.public-profile-page .public-profile-posts {
   min-width: 0;
 }
 
-.profile-composer,
-.profile-posts-toolbar {
+.public-profile-page .profile-composer,
+.public-profile-page .profile-posts-toolbar {
   margin-bottom: 18px;
   padding: 18px;
   background: #fff;
   border: 1px solid #dce4e1;
-  border-radius: 16px;
+  border-radius: var(--tc-radius-sm);
   box-shadow: 0 6px 20px rgb(31 55 48 / 5%);
 }
 
-.profile-composer-top {
+.public-profile-page .profile-composer-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--tc-space-3);
   padding-bottom: 14px;
   border-bottom: 1px solid #e3e9e6;
 }
 
-.profile-composer-top > button {
-  min-height: 48px;
+.public-profile-page .profile-composer-top > button {
+  min-height: 40px;
   flex: 1;
   padding: 0 18px;
   color: #66756f;
   background: #eff3f2;
   border: 0;
   border-radius: 999px;
-  font-size: 19px;
+  font-size: var(--tc-text-button);
   text-align: left;
   cursor: pointer;
 }
 
-.profile-composer-top > button:hover {
+.public-profile-page .profile-composer-top > button:hover {
   background: #e7edeb;
 }
 
-.profile-composer-actions {
+.public-profile-page .profile-composer-actions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--tc-space-2);
   padding-top: 10px;
 }
 
-.profile-composer-actions button {
+.public-profile-page .profile-composer-actions button {
   min-height: 42px;
   color: #55645f;
   background: transparent;
   border: 0;
-  border-radius: 9px;
-  font-size: 17px;
-  font-weight: 700;
+  border-radius: var(--tc-radius-sm);
+  font-size: var(--tc-text-button);
+  font-weight: var(--tc-weight-button);
   cursor: pointer;
 }
 
-.profile-composer-actions button:hover {
+.public-profile-page .profile-composer-actions button:hover {
   background: #eff4f2;
 }
 
-.profile-posts-toolbar {
+.public-profile-page .profile-posts-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--tc-space-4);
 }
 
-.profile-posts-toolbar h2 {
-  margin: 0;
-  font-size: 27px;
+.public-profile-page .profile-posts-toolbar h2 {
+  margin: 0; font-size: var(--tc-text-heading);
 }
 
-.profile-posts-toolbar button {
+.public-profile-page .profile-posts-toolbar button {
   min-height: 40px;
   padding: 0 15px;
   color: #40504b;
   background: #edf2f0;
   border: 0;
-  border-radius: 9px;
-  font-size: 16px;
-  font-weight: 700;
+  border-radius: var(--tc-radius-sm);
+  font-size: var(--tc-text-button);
+  font-weight: var(--tc-weight-button);
   cursor: pointer;
 }
 
-.profile-posts-toolbar button:hover {
-  color: #087f66;
+.public-profile-page .profile-posts-toolbar button:hover {
+  color: var(--tc-primary-700);
   background: #e2f2ed;
 }
-
 /* =========================================================
    8. DANH SÁCH BÀI VIẾT CỦA NGƯỜI DÙNG
    ========================================================= */
-.public-profile-post-list {
+.public-profile-page .public-profile-post-list {
   display: grid;
-  gap: 20px;
+  gap: var(--tc-space-4);
 }
 
-.public-profile-post-card {
-  width: 100%;
-  overflow: hidden;
-  padding: 25px;
+.public-profile-page .public-profile-post-card {
+  width: 100%; min-width: 0; overflow: hidden; padding: 16px;
 }
 
-.profile-post-header {
+.public-profile-page .profile-post-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--tc-space-3);
 }
 
-.profile-post-avatar,
-.connection-avatar {
-  width: 54px;
-  height: 54px;
+.public-profile-page .profile-post-avatar,
+.public-profile-page .connection-avatar {
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
@@ -394,59 +269,50 @@
   font-weight: 750;
 }
 
-.profile-post-header strong {
-  font-size: 19px;
+.public-profile-page .profile-post-header strong {
+  font-size: var(--tc-text-secondary);
 }
 
-.profile-post-header p {
-  margin: 3px 0 0;
-  color: #70807a;
-  font-size: 16px;
+.public-profile-page .profile-post-header p {
+  margin: 3px 0 0; color: var(--tc-ink-500); font-size: var(--tc-text-secondary);
 }
 
-.profile-post-content {
-  margin: 18px 0;
-  color: #26332f;
-  font-size: 20px;
-  line-height: 1.55;
-  white-space: pre-wrap;
+.public-profile-page .profile-post-content {
+  margin: 18px 0 16px; color: var(--tc-ink-900); font-size: var(--tc-text-body); line-height: var(--tc-leading); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 
-.profile-post-images {
+.public-profile-page .profile-post-images {
   display: grid;
   gap: 4px;
   overflow: hidden;
   background: #eaf0ee;
-  border-radius: 14px;
+  border-radius: var(--tc-radius-sm);
 }
 
-.profile-post-images.one {
+.public-profile-page .profile-post-images.one {
   grid-template-columns: 1fr;
 }
 
-.profile-post-images.many {
+.public-profile-page .profile-post-images.many {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.profile-post-images img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
+.public-profile-page .profile-post-images img {
+  width: 100%; height: auto; aspect-ratio: 1.1 / 1; object-fit: cover;
 }
 
-.profile-post-images.one img {
-  height: auto;
-  max-height: 620px;
+.public-profile-page .profile-post-images.one img {
+  height: auto; max-height: 520px; aspect-ratio: 4 / 3;
 }
 
-.profile-post-actions {
+.public-profile-page .profile-post-actions {
   display: flex;
   align-items: center;
   gap: 22px;
   padding: 11px 4px 0;
 }
 
-.profile-post-action {
+.public-profile-page .profile-post-action {
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -455,49 +321,47 @@
   color: #5f6d68;
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tc-radius-sm);
   font: inherit;
-  font-size: 18px;
+  font-size: var(--tc-text-button);
   font-weight: 650;
   cursor: pointer;
 }
 
-.profile-post-action:hover {
+.public-profile-page .profile-post-action:hover {
   background: #edf4f1;
 }
 
-.profile-post-action.liked {
-  color: #087f66;
+.public-profile-page .profile-post-action.liked {
+  color: var(--tc-primary-700);
   background: #e3f5ef;
 }
 
-.profile-post-comments {
+.public-profile-page .profile-post-comments {
   margin-top: 10px;
   padding-top: 14px;
   border-top: 1px solid #e1e8e5;
 }
-
 /* Trạng thái tải, rỗng hoặc lỗi của danh sách bài viết */
-.profile-post-status,
-.public-profile-status {
+.public-profile-page .profile-post-status,
+.public-profile-page .public-profile-status {
   padding: 38px 24px;
   color: #66756f;
   background: #fff;
   border: 1px solid #dce4e1;
-  border-radius: 15px;
+  border-radius: var(--tc-radius-sm);
   text-align: center;
 }
 
-.public-profile-status {
+.public-profile-page .public-profile-status {
   min-height: 100vh;
   display: grid;
   place-content: center;
 }
-
 /* =========================================================
    9. MODAL NGƯỜI THEO DÕI VÀ ĐANG THEO DÕI
    ========================================================= */
-.connections-overlay {
+.public-profile-page .connections-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -507,15 +371,15 @@
   background: rgb(11 25 21 / 55%);
 }
 
-.connections-modal {
+.public-profile-page .connections-modal {
   width: min(500px, 100%);
   max-height: 85vh;
   overflow: hidden;
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--tc-radius-sm);
 }
 
-.connections-header {
+.public-profile-page .connections-header {
   position: relative;
   min-height: 60px;
   display: flex;
@@ -525,12 +389,12 @@
   border-bottom: 1px solid #e2e8e5;
 }
 
-.connections-header h2 {
+.public-profile-page .connections-header h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: var(--tc-text-heading);
 }
 
-.connections-header button {
+.public-profile-page .connections-header button {
   position: absolute;
   top: 10px;
   right: 12px;
@@ -539,47 +403,47 @@
   background: #edf2f0;
   border: 0;
   border-radius: 50%;
-  font-size: 25px;
+  font-size: var(--tc-text-button);
   cursor: pointer;
 }
 
-.connections-list {
+.public-profile-page .connections-list {
   max-height: calc(85vh - 60px);
   overflow-y: auto;
   padding: 10px;
 }
 
-.connection-item {
+.public-profile-page .connection-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--tc-space-3);
   padding: 10px;
   color: #17211e;
-  border-radius: 10px;
+  border-radius: var(--tc-radius-sm);
   text-decoration: none;
 }
 
-.connection-item:hover {
+.public-profile-page .connection-item:hover {
   background: #f0f5f3;
 }
 
-.connection-item p,
-.connections-status {
+.public-profile-page .connection-item p,
+.public-profile-page .connections-status {
   color: #66756f;
 }
 
-.connection-item p {
+.public-profile-page .connection-item p {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: var(--tc-text-secondary);
 }
 
-.connections-status {
+.public-profile-page .connections-status {
   padding: 30px;
   text-align: center;
 }
 
-.profile-post-status.error,
-.connections-status.error {
+.public-profile-page .profile-post-status.error,
+.public-profile-page .connections-status.error {
   color: #c42a42;
 }
 
@@ -587,81 +451,17 @@
    10. RESPONSIVE CHO MÁY TÍNH BẢNG VÀ ĐIỆN THOẠI
    ========================================================= */
 @media (max-width: 900px) {
-  .public-profile-container {
-    width: min(760px, calc(100% - 24px));
-  }
-
-  .public-profile-body {
-    grid-template-columns: 1fr;
-  }
-
-  .public-profile-grid {
-    position: static;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 650px) {
-  .public-profile-header {
-    height: 64px;
-    padding: 0 14px;
-  }
-
-  .public-profile-brand {
-    font-size: 22px;
-  }
-
-  .public-profile-cover {
-    height: 210px;
-  }
-
-  .public-profile-avatar {
-    bottom: -61px;
-    left: 50%;
-    width: 126px;
-    height: 126px;
-    transform: translateX(-50%);
-  }
-
-  .public-profile-summary {
-    align-items: center;
-    flex-direction: column;
-    gap: 16px;
-    padding: 78px 18px 22px;
-    text-align: center;
-  }
-
-  .public-profile-summary h1 {
-    font-size: 29px;
-  }
-
-  .public-profile-tabs {
-    overflow-x: auto;
-  }
-
-  .public-profile-tabs a {
-    flex: 0 0 auto;
-  }
-
-  .public-profile-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .public-profile-post-card {
-    padding: 16px;
-  }
-
-  .profile-post-images img {
-    height: 220px;
-  }
 }
 /* =========================================================
    11. MODAL CHI TIẾT BÀI VIẾT TRÊN TRANG CÁ NHÂN
    ========================================================= */
 .public-profile-page .post-detail-header h2 {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 22px;
-  font-weight: 700;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-text-heading);
+  font-weight: var(--tc-weight-heading);
   letter-spacing: -0.3px;
 }
 
@@ -672,29 +472,28 @@
 
 .public-profile-page .post-detail-actions button {
   height: 44px;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-text-button);
+  font-weight: var(--tc-weight-button);
+  line-height: var(--tc-leading-button);
   color: #4b5563;
-  border-radius: 8px;
+  border-radius: var(--tc-radius-sm);
   transition:
     color 0.15s ease,
     background-color 0.15s ease;
 }
 
 .public-profile-page .post-detail-actions button:hover {
-  color: #047857;
+  color: var(--tc-primary-800);
   background-color: #f0f7f5;
 }
 
 .public-profile-page
   .post-detail-actions
   .modal-like-button.liked {
-  color: #07866b;
+  color: var(--tc-primary-700);
   background-color: #e8f5f1;
 }
-
 /* Dòng tổng số bình luận */
 .public-profile-page
   .post-detail-modal
@@ -703,7 +502,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--tc-space-3);
   padding: 4px 0 10px;
 }
 
@@ -711,32 +510,17 @@
   .post-detail-modal
   .comment-sort strong {
   color: #374151;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 15px;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-text-secondary);
   font-weight: 650;
 }
-
 /* Nút Phù hợp nhất */
 .public-profile-page
   .post-detail-modal
-  .comment-sort button {
-  min-height: 34px;
-  padding: 0 13px;
-  color: #374151;
-  background-color: #f0f2f5;
-  border: none;
-  border-radius: 8px;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
 
 .public-profile-page
   .post-detail-modal
-  .comment-sort button:hover {
-  background-color: #e4e6eb;
-}
+
 .public-profile-page .post-detail-actions.compact {
   display: flex;
   justify-content: flex-start;
@@ -761,9 +545,9 @@
   color: #596461;
   background: transparent;
   border: none;
-  border-radius: 7px;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 17px;
+  border-radius: var(--tc-radius-sm);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-text-secondary);
   font-weight: 600;
   cursor: pointer;
 }
@@ -771,35 +555,188 @@
 .public-profile-page
   .post-detail-actions.compact
   .compact-modal-action:hover {
-  color: #07866b;
+  color: var(--tc-primary-700);
   background: #f0f7f5;
 }
 
 .public-profile-page
   .post-detail-actions.compact
   .compact-modal-action.liked {
-  color: #07866b;
+  color: var(--tc-primary-700);
 }
 
-.compact-action-icon {
-  font-size: 23px;
+.public-profile-page .compact-action-icon {
+  font-size: 15px;
   font-weight: 400;
   line-height: 1;
 }
 /* =========================================================
    12. TRẠNG THÁI NÚT LIKE TRÊN TRANG CÁ NHÂN
    ========================================================= */
-.profile-post-action.liked {
+.public-profile-page .profile-post-action.liked {
   color: #0866ff;
   background-color: #e7f3ff;
 }
 
-.profile-post-action.liked:hover {
+.public-profile-page .profile-post-action.liked:hover {
   color: #075bd8;
   background-color: #dbeafe;
 }
-
 /* Nhãn số thành viên kế thừa kiểu chung từ home.css */
 .public-profile-page .companion-trip-capacity {
   align-self: flex-start;
+}
+
+.public-profile-page .public-profile-post-card,
+.public-profile-page .public-profile-card,
+.public-profile-page .profile-composer,
+.public-profile-page .profile-posts-toolbar { border-color: var(--tc-line); box-shadow: 0 1px 2px rgb(30 55 42 / 3%); }
+.public-profile-page .public-profile-container :is(p, h2, strong) { overflow-wrap: anywhere; }
+.public-profile-page .public-profile-social-actions { gap: var(--tc-space-2); }
+.public-profile-page .friendship-actions button { min-height: 40px; padding: 8px 14px; border-radius: var(--tc-radius-sm); font-size: var(--tc-text-button); }
+.public-profile-page .profile-composer-top > button { min-width: 0; border-radius: 6px; font-size: var(--tc-text-button); }
+.public-profile-page .public-profile-post-list .compact-action { min-height: 38px; padding: 4px 8px; gap: 7px; font-size: var(--tc-text-compact); font-weight: var(--tc-weight-button); line-height: var(--tc-leading-button); color: #6e7973; }
+.public-profile-page .public-profile-post-list .compact-action svg { width: 20px; height: 20px; }
+.public-profile-page .public-profile-post-list .compact-action.liked { color: var(--tc-primary-700); background: var(--tc-primary-50); }
+.public-profile-page .public-profile-post-list .compact-action.liked svg { fill: var(--tc-primary-700); stroke: var(--tc-primary-700); }
+.public-profile-page .public-profile-post-list .companion-trip-summary { padding: 14px; border-radius: var(--tc-radius-sm); background: #f5faf7; border: 1px solid #dcebe3; }
+.public-profile-page .public-profile-post-list .companion-trip-heading { flex-wrap: wrap; gap: 10px; }
+.public-profile-page .public-profile-post-list .companion-trip-heading h3 { font-size: var(--tc-text-subheading); overflow-wrap: anywhere; }
+.public-profile-page .public-profile-post-list .companion-trip-information { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.public-profile-page .public-profile-post-list .companion-trip-information span { font-size: var(--tc-text-secondary); padding: 5px 0; min-height: 0; border: 0; background: transparent; }
+@media (max-width: 650px) {
+  .public-profile-page .public-profile-summary h1 { font-size: var(--tc-text-profile-name); }
+  .public-profile-page .public-profile-post-card { padding: 14px; }
+  .public-profile-page .profile-posts-toolbar { flex-wrap: wrap; }
+  .public-profile-page .public-profile-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.public-profile-page .saved-places { margin-block: 16px; scroll-margin-top: 140px; }
+.public-profile-page .saved-places-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.saved-places-grid article { border: 1px solid var(--tc-line); border-radius: 16px; padding: 12px; min-width: 0; }
+.saved-places-grid button { font: inherit; border: 1px solid var(--tc-line); border-radius: 10px; padding: 8px 12px; background: white; color: var(--tc-primary-800); cursor: pointer; }
+.saved-places-grid .saved-place-open { display: grid; width: 100%; gap: 8px; text-align: left; border: 0; padding: 0; margin-bottom: 12px; }
+.saved-place-open img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; }
+.saved-place-open span { font-size: var(--tc-text-content); overflow-wrap: anywhere; }
+.saved-places-grid button:disabled { opacity: .6; cursor: wait; }
+
+/* Centered profile identity and three distinct relationship statistics. */
+.public-profile-page .public-profile-avatar { margin-inline: auto; }
+.public-profile-page .public-profile-summary { flex-direction: column; justify-content: center; text-align: center; gap: 14px; }
+.public-profile-page .public-profile-summary > div:first-child { width: 100%; min-width: 0; }
+.public-profile-page .public-profile-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 430px); margin: 12px auto 0; gap: 12px; }
+.public-profile-page .public-profile-counts button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; line-height: var(--tc-leading-button); }
+.public-profile-page .public-profile-counts strong { color: var(--tc-primary-700); font-size: var(--tc-text-subheading); }
+.public-profile-page .public-profile-counts span { overflow-wrap: anywhere; }
+.public-profile-page .public-profile-social-actions,
+.public-profile-page .friendship-actions { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+
+.public-profile-page .public-profile-cover { position: relative; overflow: visible; }
+.public-profile-page .profile-owner-menu { position: absolute; top: 12px; right: 12px; z-index: 30; }
+.public-profile-page .profile-owner-menu-trigger { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--tc-line); border-radius: 50%; background: #fff; color: var(--tc-ink-700); cursor: pointer; }
+.public-profile-page .profile-owner-dropdown { position: absolute; top: calc(100% + 6px); right: 0; width: 220px; max-width: calc(100vw - 64px); padding: 6px; background: #fff; border: 1px solid var(--tc-line); border-radius: var(--tc-radius-sm); box-shadow: var(--tc-shadow-md); }
+.public-profile-page .profile-owner-dropdown button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--tc-ink-900); font-family: var(--tc-font-family); font-size: var(--tc-text-button); line-height: var(--tc-leading-button); text-align: left; cursor: pointer; }
+.public-profile-page .profile-owner-dropdown svg { flex: 0 0 18px; }
+.public-profile-page .profile-owner-dropdown span { min-width: 0; overflow-wrap: anywhere; }
+.public-profile-page .profile-owner-menu-trigger:hover,
+.public-profile-page .profile-owner-dropdown button:hover { background: var(--tc-primary-50); color: var(--tc-primary-700); }
+.public-profile-page .profile-owner-menu button:focus-visible { outline: 2px solid var(--tc-primary-700); outline-offset: 2px; }
+
+.public-profile-page .saved-places-grid article { display: flex; flex-direction: column; }
+.public-profile-page .saved-places-grid .saved-place-open { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.public-profile-page .saved-places-grid article > button:last-child { align-self: flex-start; margin-top: auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .public-profile-page .saved-places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .public-profile-page .saved-places-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.public-profile-page .public-profile-post-list { width:min(100%,680px); margin-inline:auto; display:flex; flex-direction:column; gap:16px; }
+.public-profile-page .public-profile-post-card { box-sizing:border-box; margin:0; border:1px solid var(--tc-line,#e3e9e6); border-radius:14px; box-shadow:0 2px 8px #213a3307; }
+.public-profile-page .profile-post-header { gap:10px; }
+.public-profile-page .profile-post-header strong { font-size:var(--tc-text-content); font-weight:600; overflow-wrap:anywhere; }
+.public-profile-page .profile-post-header p { font-size:var(--tc-text-caption); color:#69766f; }
+.public-profile-page .profile-post-content { margin:12px 0; font-size:var(--tc-text-content); line-height:var(--tc-leading); }
+
+/* Profile-only social layout; shared feed and photo viewer remain unchanged. */
+.public-profile-page { font-family:var(--tc-font-family); background:#f0f5f3; color:#20332b; }
+.public-profile-page :is(button,input,textarea,select) { font-family:inherit; }
+.public-profile-page .public-profile-container { width:100%; max-width:1000px; margin-inline:auto; }
+.public-profile-page .public-profile-cover { height:210px; padding:0; overflow:hidden; border-radius:16px 16px 0 0; background:#e6f6ef; }
+.public-profile-page .profile-cover-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center 58%; }
+.public-profile-page .public-profile-summary { position:relative; display:grid; grid-template-columns:132px minmax(0,1fr) auto; gap:16px 22px; align-items:center; text-align:left; padding:0 24px 20px; background:white; }
+.public-profile-page .public-profile-avatar { position:relative; width:132px; height:132px; box-sizing:border-box; margin:-32px 0 0; border:4px solid white; font-size:36px; box-shadow:none; }
+.public-profile-page .profile-identity { min-width:0; padding-top:18px; }
+.public-profile-page .public-profile-summary h1 { margin:0; font-size:var(--tc-text-heading); font-weight:var(--tc-weight-heading); line-height:var(--tc-leading-heading); }
+.public-profile-page .public-profile-counts { display:flex; flex-wrap:wrap; width:auto; margin:12px 0 0; gap:8px 26px; }
+.public-profile-page .public-profile-counts button { flex-direction:row; gap:6px; font-size:var(--tc-text-button); color:#73817a; }
+.public-profile-page .public-profile-counts strong { font-size:var(--tc-text-button); font-weight:600; color:#07836d; }
+.public-profile-page .profile-owner-menu { position:relative; top:auto; right:auto; align-self:center; }
+.public-profile-page .profile-owner-menu-trigger { width:38px; height:38px; border:0; box-shadow:none; background:#eff4f2; }
+.public-profile-page .profile-owner-menu-trigger svg { width:20px; height:20px; }
+.public-profile-page .profile-owner-dropdown { border-radius:12px; border-color:#e8eeeb; box-shadow:0 6px 20px #20332b12; }
+.public-profile-page .profile-owner-dropdown button { font-size:var(--tc-text-button); font-weight:var(--tc-weight-button); }
+.public-profile-page .public-profile-social-actions { grid-column:2 / -1; justify-content:flex-start; }
+.public-profile-page .public-profile-tabs { padding:12px 20px; gap:8px; flex-wrap:nowrap; overflow-x:auto; border-color:#edf0ee; border-radius:0 0 16px 16px; }
+.public-profile-page .public-profile-tabs a { flex-shrink:0; min-height:38px; padding:0 17px; border-radius:999px; font-size:var(--tc-text-compact); font-weight:500; }
+.public-profile-page .public-profile-tabs a.active { background:#e8f2ed; color:#07836d; }
+.public-profile-page .public-profile-tabs a.active::after { content:none; }
+.public-profile-page .public-profile-body { padding:0; margin-top:16px; }
+.public-profile-page .public-profile-posts { width:100%; max-width:none; margin:0; }
+.public-profile-page .public-profile-post-list { width:100%; max-width:none; margin:0; gap:16px; }
+.public-profile-page .profile-composer { padding:16px; margin:0 0 16px; border:1px solid #e8eeeb; border-radius:16px; box-shadow:none; background:white; }
+.public-profile-page .profile-composer-top { display:flex; align-items:center; gap:12px; }
+.public-profile-page .profile-composer-top .profile-post-avatar { width:40px; height:40px; flex:0 0 40px; }
+.public-profile-page .profile-composer-top button { flex:1; min-width:0; min-height:44px; padding:10px 16px; border:0; border-radius:999px; background:#eff4f2; color:#73817a; box-shadow:none; font-size:var(--tc-text-button); text-align:left; }
+.public-profile-page .profile-composer-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:12px; padding-top:10px; border-top:1px solid #edf0ee; }
+.public-profile-page .profile-composer-actions button { display:flex; justify-content:center; align-items:center; gap:8px; min-width:0; padding:10px 6px; border:0; border-radius:8px; background:transparent; color:#43594f; font-size:var(--tc-text-button); font-weight:var(--tc-weight-button); }
+.public-profile-page .profile-composer-actions svg { width:20px; height:20px; flex-shrink:0; color:#07836d; }
+.public-profile-page .profile-composer button:hover { background:#e8f2ed; }
+.public-profile-page .public-profile-post-card { padding:16px; border-radius:16px; }
+.public-profile-page .profile-post-header svg { width:14px; height:14px; vertical-align:middle; }
+.public-profile-page .public-profile-card { border:1px solid #e8eeeb; border-radius:16px; box-shadow:none; font-size:var(--tc-text-content); }
+.public-profile-page :is(button,a):focus-visible { outline:2px solid #07836d; outline-offset:3px; }
+@media(max-width:767px) {
+ .public-profile-page .public-profile-cover { height:160px; }
+ .public-profile-page .public-profile-summary { grid-template-columns:92px minmax(0,1fr) 38px; gap:12px; padding:0 14px 16px; }
+ .public-profile-page .public-profile-avatar { width:92px; height:92px; margin-top:-24px; }
+ .public-profile-page .public-profile-summary h1 { font-size:var(--tc-text-heading); }
+ .public-profile-page .public-profile-counts { gap:6px 14px; }
+ .public-profile-page .public-profile-counts button { font-size:var(--tc-text-button); }
+ .public-profile-page .public-profile-tabs { padding:10px; }
+ .public-profile-page .profile-composer { padding:12px; }
+ .public-profile-page .profile-composer-actions button { gap:5px; font-size:var(--tc-text-button); }
+}
+@media(max-width:480px) {
+ .public-profile-page .public-profile-summary { grid-template-columns:80px minmax(0,1fr) 36px; }
+ .public-profile-page .public-profile-avatar { width:80px; height:80px; }
+ .public-profile-page .public-profile-counts { gap:8px; }
+ .public-profile-page .public-profile-counts button { flex-wrap:wrap; }
+}
+.public-profile-page .public-profile-summary > .public-profile-avatar { width:132px; min-width:0; }
+@media(max-width:767px){.public-profile-page .public-profile-summary > .public-profile-avatar{width:92px;}}
+@media(max-width:480px){.public-profile-page .public-profile-summary > .public-profile-avatar{width:80px;}}
+
+.public-profile-page { background:var(--tc-background); }
+.public-profile-page .public-profile-container { max-width:1040px; }
+.public-profile-page .public-profile-cover { height:180px; border-radius:20px 20px 0 0; background:#e6ede6; }
+.public-profile-page .public-profile-summary { border:0; box-shadow:none; padding:24px; }
+.public-profile-page .public-profile-tabs { background:transparent; border-bottom:1px solid var(--tc-line); padding:12px 0; gap:8px; }
+.public-profile-page .public-profile-tabs a { border-radius:999px; }
+.public-profile-page .public-profile-card { box-shadow:none; border:1px solid var(--tc-line); }
+.public-profile-page .public-profile-post-card { box-shadow:none; border:1px solid var(--tc-line); border-radius:18px; }
+.public-profile-page .profile-composer { border:0; border-radius:18px; box-shadow:var(--tc-shadow-sm); }
+
+.public-profile-avatar-control { grid-column:1; grid-row:1; align-self:center; }
+.public-profile-avatar-control .edit-profile-avatar { width:94px; height:94px; }
+.profile-avatar-message { color:#a63731; font-size:var(--tc-text-caption); }
+
+.public-profile-page .public-profile-summary { grid-template-columns:94px minmax(0,1fr) auto; }
+.public-profile-avatar-control { width:94px; }
+@media(max-width:650px){
+ .public-profile-page .public-profile-summary { grid-template-columns:64px minmax(0,1fr); gap:16px; padding:20px 16px; }
+ .public-profile-avatar-control,.public-profile-avatar-control .edit-profile-avatar { width:64px; }
+ .public-profile-avatar-control .edit-profile-avatar { height:64px; }
+ .public-profile-page .profile-composer-actions button { gap:4px; padding-inline:3px; white-space:nowrap; }
 }

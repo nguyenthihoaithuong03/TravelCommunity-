@@ -18,7 +18,7 @@
   padding: 38px;
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
-  border-radius: 18px;
+  border-radius: var(--tc-radius-lg);
   box-shadow: 0 18px 45px rgba(31, 41, 55, 0.12);
 }
 
@@ -33,14 +33,14 @@
 .auth-title {
   margin: 0 0 8px;
   color: #111827;
-  font-size: 23px;
+  font-size: var(--tc-text-heading);
   text-align: center;
 }
 
 .auth-description {
   margin: 0 0 28px;
   color: #6b7280;
-  line-height: 1.6;
+  line-height: var(--tc-leading);
   text-align: center;
 }
 
@@ -52,7 +52,7 @@
   display: block;
   margin-bottom: 7px;
   color: #374151;
-  font-size: 15px;
+  font-size: var(--tc-text-secondary);
   font-weight: 600;
 }
 
@@ -63,7 +63,7 @@
   color: #111827;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
-  border-radius: 9px;
+  border-radius: var(--tc-radius-sm);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -82,25 +82,25 @@
   padding: 11px 13px;
   color: #b91c1c;
   background-color: #fee2e2;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--tc-radius-sm);
+  font-size: var(--tc-text-secondary);
 }
 
 .auth-button {
   width: 100%;
   height: 47px;
   border: none;
-  border-radius: 9px;
+  border-radius: var(--tc-radius-sm);
   color: #ffffff;
   background-color: #059669;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--tc-text-button);
+  font-weight: var(--tc-weight-button);
   cursor: pointer;
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .auth-button:hover {
-  background-color: #047857;
+  background-color: var(--tc-primary-800);
   transform: translateY(-1px);
 }
 
@@ -138,14 +138,14 @@
 .auth-container {
   width: min(440px, 100%);
   padding: 38px;
-  border: 1px solid #dfe7e4;
-  border-radius: 20px;
+  border: 1px solid var(--tc-line);
+  border-radius: var(--tc-radius-xl);
   box-shadow: 0 20px 55px rgb(22 54 44 / 10%);
 }
 
 .auth-logo {
   margin-bottom: 10px;
-  color: #07866b;
+  color: var(--tc-primary-700);
   font-size: 29px;
   font-weight: 850;
   letter-spacing: -0.04em;
@@ -154,20 +154,20 @@
 .auth-title {
   margin-bottom: 8px;
   color: #17211e;
-  font-size: 25px;
+  font-size: var(--tc-text-heading);
 }
 
 .auth-description {
   margin-bottom: 26px;
   color: #66736e;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: var(--tc-text-body);
+  line-height: var(--tc-leading);
 }
 
 .form-group input {
   min-height: 48px;
-  border: 1px solid #d7e0dc;
-  border-radius: 11px;
+  border: 1px solid var(--tc-line-strong);
+  border-radius: var(--tc-radius-sm);
   background: #fbfcfc;
 }
 
@@ -179,13 +179,13 @@
 
 .auth-button {
   min-height: 48px;
-  background: #07866b;
-  border-radius: 11px;
+  background: var(--tc-primary-700);
+  border-radius: var(--tc-radius-sm);
   box-shadow: none;
 }
 
 .auth-button:hover {
-  background: #066f59;
+  background: var(--tc-primary-800);
   transform: none;
 }
 
@@ -194,3 +194,18 @@
     padding: 30px 22px;
   }
 }
+
+/* Authentication: a compact branded workspace, with no decorative travel stock photo. */
+.auth-page { background:var(--tc-background); padding:32px 20px; }
+.auth-page .auth-container { width:min(100%,480px); max-width:480px; border:1px solid var(--tc-line); border-radius:22px; box-shadow:0 12px 36px rgb(32 59 53 / 5%); padding:36px; }
+.auth-page .auth-logo { text-align:left; padding-bottom:24px; border-bottom:1px solid var(--tc-line); margin-bottom:24px; color:var(--tc-primary-700); }
+.auth-page .auth-title { text-align:left; margin-bottom:24px; }
+.auth-page .form-group input { background:#f7f8f4; border-color:var(--tc-line); border-radius:12px; }
+.auth-page .auth-button { min-height:46px; border-radius:12px; }
+.auth-page .auth-switch { padding-top:18px; border-top:1px solid var(--tc-line); }
+.auth-demo { width:min(100% - 32px,600px); margin:48px auto; padding:32px; border:1px solid var(--tc-line); border-radius:20px; background:#fff; text-align:center; }
+.auth-demo button { border:0; border-radius:10px; padding:10px 16px; color:#fff; background:var(--tc-primary-700); }
+@media(max-width:500px){.auth-page{padding:20px 12px;}.auth-page .auth-container{padding:24px;}}
+
+.auth-page { background:linear-gradient(90deg,rgba(220,239,251,.72),rgba(247,250,252,.92)),url("/images/vietnam-sunrise.jpg") center/cover fixed; }
+.auth-page .auth-container { background:rgba(255,255,255,.97); }

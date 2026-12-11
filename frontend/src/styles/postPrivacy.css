@@ -1,0 +1,49 @@
+/* PHẦN CHỌN QUYỀN RIÊNG TƯ TRONG FORM TẠO/SỬA BÀI VIẾT */
+.post-visibility-select {
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0 18px;
+  padding: 0 14px;
+  border: 1px solid #cfded9;
+  border-radius: var(--tc-radius-sm);
+  background: #ffffff;
+  color: #18342e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-visibility-select:focus {
+  border-color: #0a8f70;
+  outline: 3px solid rgba(10, 143, 112, 0.14);
+}
+
+.create-post-dialog .create-post-place { min-width: 0; margin-bottom: 16px; }
+.create-post-place-input { display: flex; gap: 8px; align-items: stretch; }
+.create-post-place-input input { flex: 1; min-width: 0; }
+.create-post-place-input button { flex-shrink: 0; border: 0; border-radius: 10px; padding: 8px 12px; background: var(--tc-primary-700); color: white; font: inherit; }
+.create-post-place-panel { margin-top: 6px; padding: 10px; border: 1px solid var(--tc-line); border-radius: 12px; background: white; box-shadow: var(--tc-shadow-sm); }
+.create-post-place-panel [role="listbox"] { max-height: 220px; overflow-y: auto; }
+.create-post-place-panel [role="option"] { display: grid; gap: 3px; width: 100%; padding: 8px 10px; text-align: left; background: white; border: 0; font: inherit; color: var(--tc-ink-900); cursor: pointer; }
+.create-post-place-panel [role="option"]:hover,.create-post-place-panel [aria-selected="true"] { background: var(--tc-primary-50); }
+.create-post-place-panel span,.create-post-place-panel p { font-size: 15px; overflow-wrap: anywhere; }
+.create-post-place-panel p { margin: 4px 0; }
+body .create-post-dialog .submit-post-button { background: var(--tc-primary-700); color: white; font-weight: 700; cursor: pointer; }
+body .create-post-dialog .submit-post-button:disabled { opacity: .45; cursor: not-allowed; }
+@media(max-width: 480px) { .create-post-place-input { flex-wrap: wrap; } .create-post-place-input input { flex-basis: 100%; } }
+
+.create-post-place-panel [role="option"] { display: flex; align-items: center; gap: 9px; border-radius: 8px; padding: 9px 10px; }
+.create-post-place-panel [role="option"] svg { flex-shrink: 0; color: var(--tc-primary-700); }
+.create-post-place-panel [role="option"] strong { font-weight: 500; overflow-wrap: anywhere; }
+.create-post-dialog .create-post-place-input { flex-wrap: nowrap; }
+.create-post-dialog .create-post-place-input input { flex: 1 1 0; }
+.create-post-place-input > button { display: grid; place-items: center; }
+
+.create-post-place-anchor { position: relative; flex: 1 1 0; min-width: 0; }
+body .create-post-dialog .create-post-place-anchor input { width: 100%; padding-right: 38px; margin: 0; }
+.create-post-place-input .create-post-place-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); padding: 6px; border: 0; background: transparent; color: var(--tc-primary-700); width: 30px; height: 30px; }
+.create-post-place-input > button { white-space: nowrap; font-size: var(--tc-text-control); }
+.create-post-place-panel { z-index: 10000; margin: 0; overflow-y: auto; font-family: var(--tc-font-family); box-sizing: border-box; }
+.create-post-place-panel [role="listbox"] { max-height: 304px; }
+.create-post-place-panel [role="option"] { min-height: 38px; }
+.create-post-place-panel small { display: block; font-size: 12px; color: var(--tc-ink-600); }

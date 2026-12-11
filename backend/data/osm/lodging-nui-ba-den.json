@@ -1,0 +1,323 @@
+[
+  {
+    "id": "osm-node-6440346641",
+    "name": "KS. Thảo Nghi",
+    "type": "hotel",
+    "latitude": 11.3045436,
+    "longitude": 106.1415433,
+    "distanceMeters": 9334,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "KS. Thảo Nghi",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4583439989",
+    "name": "Nhà Nghỉ Hiểu My",
+    "type": "motel",
+    "latitude": 11.306856,
+    "longitude": 106.1311994,
+    "distanceMeters": 9567,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "Nhà Nghỉ Hiểu My",
+      "name:en": "hotel hieu my",
+      "phone": "0933839129",
+      "tourism": "motel",
+      "website": "http://khachsantayninh.com"
+    }
+  },
+  {
+    "id": "osm-node-13394314213",
+    "name": "HOTEL Cây Thị - Khách Sạn Tây Ninh",
+    "type": "hotel",
+    "latitude": 11.3218042,
+    "longitude": 106.1092003,
+    "distanceMeters": 9666,
+    "approximateCoordinates": false,
+    "address": "Căn C5 Khu Thương Mại Mai Anh, Trường Chinh, Tây Ninh, Tây Ninh",
+    "osmTags": {
+      "addr:city": "Tây Ninh",
+      "addr:housenumber": "Căn C5 Khu Thương Mại Mai Anh",
+      "addr:postcode": "84000",
+      "addr:province": "Tây Ninh",
+      "addr:street": "Trường Chinh",
+      "addr:subdistrict": "Phường 3",
+      "air_conditioning": "yes",
+      "branch": "Homestay Cây Thị",
+      "building:levels": "3",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "name": "HOTEL Cây Thị - Khách Sạn Tây Ninh",
+      "opening_hours": "24/7",
+      "payment:notes": "yes",
+      "payment:visa": "yes",
+      "phone": "+84 0358258577",
+      "reservation": "yes",
+      "rooms": "7",
+      "tourism": "hotel",
+      "website": "https://homestayphc.com/khach-san-cay-thi-tai-tay-ninh"
+    }
+  },
+  {
+    "id": "osm-node-10753465495",
+    "name": "Nhà Khách Cao Đài",
+    "type": "guest_house",
+    "latitude": 11.2991119,
+    "longitude": 106.1326541,
+    "distanceMeters": 10268,
+    "approximateCoordinates": false,
+    "address": "Đại lộ Phạm Hộ Pháp",
+    "osmTags": {
+      "addr:street": "Đại lộ Phạm Hộ Pháp",
+      "name": "Nhà Khách Cao Đài",
+      "name:vi": "Nhà Khách Đạo Cao Đài",
+      "opening_hours": "24/7",
+      "tourism": "guest_house"
+    }
+  },
+  {
+    "id": "osm-node-12100266844",
+    "name": "Indochina Hotel - Tây Ninh",
+    "type": "hotel",
+    "latitude": 11.3200939,
+    "longitude": 106.1009963,
+    "distanceMeters": 10448,
+    "approximateCoordinates": false,
+    "address": "PG2-12A, Đường 30 Tháng 4, Tây Ninh, Tây Ninh",
+    "osmTags": {
+      "addr:city": "Tây Ninh",
+      "addr:housenumber": "PG2-12A",
+      "addr:postcode": "84000",
+      "addr:province": "Tây Ninh",
+      "addr:street": "Đường 30 Tháng 4",
+      "addr:subdistrict": "Phường 3",
+      "air_conditioning": "yes",
+      "bar": "no",
+      "branch": "Tây Ninh",
+      "brand": "IDC",
+      "check_date": "2024-08-10",
+      "contact:facebook": "https://www.facebook.com/idchotel",
+      "contact:website": "https://sites.google.com/view/idchotel",
+      "description": "Indochina Hotel Tây Ninh là một khách sạn hiện đại nằm tại trung tâm thành phố Tây Ninh. Dưới đây là một số thông tin chi tiết về khách sạn:\n•\tĐịa chỉ: PG2-12A Shophouse Vincom, 30 Tháng 04, Kp1, P3, TP Tây Ninh, Tây Ninh, Việt Nam.",
+      "email": "koreanhotelresort@gmail.com",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "internet_access:ssid": "Korean Hotel",
+      "level": "4",
+      "mobile": "+84847030131",
+      "name": "Indochina Hotel - Tây Ninh",
+      "opening_hours": "24/7",
+      "operator": "CÔNG TY TNHH XÂY DỰNG VÀ PHÁT TRIỂN NHÀ Ở KOREAN ARCHITECTURE",
+      "payment:cash": "yes",
+      "payment:jcb": "yes",
+      "payment:mastercard": "yes",
+      "payment:paypal": "yes",
+      "payment:visa": "yes",
+      "payment:visa_debit": "yes",
+      "phone": "0847030131",
+      "reservation": "recommended",
+      "rooms": "7",
+      "smoking": "outside",
+      "stars": "3",
+      "tourism": "hotel",
+      "website": "https://www.booking.com/hotel/vn/korean-resort-tac-y-ninh1.vi.html",
+      "wheelchair": "no"
+    }
+  },
+  {
+    "id": "osm-node-12363453301",
+    "name": "Arina Hotel",
+    "type": "hotel",
+    "latitude": 11.3197093,
+    "longitude": 106.1008767,
+    "distanceMeters": 10486,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "Arina Hotel",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4437215289",
+    "name": "Thuy Oanh Motel",
+    "type": "guest_house",
+    "latitude": 11.3179965,
+    "longitude": 106.102015,
+    "distanceMeters": 10524,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "internet_access": "wlan",
+      "name": "Thuy Oanh Motel",
+      "name:vi": "Thuy Oanh Motel",
+      "tourism": "guest_house"
+    }
+  },
+  {
+    "id": "osm-node-6575801860",
+    "name": "Vinpearl hotel",
+    "type": "hotel",
+    "latitude": 11.3193862,
+    "longitude": 106.1004961,
+    "distanceMeters": 10541,
+    "approximateCoordinates": false,
+    "address": "90, Lê Duẩn, Tay Ninh, Tay Ninh",
+    "osmTags": {
+      "addr:city": "Tay Ninh",
+      "addr:district": "Tay Ninh",
+      "addr:housenumber": "90",
+      "addr:province": "Tay Ninh",
+      "addr:street": "Lê Duẩn",
+      "bar": "yes",
+      "brand": "Vinpearl",
+      "internet_access": "yes",
+      "name": "Vinpearl hotel",
+      "phone": "+84 2763728888",
+      "reservation": "yes",
+      "rooms": "127",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4437215191",
+    "name": "Nhat Quy Hotel",
+    "type": "hotel",
+    "latitude": 11.3179106,
+    "longitude": 106.0986625,
+    "distanceMeters": 10799,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "Nhat Quy Hotel",
+      "name:vi": "Nhat Quy Hotel",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-12785993785",
+    "name": "The Sun Hotel",
+    "type": "hotel",
+    "latitude": 11.3018477,
+    "longitude": 106.1139232,
+    "distanceMeters": 11031,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "The Sun Hotel",
+      "phone": "+842763773939",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4437215190",
+    "name": "Viet Phuong Hotel",
+    "type": "hotel",
+    "latitude": 11.3152102,
+    "longitude": 106.0979955,
+    "distanceMeters": 11056,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "internet_access": "wlan",
+      "name": "Viet Phuong Hotel",
+      "name:vi": "Viet Phuong Hotel",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4437215189",
+    "name": "Quyen Motel",
+    "type": "motel",
+    "latitude": 11.3150857,
+    "longitude": 106.0976265,
+    "distanceMeters": 11094,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "internet_access": "wlan",
+      "name": "Quyen Motel",
+      "name:vi": "Nha Nghi Quyen Motel",
+      "tourism": "motel"
+    }
+  },
+  {
+    "id": "osm-node-6093040186",
+    "name": "Massage Vieetnam",
+    "type": "apartment",
+    "latitude": 11.3064345,
+    "longitude": 106.1068071,
+    "distanceMeters": 11101,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "Massage Vieetnam",
+      "tourism": "apartment"
+    }
+  },
+  {
+    "id": "osm-way-664546727",
+    "name": "Nhà khách Hoa Hồng",
+    "type": "hotel",
+    "latitude": 11.31297584,
+    "longitude": 106.09394852,
+    "distanceMeters": 11548,
+    "approximateCoordinates": true,
+    "address": "2, Lê Văn Tám",
+    "osmTags": {
+      "addr:housenumber": "2",
+      "addr:street": "Lê Văn Tám",
+      "name": "Nhà khách Hoa Hồng",
+      "tourism": "hotel"
+    }
+  },
+  {
+    "id": "osm-node-4437179791",
+    "name": "Nguyen gia guesthouse",
+    "type": "guest_house",
+    "latitude": 11.3188439,
+    "longitude": 106.0884641,
+    "distanceMeters": 11585,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "internet_access": "wlan",
+      "name": "Nguyen gia guesthouse",
+      "tourism": "guest_house"
+    }
+  },
+  {
+    "id": "osm-node-4437215192",
+    "name": "Anh Duong Guesthouse",
+    "type": "guest_house",
+    "latitude": 11.3167508,
+    "longitude": 106.0812076,
+    "distanceMeters": 12356,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "internet_access": "wlan",
+      "name": "Anh Duong Guesthouse",
+      "tourism": "guest_house"
+    }
+  },
+  {
+    "id": "osm-node-6404659885",
+    "name": "nhà thảo",
+    "type": "guest_house",
+    "latitude": 11.2661694,
+    "longitude": 106.1387466,
+    "distanceMeters": 13483,
+    "approximateCoordinates": false,
+    "address": "",
+    "osmTags": {
+      "name": "nhà thảo",
+      "name:en": "thao’s house",
+      "tourism": "guest_house"
+    }
+  }
+]

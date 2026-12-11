@@ -1,3 +1,9 @@
+import CompanionTripSummary from "./CompanionTripSummary";
+import CommunityIcon from "./layout/CommunityIcon";
+import PostPhotoGallery from './PostPhotoGallery';
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import TranslatedText from "./TranslatedText";
+import { useLanguage } from "../contexts/LanguageContext";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import CommentSection from "./CommentSection";
@@ -17,6 +23,9 @@ interface PostDetailModalProps {
   onClose: () => void;
   onToggleLike: (postId: string) => void;
   onSharePost: (post: PostData) => void;
+  onEditPost?: ((post: PostData)=>void)|undefined;
+  onDeletePost?: ((postId: string)=>void)|undefined;
+  onManageTrip?: ((post: PostData)=>void)|undefined;
   onCommentsCountChange: (
     postId: string,
     count: number
@@ -31,8 +40,12 @@ function PostDetailModal({
   onClose,
   onToggleLike,
   onSharePost,
+  onEditPost,onDeletePost,onManageTrip,
   onCommentsCountChange,
 }: PostDetailModalProps) {
+  const { ui } = useSiteLanguage();
+  const { t, language } = useLanguage();
+  const locale = language === "vi" ? "vi-VN" : "en-US";
   // Khóa cuộn trang Home khi cửa sổ mở
   // và cho phép nhấn Escape để đóng.
   useEffect(() => {
@@ -72,30 +85,30 @@ function PostDetailModal({
     );
   };
 
+  if (!post.author?._id || typeof post.author.fullName !== "string") return null;
+
   return (
     <div
       className="post-detail-overlay"
       onMouseDown={onClose}
     >
       <section
-        className="post-detail-modal"
+        className={`post-detail-modal${post.postType === "companion_trip" ? " companion-post" : ""}`}
         onMouseDown={(event) =>
           event.stopPropagation()
         }
       >
         <header className="post-detail-header">
           <h2>
-            Bài viết của {post.author.fullName}
+            {t("postOf", { name: post.author.fullName })}
           </h2>
 
           <button
             className="close-post-detail"
             type="button"
-            aria-label="Đóng"
+            aria-label={t("close")}
             onClick={onClose}
-          >
-            ×
-          </button>
+          >{ui("×")}          </button>
         </header>
 
         <div className="post-detail-scroll">
@@ -103,7 +116,7 @@ function PostDetailModal({
            <Link
              className="feed-post-avatar author-avatar-link"
           to={`/users/${post.author._id}`}
-         title={`Xem trang cá nhân của ${post.author.fullName}`}
+         title={t("profileOf", { name: post.author.fullName })}
              onClick={onClose}
       >
            {post.author.avatarUrl ? (
@@ -130,11 +143,11 @@ function PostDetailModal({
               <div className="feed-post-meta">
                 {new Date(
                   post.createdAt
-                ).toLocaleString("vi-VN")}
+                ).toLocaleString(locale, post.postType === "companion_trip" ? {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"} : undefined)}
 
-                {post.location && (
+                {post.postType !== "companion_trip" && post.location && (
                   <>
-                    {" · "}📍 {post.location}
+                    {" · "}📍 <TranslatedText text={post.location} />
                   </>
                 )}
               </div>
@@ -143,53 +156,23 @@ function PostDetailModal({
 
           {post.content && (
             <p className="post-detail-content">
-              {post.content}
+              <TranslatedText text={post.content} preserve={[post.author.fullName]} />
             </p>
           )}
 
-          {post.imageUrls.length > 0 && (
-            <div
-              className={
-                post.imageUrls.length === 1
-                  ? "post-detail-images one-image"
-                  : post.imageUrls.length === 2
-                    ? "post-detail-images two-images"
-                    : "post-detail-images many-images"
-              }
-            >
-              {post.imageUrls.map(
-                (imageUrl, index) => (
-                  <div
-                    className="post-detail-image-item"
-                    key={`${post._id}-${index}`}
-                  >
-                    <img
-                      src={imageUrl}
-                      alt={`Ảnh bài viết ${index + 1}`}
-                    />
+          <PostPhotoGallery onEditPost={currentUser._id === post.author._id && post.postType !== 'companion_trip' && onEditPost ? ()=>onEditPost(post):undefined} onDeletePost={currentUser._id === post.author._id && post.postType !== 'companion_trip' && onDeletePost ? ()=>onDeletePost(post._id):undefined} onManageTrip={currentUser._id === post.author._id && post.postType === 'companion_trip' && post.trip && onManageTrip ? ()=>onManageTrip(post):undefined} createdAt={post.createdAt} postId={post._id} initialPhotoId={new URLSearchParams(window.location.search).get("photo") ?? undefined} authorAvatar={post.author?.avatarUrl} content={post.content} renderComments={(photoId,onCount)=>currentUser ? <CommentSection key={photoId} photoId={photoId} inputId={`photo-comment-${photoId}`} postId={post._id} currentUserId={currentUser._id} currentUserName={currentUser.fullName || ''} currentUserAvatar={currentUser.avatarUrl} onCommentsCountChange={onCount}/> : null} images={post.imageUrls ?? []} authorName={post.author?.fullName ?? ""} likes={post.likes?.length ?? 0} comments={post.commentsCount ?? 0} shares={post.sharesCount ?? 0} liked={isLiked} liking={isLiking} onLike={()=>onToggleLike(post._id)} onComment={()=>document.getElementById(`comment-${post._id}`)?.focus()} onShare={()=>onSharePost(post)} />
 
-                    {index === 3 &&
-                      post.imageUrls.length > 4 && (
-                        <div className="more-images">
-                          +{post.imageUrls.length - 4}
-                        </div>
-                      )}
-                  </div>
-                )
-              )}
-            </div>
-          )}
-
-          <div className="feed-post-actions compact-actions">
+{post.postType === "companion_trip" && post.trip && <CompanionTripSummary trip={post.trip}/>}
+<div className="feed-post-actions compact-actions">
   {/* Thích */}
-  <button
+  <button title={isLiked ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")} aria-label={isLiked ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")}
     className={
       isLiked
         ? "compact-action liked"
         : "compact-action"
     }
     type="button"
-    aria-label="Thích bài viết"
+   
     aria-pressed={isLiked}
     disabled={isLiking}
     onClick={() => onToggleLike(post._id)}
@@ -198,11 +181,9 @@ function PostDetailModal({
       <span>...</span>
     ) : (
       <>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 10v11H3V10h4Zm4.3 11H9V10.2l3.8-7.1c.4-.8 1.4-1.2 2.2-.8.7.3 1.1 1.1.9 1.8L15 8h4.3c1.5 0 2.6 1.4 2.2 2.8l-2.1 7.5c-.4 1.6-1.9 2.7-3.5 2.7h-4.6Z" />
-        </svg>
+        <CommunityIcon name="heart" active={isLiked}/>
 
-        <span>{post.likes.length}</span>
+        <span>{language === "vi" ? "Yêu thích" : "Love"}</span><span>{post.likes.length}</span>
       </>
     )}
   </button>
@@ -211,7 +192,7 @@ function PostDetailModal({
   <button
     className="compact-action"
     type="button"
-    title="Bình luận"
+    title={t("comments")}
     onClick={() => {
       document
         .getElementById(`comment-${post._id}`)
@@ -229,7 +210,7 @@ function PostDetailModal({
   <button
     className="compact-action"
     type="button"
-    title="Chia sẻ"
+    title={t("share")}
     onClick={() => onSharePost(post)}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,7 +1,18 @@
-import { useEffect, useState } from "react";
+import HomeCarousel from "../components/HomeCarousel";
+import HomeDiscovery, {HomeHero, RecruitingTrips} from "../components/HomeDiscovery";
+import "../styles/travelHome.css";
+import CommentSection from '../components/CommentSection';
+import PostPhotoGallery from '../components/PostPhotoGallery';
+import { subscribeRealtimeRefresh } from "../hooks/subscribeRealtimeRefresh";
+import PostShareMenu from "../components/PostShareMenu";
+import { useTripUpdates } from "../hooks/useTripUpdates";
+import TranslatedText from "../components/TranslatedText";
+import { useLanguage, type InterfaceMessage } from "../contexts/LanguageContext";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Link,
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import axiosClient from "../api/axiosClient";
@@ -11,6 +22,9 @@ import CreatePostModal, {
 import EditPostModal from "../components/EditPostModal";
 import PostDetailModal from "../components/PostDetailModal";
 import "../styles/home.css";
+import "../styles/homeStoryCards.css";
+import CommunityLayout from "../components/layout/CommunityLayout";
+import CommunityIcon from "../components/layout/CommunityIcon";
 import socketClient from "../socketClient";
 
 interface UserData {
@@ -33,6 +47,8 @@ type FeedPostData = PostData & {
 interface PostsResponse {
   success: boolean;
   posts: FeedPostData[];
+  nextCursor: string | null;
+  hasMore: boolean;
 }
 
 interface LikePostResponse {
@@ -42,11 +58,7 @@ interface LikePostResponse {
   likesCount: number;
   likes: string[];
 }
-interface SharePostResponse {
-  success: boolean;
-  message: string;
-  sharesCount: number;
-}
+
 
 interface UnreadNotificationResponse {
   success: boolean;
@@ -56,8 +68,14 @@ interface PendingInvitationCountResponse {
   success: boolean;
   pendingCount: number;
 }
+
+const isStory=(post:FeedPostData):boolean=>post.postType!=="companion_trip";
 function HomePage() {
+  const tripRevision = useTripUpdates();
+  const { t, language } = useLanguage();
+  const locale = language === "vi" ? "vi-VN" : "en-US";
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [user, setUser] =
     useState<UserData | null>(null);
@@ -80,7 +98,7 @@ function HomePage() {
   const [deletingPostId, setDeletingPostId] =
     useState<string | null>(null);
 
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<InterfaceMessage>(null);
 
   const [likingPostId, setLikingPostId] =
     useState<string | null>(null);
@@ -122,14 +140,14 @@ function HomePage() {
         );
       } catch (error: any) {
         setMessage(
-          error.response?.data?.message ||
-            "Không thể lấy thông tin người dùng"
+          (error.response?.data?.message ? { text: error.response.data.message } : { key: "loadUserError" })
         );
 
         if (error.response?.status === 401) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
-          navigate("/login");
+          const returnTo = window.location.pathname + window.location.search + window.location.hash;
+          navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, { replace: true });
         }
       } finally {
         setIsLoading(false);
@@ -140,51 +158,142 @@ function HomePage() {
   }, [navigate]);
 
   // Lấy danh sách bài viết
-  useEffect(() => {
-    const getPosts = async () => {
-      try {
-        const response =
-          await axiosClient.get<PostsResponse>(
-            "/posts"
-          );
-
-        setPosts(response.data.posts);
-      } catch (error: any) {
-        setMessage(
-          error.response?.data?.message ||
-            "Không thể lấy danh sách bài viết"
-        );
-      } finally {
-        setIsLoadingPosts(false);
+  const unavailablePostIds = useRef(new Set<string>());
+  const [feedCursor, setFeedCursor] = useState<string | null>(null);
+  const [hasMorePosts, setHasMorePosts] = useState(true);
+  const [feedError, setFeedError] = useState(false);
+  const [loadingMorePosts, setLoadingMorePosts] = useState(false);
+  const feedRequest = useRef<AbortController | null>(null);
+  const [feedReset, setFeedReset] = useState(0);
+  const loadFeed = useCallback(async (cursor: string | null) => {
+    if (feedRequest.current) return;
+    const controller = new AbortController();
+    feedRequest.current = controller;
+    setFeedError(false);
+    if (cursor) setLoadingMorePosts(true); else setIsLoadingPosts(true);
+    try {
+      const { data } = await axiosClient.get<PostsResponse>("/posts", {
+        params: cursor ? { cursor, storiesOnly: true } : { storiesOnly: true }, signal: controller.signal,
+      });
+      if (controller.signal.aborted) return;
+      setPosts(current => {
+        const seen = new Set(current.map(post => post._id));
+        return [...current, ...data.posts.filter(post => {
+          if (post.postType === "companion_trip" || !post.author?._id || seen.has(post._id) || unavailablePostIds.current.has(post._id)) return false;
+          seen.add(post._id); return true;
+        })];
+      });
+      setFeedCursor(data.nextCursor);
+      setHasMorePosts(data.hasMore);
+    } catch {
+      if (!controller.signal.aborted) setFeedError(true);
+    } finally {
+      if (feedRequest.current === controller) {
+        feedRequest.current = null;
+        setIsLoadingPosts(false); setLoadingMorePosts(false);
       }
-    };
-
-    getPosts();
+    }
   }, []);
-  // Tự mở bài viết từ đường link chia sẻ.
   useEffect(() => {
-    if (posts.length === 0) {
-      return;
-    }
+    void loadFeed(null);
+    return () => { feedRequest.current?.abort(); feedRequest.current = null; };
+  }, [loadFeed]);
+  const requestedPostId = new URLSearchParams(location.search).get("post");
+  const postsRef = useRef(posts);
+  postsRef.current = posts;
+  const [postLoadState, setPostLoadState] = useState<"idle" | "loading" | "unavailable" | "error">("idle");
+  useEffect(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+    setSelectedPost(null);
+    setPostLoadState("idle");
+    if (!requestedPostId) return;
+    const cached = postsRef.current.find(post => post._id === requestedPostId && post.author?._id);
+    if (cached) { setSelectedPost(cached); return; }
+    setPostLoadState("loading");
+    axiosClient.get<{ post: PostData }>(`/posts/${encodeURIComponent(requestedPostId)}`, { signal: controller.signal })
+      .then(({ data }) => {
+        if (cancelled) return;
+        if (!data.post?.author?._id) { setPostLoadState("unavailable"); return; }
+        setSelectedPost(data.post);
+        setPostLoadState("idle");
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        const status = (error as { response?: { status?: number } }).response?.status;
+        setPostLoadState(status === 403 || status === 404 ? "unavailable" : "error");
+      });
+    return () => { cancelled = true; controller.abort(); };
+  }, [requestedPostId, location.key]);
 
-    const searchParams = new URLSearchParams(
-      window.location.search
-    );
-
-    const sharedPostId = searchParams.get("post");
-
-    if (!sharedPostId) {
-      return;
-    }
-
-    const sharedPost = posts.find(
-      (post) => post._id === sharedPostId
-    );
-
-    if (sharedPost) {
-      setSelectedPost(sharedPost);
-    }
-  }, [posts]);
+  const selectedPostRef = useRef(selectedPost);
+  selectedPostRef.current = selectedPost;
+  useEffect(() => {
+    let active = true;
+    const pending = new Map<string, boolean>();
+    let running = false;
+    const controller = new AbortController();
+    const refresh = async () => {
+      if (running) return;
+      running = true;
+      try {
+        while (active && pending.size) {
+          const [postId, insert] = pending.entries().next().value!;
+          pending.delete(postId);
+          try {
+            const { data } = await axiosClient.get<{ post: FeedPostData }>(`/posts/${encodeURIComponent(postId)}`, { signal: controller.signal });
+            if (!active) return;
+            if (!data.post?.author?._id) continue;
+            unavailablePostIds.current.delete(postId);
+            setPosts(current => current.some(post => post._id === postId)
+              ? current.map(post => post._id === postId ? data.post : post)
+              : insert && data.post.postType !== "companion_trip" ? [data.post, ...current].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b._id.localeCompare(a._id)) : current);
+            setSelectedPost(current => current?._id === postId ? data.post : current);
+          } catch (error: unknown) {
+            if (!active) return;
+            const status = (error as { response?: { status?: number } }).response?.status;
+            if (status === 403 || status === 404) {
+              unavailablePostIds.current.add(postId);
+              setPosts(current => current.filter(post => post._id !== postId));
+              if (selectedPostRef.current?._id === postId) {
+                setSelectedPost(null);
+                setPostLoadState("unavailable");
+              }
+            }
+          }
+        }
+      } finally { running = false; }
+    };
+    const onPostUpdated = (event: { postId: string; eventType: string }) => {
+      if (!event || typeof event.postId !== "string") return;
+      const insert = event.eventType === "post-created";
+      if (!insert && !postsRef.current.some(post => post._id === event.postId) && selectedPostRef.current?._id !== event.postId) return;
+      pending.set(event.postId, insert || pending.get(event.postId) === true);
+      void refresh();
+    };
+    const stopReconnect = subscribeRealtimeRefresh(["friendship-updated"], async () => {
+      const boundary = postsRef.current.at(-1)?._id;
+      let cursor: string | null = null;
+      do {
+        const response: { data: PostsResponse } = await axiosClient.get<PostsResponse>("/posts", {
+          params: cursor ? { cursor, storiesOnly: true } : { storiesOnly: true }, signal: controller.signal,
+        });
+        if (!active) return;
+        response.data.posts.forEach(post => pending.set(post._id, true));
+        if (!boundary || response.data.posts.some(post => post._id === boundary)) break;
+        cursor = response.data.nextCursor;
+      } while (cursor && active);
+      postsRef.current.forEach(post => { if (!pending.has(post._id)) pending.set(post._id, false); });
+      if (selectedPostRef.current) pending.set(selectedPostRef.current._id, false);
+      await refresh();
+    });
+    socketClient.on("post-updated", onPostUpdated);
+    return () => {
+      stopReconnect();
+      active = false; controller.abort(); pending.clear();
+      socketClient.off("post-updated", onPostUpdated);
+    };
+  }, []);
 
   // Lấy số thông báo chưa đọc và kiểm tra
   // thông báo mới sau mỗi 15 giây.
@@ -253,17 +362,13 @@ function HomePage() {
         invitationIntervalId
       );
     };
-  }, []);
+  }, [tripRevision]);
 
   // Kết nối Socket.IO để nhận thông báo ngay lập tức.
   useEffect(() => {
     if (!user?._id) {
       return;
     }
-
-    const joinNotificationRoom = () => {
-      socketClient.emit("join-user", user._id);
-    };
 
     const handleNewNotification = () => {
       setUnreadNotificationCount(
@@ -272,27 +377,15 @@ function HomePage() {
     };
 
     socketClient.on(
-      "connect",
-      joinNotificationRoom
-    );
-
-    socketClient.on(
       "new-notification",
       handleNewNotification
     );
 
     if (!socketClient.connected) {
       socketClient.connect();
-    } else {
-      joinNotificationRoom();
     }
 
     return () => {
-      socketClient.off(
-        "connect",
-        joinNotificationRoom
-      );
-
       socketClient.off(
         "new-notification",
         handleNewNotification
@@ -300,22 +393,16 @@ function HomePage() {
     };
   }, [user?._id]);
 
-  const handleLogout = () => {
-    socketClient.disconnect();
 
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-
-    navigate("/login");
-  };
 
   // Thêm bài mới lên đầu danh sách
   const handlePostCreated = (
     newPost: PostData
   ) => {
+    setFeedReset(n=>n+1);
     setPosts((currentPosts) => [
       { ...newPost, commentsCount: 0 },
-      ...currentPosts,
+      ...currentPosts.filter(post => post._id !== newPost._id),
     ]);
   };
 
@@ -331,10 +418,10 @@ function HomePage() {
       )
     );
 
-    setMessage("Cập nhật bài viết thành công");
+    setMessage({ key: "postUpdated" });
 
     window.setTimeout(() => {
-      setMessage("");
+      setMessage(null);
     }, 2000);
   };
 
@@ -343,7 +430,7 @@ function HomePage() {
     postId: string
   ) => {
     const isConfirmed = window.confirm(
-      "Bạn có chắc chắn muốn xóa bài viết này không?"
+      t("confirmDeletePost")
     );
 
     if (!isConfirmed) {
@@ -365,15 +452,14 @@ function HomePage() {
         setSelectedPost(null);
       }
 
-      setMessage("Xóa bài viết thành công");
+      setMessage({ key: "postDeleted" });
 
       window.setTimeout(() => {
-        setMessage("");
+        setMessage(null);
       }, 2000);
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể xóa bài viết"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "deletePostError" })
       );
     } finally {
       setDeletingPostId(null);
@@ -392,6 +478,7 @@ function HomePage() {
           `/posts/${postId}/like`
         );
 
+      setSelectedPost(current => current?._id === postId ? { ...current, likes: response.data.likes } : current);
       setPosts((currentPosts) =>
         currentPosts.map((post) =>
           post._id === postId
@@ -404,8 +491,7 @@ function HomePage() {
       );
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể thích bài viết"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "likePostError" })
       );
     } finally {
       setLikingPostId(null);
@@ -428,7 +514,7 @@ function HomePage() {
       return (
         <img
           src={user.avatarUrl}
-          alt={`Ảnh đại diện của ${user.fullName}`}
+          alt={t("avatarOf", { name: user.fullName })}
         />
       );
     }
@@ -436,25 +522,8 @@ function HomePage() {
     return getFirstLetter();
   };
 
-  const formatTripDate = (
-    dateValue: string
-  ) => {
-    return new Date(dateValue).toLocaleDateString(
-      "vi-VN"
-    );
-  };
 
-  const formatTripBudget = (budget: number) => {
-    if (!budget) {
-      return "Chưa cập nhật";
-    }
 
-    return new Intl.NumberFormat("vi-VN", {
-      style: "currency",
-      currency: "VND",
-      maximumFractionDigits: 0,
-    }).format(budget);
-  };
 
   // Kiểm tra tài khoản hiện tại đã thích bài viết chưa
   const hasUserLikedPost = (
@@ -471,7 +540,7 @@ function HomePage() {
 
   // Luôn lấy dữ liệu mới nhất của bài đang mở
   // để số lượt thích trong cửa sổ cập nhật ngay.
-  const currentSelectedPost = selectedPost
+  const currentSelectedPost = selectedPost && (!requestedPostId || selectedPost._id === requestedPostId)
     ? posts.find(
         (post) =>
           post._id === selectedPost._id
@@ -484,6 +553,7 @@ function HomePage() {
     postId: string,
     count: number
   ) => {
+    setSelectedPost(current => current?._id === postId ? { ...current, commentsCount: count } : current);
     setPosts((currentPosts) =>
       currentPosts.map((post) =>
         post._id === postId
@@ -495,81 +565,25 @@ function HomePage() {
       )
     );
   };
- const handleSharePost = async (
-  post: PostData
-) => {
-  const postUrl =
-    `${window.location.origin}/home?post=${post._id}`;
+ const [shareTarget, setShareTarget] = useState<PostData | null>(null);
+  const handleSharePost = (post: PostData) => setShareTarget(post);
 
-  try {
-    const isMobile =
-      /Android|iPhone|iPad|iPod/i.test(
-        navigator.userAgent
-      );
-
-    if (isMobile && navigator.share) {
-      await navigator.share({
-        title: `Bài viết của ${post.author.fullName}`,
-        text: post.content,
-        url: postUrl,
-      });
-    } else {
-      await navigator.clipboard.writeText(
-        postUrl
-      );
-
-      window.alert(
-        "Đã sao chép đường dẫn bài viết"
-      );
-    }
-
-    // Gọi Backend để tăng số lượt chia sẻ
-    const response =
-      await axiosClient.patch<SharePostResponse>(
-        `/posts/${post._id}/share`
-      );
-
-    // Cập nhật số ngay trên giao diện
-    setPosts((currentPosts) =>
-      currentPosts.map((currentPost) =>
-        currentPost._id === post._id
-          ? {
-              ...currentPost,
-              sharesCount:
-                response.data.sharesCount,
-            }
-          : currentPost
-      )
-    );
-  } catch (error: any) {
-    if (error?.name === "AbortError") {
-      return;
-    }
-
-    console.error("Lỗi chia sẻ:", error);
-
-    setMessage(
-      error.response?.data?.message ||
-        "Không thể chia sẻ bài viết"
-    );
-  }
-};
   // Đóng chi tiết và xóa mã bài viết khỏi URL.
   const handleClosePostDetail = () => {
     setSelectedPost(null);
+    setPostLoadState("idle");
 
-    const currentUrl = new URL(
-      window.location.href
-    );
-
-    currentUrl.searchParams.delete("post");
-
-    window.history.replaceState(
-      {},
-      "",
-      `${currentUrl.pathname}${currentUrl.search}`
-    );
+    const searchParams = new URLSearchParams(location.search);
+    searchParams.delete("post");
+    searchParams.delete("photo");
+    const search = searchParams.toString();
+    navigate({
+      pathname: location.pathname,
+      search: search ? "?" + search : "",
+      hash: location.hash,
+    }, { replace: true });
   };
+
 
   if (isLoading) {
     return (
@@ -580,7 +594,7 @@ function HomePage() {
             textAlign: "center",
           }}
         >
-          Đang tải thông tin...
+          {t("loadingInfo")}
         </p>
       </div>
     );
@@ -588,271 +602,71 @@ function HomePage() {
 
   return (
     <div className="home-page">
-      <header className="home-header">
-        <div className="header-left">
-          <button
-            className="hamburger-button"
-            type="button"
-            aria-label="Mở menu"
-            onClick={() =>
-              setIsSideMenuOpen(true)
-            }
-          >
-            ☰
-
-            {unreadNotificationCount > 0 && (
-              <span className="hamburger-notification-badge">
-                {unreadNotificationCount > 99
-                  ? "99+"
-                  : unreadNotificationCount}
-              </span>
-            )}
-          </button>
-
-          <div className="home-brand">
-            Travel Community
-          </div>
-        </div>
-
-        <nav className="home-navigation">
-          <Link className="active" to="/home">
-            Trang chủ
-          </Link>
-
-          <Link to="/explore">Khám phá</Link>
-
-          <Link to="/trips">Chuyến đi</Link>
-
-          <Link to="/companions">
-            Tìm bạn đồng hành
-          </Link>
-        </nav>
-
-        <div className="header-user">
-          <div className="user-avatar">
-            {renderAvatar()}
-          </div>
-
-          <span>{user?.fullName}</span>
-        </div>
-      </header>
-
-      {isSideMenuOpen && (
-        <div
-          className="side-menu-overlay"
-          onMouseDown={() =>
-            setIsSideMenuOpen(false)
-          }
-        >
-          <aside
-            className="side-drawer"
-            onMouseDown={(event) =>
-              event.stopPropagation()
-            }
-          >
-            <div className="side-drawer-header">
-              <h2>Menu</h2>
-
-              <button
-                type="button"
-                aria-label="Đóng menu"
-                onClick={() =>
-                  setIsSideMenuOpen(false)
-                }
-              >
-                ×
-              </button>
-            </div>
-
-            <div className="drawer-profile">
-              <div className="profile-avatar">
-                {renderAvatar()}
-              </div>
-
-              <h2>{user?.fullName}</h2>
-              <p>{user?.email}</p>
-            </div>
-
-            <nav className="drawer-menu">
-             <button
-              type="button"
-                onClick={() => {
-               setIsSideMenuOpen(false);
-
-              if (user?._id) {
-                navigate(`/users/${user._id}`);
-              }
-               }}
-              >
-                 <span>👤</span>
-                 Trang cá nhân
-</button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  navigate("/trips");
-                }}
-              >
-                <span>🧳</span>
-                Chuyến đi của tôi
-              </button>
-
-              <button
-                className="notification-menu-button"
-                type="button"
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  navigate("/trip-invitations");
-                }}
-              >
-                <span>💌</span>
-                <span>Lời mời chuyến đi</span>
-
-                {pendingInvitationCount > 0 && (
-                  <strong className="notification-menu-badge">
-                    {pendingInvitationCount > 99
-                      ? "99+"
-                      : pendingInvitationCount}
-                  </strong>
-                )}
-              </button>
-
-              <button
-                className="notification-menu-button"
-                type="button"
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  navigate("/notifications");
-                }}
-              >
-                <span>🔔</span>
-                <span>Thông báo</span>
-
-                {unreadNotificationCount > 0 && (
-                  <strong className="notification-menu-badge">
-                    {unreadNotificationCount > 99
-                      ? "99+"
-                      : unreadNotificationCount}
-                  </strong>
-                )}
-              </button>
-
-              <button type="button">
-                <span>⚙️</span>
-                Cài đặt
-              </button>
-
-              <button
-                className="drawer-logout-button"
-                type="button"
-                onClick={handleLogout}
-              >
-                <span>↪</span>
-                Đăng xuất
-              </button>
-            </nav>
-          </aside>
-        </div>
-      )}
-
-      <main className="home-content">
+      <CommunityLayout
+        currentUserId={user?._id}
+        header={{
+          fullName: user?.fullName,
+          avatar: renderAvatar(),
+          pendingInvitationCount,
+          unreadNotificationCount,
+          isSideMenuOpen,
+          onOpenMenu: () => setIsSideMenuOpen(true),
+        }}
+        beforeContent={<HomeHero/>}
+      >
+        <HomeDiscovery/>
+        <div className="home-journal-layout">
+        <RecruitingTrips revision={tripRevision}/>
         <section className="main-feed">
-          <div className="welcome-banner">
-            <h1>
-              Xin chào, {user?.fullName}! 👋
-            </h1>
 
-            <p>
-              Hôm nay bạn muốn khám phá địa điểm nào?
-              Hãy chia sẻ hành trình của mình với cộng
-              đồng.
-            </p>
+          <header className="home-feed-heading">
+            <h2><CommunityIcon name="image"/>{language === 'vi' ? 'C\u00e2u chuy\u1ec7n du l\u1ecbch' : 'Travel stories'}</h2>
+          </header>
+
+          <div className="home-story-composer">
+            <span className="home-story-camera" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 9h6l2-4h6l2 4h6a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z"/><circle cx="16" cy="18" r="6"/><path d="M16 20.5l-2.8-2.6a1.7 1.7 0 0 1 2.8-1.8 1.7 1.7 0 0 1 2.8 1.8L16 20.5Z" fill="currentColor" stroke="none"/></svg></span>
+            <div className="home-story-copy"><strong>{language==='vi'?'Chia sẻ hành trình của bạn':'Share your journey'}</strong><p>{language==='vi'?'Lưu giữ những khoảnh khắc đáng nhớ.':'Keep your memorable moments.'}</p></div>
+            <button type="button" onClick={()=>setIsCreatePostOpen(true)}><CommunityIcon name="pencil"/>{language==='vi'?'Đăng bài':'Write a story'}</button>
           </div>
-
           {message && (
             <div className="home-card home-message">
-              <p>{message}</p>
+              <p>{message && ("key" in message ? t(message.key) : <TranslatedText text={message.text} />)}</p>
             </div>
           )}
 
-          <div className="home-card create-post">
-            <div className="create-post-top">
-              <div className="user-avatar">
-                {renderAvatar()}
-              </div>
-
-              <button
-                className="post-input"
-                type="button"
-                onClick={() =>
-                  setIsCreatePostOpen(true)
-                }
-              >
-                Bạn đang nghĩ gì về chuyến đi sắp tới?
-              </button>
-            </div>
-
-            <div className="post-actions">
-              <button
-                type="button"
-                onClick={() =>
-                  setIsCreatePostOpen(true)
-                }
-              >
-                📷 Hình ảnh
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setIsCreatePostOpen(true)
-                }
-              >
-                📍 Địa điểm
-              </button>
-
-              <button type="button">
-                🗺️ Chuyến đi
-              </button>
-            </div>
-          </div>
-
           {isLoadingPosts ? (
             <div className="home-card empty-feed">
-              <p>Đang tải bài viết...</p>
+              <p>{t("loadingPosts")}</p>
             </div>
-          ) : posts.length === 0 ? (
+          ) : posts.filter(post=>post.postType!=="companion_trip").length === 0 && !feedError ? (
             <div className="home-card empty-feed">
               <div className="empty-feed-icon">
                 🌏
               </div>
 
-              <h3>Chưa có bài viết nào</h3>
+              <h3>{t("noPosts")}</h3>
 
               <p>
-                Hãy trở thành người đầu tiên chia sẻ
-                trải nghiệm du lịch với cộng đồng.
+                {t("firstPostIntro")}
               </p>
             </div>
           ) : (
-            <div className="post-list">
-              {posts.map((post) => (
+            <HomeCarousel label={language==='vi'?'Câu chuyện du lịch':'Travel stories'} className="home-post-carousel" trackClass="post-list" count={posts.filter(post=>post.postType!=="companion_trip").length} hasMore={hasMorePosts} onMore={()=>{if(!loadingMorePosts&&!isLoadingPosts&&!feedError)void loadFeed(feedCursor);}} resetKey={feedReset}>
+              {[...posts].filter(post => isStory(post) && post.author?._id && typeof post.author.fullName === "string").sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).map((post) => (
                 <article
-                  className="home-card feed-post"
+                  className={`home-card feed-post${post.postType === "companion_trip" ? " companion-post" : ""}`}
                   key={post._id}
                 >
                   <div className="feed-post-header">
                   <Link
               className="feed-post-avatar author-avatar-link"
                to={`/users/${post.author._id}`}
-                  title={`Xem trang cá nhân của ${post.author.fullName}`}
+                  title={t("profileOf", { name: post.author.fullName })}
             >
                {post.author.avatarUrl ? (
             <img
                src={post.author.avatarUrl}
-                  alt={`Ảnh của ${post.author.fullName}`}
+                  alt={t("photoOf", { name: post.author.fullName })}
              />
              ) : (
                   post.author.fullName
@@ -871,24 +685,10 @@ function HomePage() {
                         </Link>
 
                       <div className="feed-post-meta">
-                        {new Date(
-                          post.createdAt
-                        ).toLocaleString("vi-VN")}
-
-                        {post.location && (
-                          <>
-                            {" · "}📍{" "}
-                            {post.location}
-                          </>
-                        )}
+                        <time dateTime={post.createdAt}>{new Date(post.createdAt).toLocaleString(locale, {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:false})}</time>
                       </div>
 
-                      {post.postType ===
-                        "companion_trip" && (
-                        <span className="companion-post-label">
-                          🧭 Đang tìm bạn đồng hành
-                        </span>
-                      )}
+
                     </div>
 
                     {user?._id ===
@@ -897,7 +697,7 @@ function HomePage() {
                         <button
                           className="post-options-button"
                           type="button"
-                          aria-label="Tùy chọn bài viết"
+                          aria-label={t("postOptions")}
                           onClick={(event) => {
                             event.stopPropagation();
 
@@ -909,7 +709,9 @@ function HomePage() {
                             );
                           }}
                         >
-                          ⋯
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+                          </svg>
                         </button>
 
                         {openPostMenuId ===
@@ -927,8 +729,8 @@ function HomePage() {
                                   );
                                 }}
                               >
-                                <span>🧳</span>
-                                Quản lý chuyến đi
+                                <CommunityIcon name="map"/>
+                                {t("manageTrip")}
                               </button>
                             ) : (
                               <>
@@ -939,8 +741,8 @@ function HomePage() {
                                     setEditingPost(post);
                                   }}
                                 >
-                                  <span>✏️</span>
-                                  Sửa bài viết
+                                  <CommunityIcon name="pencil"/>
+                                  {t("editPost")}
                                 </button>
 
                                 <button
@@ -957,12 +759,12 @@ function HomePage() {
                                     );
                                   }}
                                 >
-                                  <span>🗑️</span>
+                                  <CommunityIcon name="trash"/>
 
                                   {deletingPostId ===
                                   post._id
-                                    ? "Đang xóa..."
-                                    : "Xóa bài viết"}
+                                    ? t("deleting")
+                                    : t("deletePost")}
                                 </button>
                               </>
                             )}
@@ -972,112 +774,21 @@ function HomePage() {
                     )}
                   </div>
 
-                  <p className="feed-post-content">
-                    {post.content}
-                  </p>
+                  <button type="button" className="feed-post-content journal-story-text" onClick={()=>setSelectedPost(post)} aria-label={language === 'vi' ? 'Xem câu chuyện' : 'Read story'}>
+                    <TranslatedText text={post.content} preserve={[post.author.fullName]} />
+                  </button>
 
-                  {post.imageUrls?.length > 0 && (
-                    <div
-                      className={`feed-post-images ${
-                        post.imageUrls.length === 1
-                          ? "one-image"
-                          : post.imageUrls.length === 2
-                            ? "two-images"
-                            : "many-images"
-                      }`}
-                    >
-                      {post.imageUrls.map(
-                        (imageUrl, index) => (
-                          <img
-                            key={`${post._id}-${index}`}
-                            src={imageUrl}
-                            alt="Ảnh bài viết"
-                          />
-                        )
-                      )}
-                    </div>
-                  )}
+                  <div className="story-card-media">
+                  {!post.imageUrls?.length&&<button type="button" className="home-story-no-image" aria-label={language==='vi'?'Xem câu chuyện':'Read story'} onClick={()=>setSelectedPost(post)}><CommunityIcon name="image"/></button>}
+                  <PostPhotoGallery onEditPost={user?._id === post.author._id && post.postType !== 'companion_trip' ? ()=>setEditingPost(post):undefined} onDeletePost={user?._id === post.author._id && post.postType !== 'companion_trip' ? ()=>{void handleDeletePost(post._id);}:undefined} onManageTrip={user?._id === post.author._id && post.postType === 'companion_trip' && post.trip ? ()=>navigate(`/trips/${post.trip?._id}`):undefined} createdAt={post.createdAt} postId={post._id} authorAvatar={post.author?.avatarUrl} content={post.content} renderComments={(photoId,onCount)=>user ? <CommentSection key={photoId} photoId={photoId} inputId={`photo-comment-${photoId}`} postId={post._id} currentUserId={user._id} currentUserName={user.fullName || ''} currentUserAvatar={user.avatarUrl} onCommentsCountChange={onCount}/> : null} images={post.imageUrls ?? []} authorName={post.author?.fullName ?? ""} likes={post.likes?.length ?? 0} comments={post.commentsCount ?? 0} shares={post.sharesCount ?? 0} liked={hasUserLikedPost(post)} liking={likingPostId===post._id} onLike={()=>handleToggleLike(post._id)} onComment={()=>setSelectedPost(post)} onShare={()=>handleSharePost(post)} />
+                    {post.location && <span className="story-card-location"><CommunityIcon name="pin"/><span><TranslatedText text={post.location}/></span></span>}
+                    <button type="button" className={`story-card-heart${hasUserLikedPost(post)?' is-liked':''}`} aria-pressed={hasUserLikedPost(post)} aria-label={hasUserLikedPost(post)?(language==='vi'?'Bỏ yêu thích':'Remove love'):(language==='vi'?'Yêu thích':'Love')} disabled={likingPostId===post._id} onClick={()=>handleToggleLike(post._id)}><CommunityIcon name="heart" active={hasUserLikedPost(post)}/></button>
+                  </div>
 
-                  {post.postType ===
-                    "companion_trip" &&
-                    post.trip && (
-                    <section className="companion-trip-summary">
-                      <div className="companion-trip-heading">
-                        <div>
-                          <span className="companion-trip-eyebrow">
-                            CHUYẾN ĐI ĐANG TUYỂN THÀNH VIÊN
-                          </span>
 
-                          <h3>{post.trip.title}</h3>
-                        </div>
-
-                        <span
-                          className="companion-trip-capacity"
-                          style={{
-                            width: "fit-content",
-                            minWidth: "max-content",
-                            maxWidth: "max-content",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flex: "0 0 auto",
-                            padding: "9px 16px",
-                            margin: 0,
-                            color: "#955400",
-                            background: "#ffedb5",
-                            borderRadius: "999px",
-                            fontSize: "17px",
-                            fontWeight: 800,
-                            lineHeight: 1.15,
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {Math.min(
-                            post.trip.members.length + 1,
-                            post.trip.maxMembers
-                          )}
-                          /{post.trip.maxMembers} người
-                        </span>
-                      </div>
-
-                      <div className="companion-trip-information">
-                        <span>
-                          📍 {post.trip.destination}
-                        </span>
-
-                        <span>
-                          📅 {formatTripDate(
-                            post.trip.startDate
-                          )}{" "}
-                          - {formatTripDate(
-                            post.trip.endDate
-                          )}
-                        </span>
-
-                        <span>
-                          💰 {formatTripBudget(
-                            post.trip.budget
-                          )}
-                        </span>
-                      </div>
-
-                      <button
-                        className="view-companion-trip-button"
-                        type="button"
-                        onClick={() =>
-                          navigate(
-                            `/trips/${post.trip?._id}`
-                          )
-                        }
-                      >
-                        Xem chi tiết
-                      
-                      </button>
-                    </section>
-                  )}
 
                   <div className="feed-post-actions compact-actions">
-                    <button
+                    <button aria-pressed={hasUserLikedPost(post)} title={hasUserLikedPost(post) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")} aria-label={hasUserLikedPost(post) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")}
                       className={
                         hasUserLikedPost(post)
                           ? "compact-action liked"
@@ -1095,10 +806,8 @@ function HomePage() {
                         ? "..."
                         : (
                           <>
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M7 10v11H3V10h4Zm4.3 11H9V10.2l3.8-7.1c.4-.8 1.4-1.2 2.2-.8.7.3 1.1 1.1.9 1.8L15 8h4.3c1.5 0 2.6 1.4 2.2 2.8l-2.1 7.5c-.4 1.6-1.9 2.7-3.5 2.7h-4.6Z" />
-                            </svg>
-                            <span>{post.likes.length}</span>
+                            <CommunityIcon name="heart" active={hasUserLikedPost(post)}/>
+                            <span>{post.likes?.length ?? 0}</span>
                           </>
                         )}
                     </button>
@@ -1106,7 +815,7 @@ function HomePage() {
                     <button
                       className="compact-action"
                       type="button"
-                      title="Xem bình luận"
+                      title={t("viewComments")}
                       onClick={() =>
                         setSelectedPost(post)
                       }
@@ -1120,7 +829,7 @@ function HomePage() {
                   <button
   className="compact-action"
   type="button"
-  title="Chia sẻ"
+  title={t("share")}
   onClick={() => handleSharePost(post)}
 >
   <svg
@@ -1135,56 +844,15 @@ function HomePage() {
                   </div>
                 </article>
               ))}
-            </div>
+            </HomeCarousel>
           )}
+          <div className="comment-status" role="status">
+            {loadingMorePosts && (language === "vi" ? "\u0110ang t\u1ea3i th\u00eam..." : "Loading more...")}
+            {feedError && <><p>{t("loadPostsError")}</p><button type="button" onClick={() => void loadFeed(feedCursor)}>{language === "vi" ? "Th\u1eed l\u1ea1i" : "Retry"}</button></>}
+          </div>
         </section>
-
-        <aside className="right-sidebar">
-          <section className="home-card suggestion-card">
-            <h3>Điểm đến nổi bật</h3>
-
-            <div className="suggestion-item">
-              <strong>🏖️ Phú Quốc</strong>
-
-              <span>
-                Biển xanh và hoàng hôn tuyệt đẹp
-              </span>
-            </div>
-
-            <div className="suggestion-item">
-              <strong>🌲 Đà Lạt</strong>
-
-              <span>
-                Không khí mát mẻ và nhiều cảnh đẹp
-              </span>
-            </div>
-
-            <div className="suggestion-item">
-              <strong>🏮 Hội An</strong>
-
-              <span>
-                Phố cổ yên bình và nhiều món ngon
-              </span>
-            </div>
-          </section>
-
-          <section className="home-card ai-card">
-            <h3>✨ Trợ lý du lịch AI</h3>
-
-            <p>
-              Nhận gợi ý lịch trình, địa điểm, món ăn
-              và chi phí phù hợp với bạn.
-            </p>
-
-            <button
-              className="ai-button"
-              type="button"
-            >
-              Tạo lịch trình
-            </button>
-          </section>
-        </aside>
-      </main>
+        </div>
+      </CommunityLayout>
 
       {isCreatePostOpen && (
         <CreatePostModal
@@ -1203,6 +871,22 @@ function HomePage() {
         />
       )}
 
+      {shareTarget && <PostShareMenu postId={shareTarget._id}
+        onShared={(count) => { setPosts(current => current.map(post => post._id === shareTarget._id ? { ...post, sharesCount: count } : post)); setSelectedPost(current => current?._id === shareTarget._id ? { ...current, sharesCount: count } : current); }} onClose={() => setShareTarget(null)} />}
+      {(requestedPostId || postLoadState === "unavailable") && postLoadState !== "idle" && (
+        <div className="post-detail-overlay" onMouseDown={handleClosePostDetail}>
+          <section className="post-detail-modal" role="dialog" aria-modal="true" aria-label={t("share")} onMouseDown={event => event.stopPropagation()}>
+            <header className="post-detail-header">
+              <p role="status">{postLoadState === "loading"
+                ? (language === "vi" ? "\u0110ang t\u1ea3i b\u00e0i vi\u1ebft..." : "Loading post...")
+                : postLoadState === "unavailable"
+                  ? (language === "vi" ? "B\u00e0i vi\u1ebft kh\u00f4ng c\u00f2n t\u1ed3n t\u1ea1i ho\u1eb7c b\u1ea1n kh\u00f4ng c\u00f3 quy\u1ec1n xem." : "This post is unavailable or you do not have permission to view it.")
+                  : (language === "vi" ? "Kh\u00f4ng th\u1ec3 t\u1ea3i b\u00e0i vi\u1ebft. Vui l\u00f2ng th\u1eed l\u1ea1i." : "Unable to load the post. Please try again.")}</p>
+              <button type="button" onClick={handleClosePostDetail}>{t("cancel")}</button>
+            </header>
+          </section>
+        </div>
+      )}
       {currentSelectedPost && user && (
         <PostDetailModal
           post={currentSelectedPost}
@@ -1220,6 +904,9 @@ function HomePage() {
             handleCommentsCountChange
           }
           onSharePost={handleSharePost}
+          onEditPost={post=>{handleClosePostDetail();setEditingPost(post);}}
+          onDeletePost={id=>{handleClosePostDetail();void handleDeletePost(id);}}
+          onManageTrip={post=>{handleClosePostDetail();navigate(`/trips/${post.trip?._id}`);}}
         />
       )}
     </div>

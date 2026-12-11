@@ -1,0 +1,5492 @@
+[
+  {
+    "firstId": "osm-node-1778804714",
+    "secondId": "osm-node-1778895075",
+    "name": "Quán cơm 16",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Nguyễn Thái Học, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1777708920",
+    "secondId": "osm-node-1781229313",
+    "name": "KS Thiên Hải Sơn",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1783266199",
+    "secondId": "osm-node-1783267653",
+    "name": "Nhà nghỉ Cẩm Tiên",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3448354851",
+    "secondId": "osm-node-3842213668",
+    "name": "Palm Beach",
+    "kind": "lodging",
+    "distanceMeters": 56,
+    "firstAddress": "12.236245, 109.196202",
+    "secondAddress": "12.235856, 109.195880",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3905920618",
+    "secondId": "osm-node-3910071079",
+    "name": "Diem Lien Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4102102390",
+    "secondId": "osm-node-4102146389",
+    "name": "Pizza Take Away",
+    "kind": "food",
+    "distanceMeters": 95,
+    "firstAddress": "Nguyễn Văn Thoại, Phường Châu Đốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Nguyễn Văn Thoại, Phường Châu Đốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4133408404",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4134831391",
+    "name": "Beezone Hostel",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4133408404",
+    "secondId": "osm-node-4134831391",
+    "name": "Beezone Hostel",
+    "kind": "lodging",
+    "distanceMeters": 15,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4132978010",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 11,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4133408404",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4134831391",
+    "secondId": "osm-node-4134875833",
+    "name": "Beezone hostel",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "233/21, Hẻm 233 Xô Viết Nghệ Tĩnh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4162304391",
+    "secondId": "osm-node-4162328889",
+    "name": "Bún Bò Cay ÁNH NGUYỆT",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "Cao Văn Lầu, Phường Vĩnh Trạch, Tỉnh Cà Mau, Việt Nam",
+    "secondAddress": "Cao Văn Lầu, Phường Bạc Liêu, Tỉnh Cà Mau, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4177656689",
+    "secondId": "osm-node-4185616868",
+    "name": "Dê Ninh Thuận",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Xã Đức Hoà, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Đức Hoà, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4177601155",
+    "secondId": "osm-node-4185617040",
+    "name": "Gold Coffe",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "Xã Đức Hoà, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Đức Hoà, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4156824589",
+    "secondId": "osm-node-4233774189",
+    "name": "Jade Hotel",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "43 Hung Vuong, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "43 Hùng Vương, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4194524389",
+    "secondId": "osm-node-4237271290",
+    "name": "Mountain View Hotel",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "Xã Phong Nha, Tỉnh Quảng Trị, Việt Nam",
+    "secondAddress": "Xã Phong Nha, Tỉnh Quảng Trị, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4240588090",
+    "secondId": "osm-node-4259995095",
+    "name": "Hiền Trang",
+    "kind": "food",
+    "distanceMeters": 42,
+    "firstAddress": "Phan Đăng Lưu, Phường An Dương, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường An Dương, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4262378091",
+    "secondId": "osm-node-4262711490",
+    "name": "Saigon PT Hotel",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4264172989",
+    "secondId": "osm-node-4264422117",
+    "name": "BON COI",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Xã Phan Rí Cửa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Phan Rí Cửa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4273165397",
+    "secondId": "osm-node-4281671796",
+    "name": "V Cafe",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "1/1, Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "1/1, Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4290697389",
+    "secondId": "osm-node-4330966192",
+    "name": "Backpackers Paradise",
+    "kind": "lodging",
+    "distanceMeters": 95,
+    "firstAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Lot D58, Hoàng Văn Thụ, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3514148625",
+    "secondId": "osm-node-4333617101",
+    "name": "Khách Sạn Box",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "16 Hàng Buồm, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4287272889",
+    "secondId": "osm-node-4513925293",
+    "name": "Viet Hoang Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Xã Bảo Lạc, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Xã Bảo Lạc, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4528239345",
+    "secondId": "osm-node-4528239355",
+    "name": "Ngọc Son Hotel",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1777845913",
+    "secondId": "osm-node-4533046134",
+    "name": "Cafe Buôn Ma Thuột",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "Trần Văn Hoài, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4557425790",
+    "secondId": "osm-node-4560000501",
+    "name": "May Hong",
+    "kind": "lodging",
+    "distanceMeters": 53,
+    "firstAddress": "Xã Khe Sanh, Tỉnh Quảng Trị, Việt Nam",
+    "secondAddress": "Xã Khe Sanh, Tỉnh Quảng Trị, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4533219189",
+    "secondId": "osm-node-4584388989",
+    "name": "Quán Cơm Bà Ba",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Quốc lộ 91, Xã Bình Mỹ, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Bình Mỹ, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4607747889",
+    "secondId": "osm-node-4608876708",
+    "name": "Khách sạn Hải Vân",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "102B Thủ Khoa Huân, Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "102B Thủ Khoa Huân, Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4260153090",
+    "secondId": "osm-node-4634514389",
+    "name": "Quán Chay Thanh Liễu",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "50 Nguyễn Công Trứ, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "50 Nguyễn Công Trứ, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4512175089",
+    "secondId": "osm-node-4677938093",
+    "name": "Phuong Dong",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "Phường Trà Vinh, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Phường Trà Vinh, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2076856015",
+    "secondId": "osm-node-4681476090",
+    "name": "Tâm tầm Jardin",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "121 Trần Phú, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4685438890",
+    "secondId": "osm-node-4689683793",
+    "name": "Trung Nghia Hotel",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phan Đình Phùng, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2297186510",
+    "secondId": "osm-node-4735337625",
+    "name": "Cay bang",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "10.936760, 108.187488",
+    "secondAddress": "Nguyễn Đình Chiểu",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4731462822",
+    "secondId": "osm-node-4735511921",
+    "name": "Cafe Đỗ",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "55 Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "50 Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4662691589",
+    "secondId": "osm-node-4740929423",
+    "name": "Bun Cha Ta",
+    "kind": "food",
+    "distanceMeters": 41,
+    "firstAddress": "21 Phố Nguyễn Hữu Huân, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4741290223",
+    "secondId": "osm-node-4741305321",
+    "name": "Cà Phê Vân",
+    "kind": "food",
+    "distanceMeters": 67,
+    "firstAddress": "104D Quỳnh Lôi, Phường Bạch Mai, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "104D Quỳnh Lôi, Phường Bạch Mai, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4740819421",
+    "secondId": "osm-node-4753885822",
+    "name": "Pretty Backpackers House",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "3/14, Hai Bà Trưng, Dalat, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "3/14, Hai Bà Trưng, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4748985821",
+    "secondId": "osm-node-4789221721",
+    "name": "Ngọc Phượng",
+    "kind": "lodging",
+    "distanceMeters": 8,
+    "firstAddress": "Xã An Bình, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Xã An Bình, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4765906122",
+    "secondId": "osm-node-4792587123",
+    "name": "long Nga",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "131 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "132 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4800111322",
+    "secondId": "osm-node-4800119421",
+    "name": "Quynh Tho",
+    "kind": "food",
+    "distanceMeters": 16,
+    "firstAddress": "Xã Đăk Pék, Tỉnh Quảng Ngãi, Việt Nam",
+    "secondAddress": "Xã Đăk Pék, Tỉnh Quảng Ngãi, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4809086651",
+    "secondId": "osm-node-4809086653",
+    "name": "Cafe A3",
+    "kind": "food",
+    "distanceMeters": 27,
+    "firstAddress": "Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4794369427",
+    "secondId": "osm-node-4817079321",
+    "name": "Hong vinh",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "126 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "126 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4333838495",
+    "secondId": "osm-node-4839614227",
+    "name": "Good morning vietnam",
+    "kind": "food",
+    "distanceMeters": 66,
+    "firstAddress": "11 Lê Lợi, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4913888421",
+    "secondId": "osm-node-4913888721",
+    "name": "Cf",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4915832521",
+    "secondId": "osm-node-4915836021",
+    "name": "Green Karst",
+    "kind": "food",
+    "distanceMeters": 51,
+    "firstAddress": "Xã Đồng Văn, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Đồng Văn, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4089402948",
+    "secondId": "osm-node-4943857461",
+    "name": "Pizza Hut",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "731 CMT8, Ho Chi Minh City, Phường Tân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4159055789",
+    "secondId": "osm-node-4968899723",
+    "name": "An An Hotel",
+    "kind": "lodging",
+    "distanceMeters": 54,
+    "firstAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4457161965",
+    "secondId": "osm-node-4968899726",
+    "name": "Tropical Garden Homestay",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4830081126",
+    "secondId": "osm-node-5050324622",
+    "name": "khanh khanh",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "Quốc lộ 1A, Xã Tuyên Quang, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Tuyên Quang, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5061569321",
+    "secondId": "osm-node-5063048921",
+    "name": "Kinh Do",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4819602522",
+    "secondId": "osm-node-5078176135",
+    "name": "cô gạo",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "277 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "273 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5059412324",
+    "secondId": "osm-node-5123686221",
+    "name": "thanh lập",
+    "kind": "food",
+    "distanceMeters": 32,
+    "firstAddress": "Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Quốc lộ 1A, Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5104805124",
+    "secondId": "osm-node-5127564021",
+    "name": "thanh tuyền",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Cầu Bến Lội, Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5114113221",
+    "secondId": "osm-node-5127564121",
+    "name": "kebab torki",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Nguyễn Tương, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "79 Nguyễn Tương, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5139465324",
+    "secondId": "osm-node-5139485321",
+    "name": "Vfruit",
+    "kind": "food",
+    "distanceMeters": 74,
+    "firstAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3474017277",
+    "secondId": "osm-node-5154306121",
+    "name": "Khách Sạn Lan Anh",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "252 Đề Thám, Ho Chi Minh City, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "252 Đề Thám, Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5158296723",
+    "secondId": "osm-node-5160148421",
+    "name": "ba phương 20k",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Xã Đạ Huoai, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Đạ Huoai, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5139159922",
+    "secondId": "osm-node-5162176023",
+    "name": "Bun bo Lo voi (wifi)",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Xã Long Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Long Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4254655893",
+    "secondId": "osm-node-5177410121",
+    "name": "Khách Sạn Lê Duy",
+    "kind": "lodging",
+    "distanceMeters": 33,
+    "firstAddress": "18-20, Đường Nguyễn Thái Học, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "18-20, Đường Nguyễn Thái Học, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1804628762",
+    "secondId": "osm-node-5177435705",
+    "name": "Happy 3",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Nguyễn Văn Cừ, Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5177691539",
+    "secondId": "osm-node-5177691540",
+    "name": "Nhà trọ sinh viên",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1778808138",
+    "secondId": "osm-node-5211609357",
+    "name": "Kim Lân",
+    "kind": "lodging",
+    "distanceMeters": 36,
+    "firstAddress": "Nguyễn An Ninh, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "138A, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5154435522",
+    "secondId": "osm-node-5217312122",
+    "name": "Cafe Caracoli",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "2 3 Tháng 2, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "2 Ba Tháng Hai, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5240484221",
+    "secondId": "osm-node-5251523726",
+    "name": "Cafe Buôn Ma Thuột",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372029229",
+    "secondId": "osm-node-5372176367",
+    "name": "Nhà Hàng Bếp Việt",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5374064856",
+    "secondId": "osm-node-5374525137",
+    "name": "nhà hàng Tùng Cóc",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5405023521",
+    "secondId": "osm-node-5414768925",
+    "name": "Rau Delibakery",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5462455621",
+    "secondId": "osm-node-5462467721",
+    "name": "FLOWER HMONG HOMESTAY",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "Đường Na Hối, Xã Bắc Hà, Tỉnh Lào Cai, Việt Nam",
+    "secondAddress": "Đường Na Hối, Xã Bắc Hà, Tỉnh Lào Cai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5485709524",
+    "secondId": "osm-node-5495284627",
+    "name": "Cafe Đà Phố",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "8 ngã tư cầu Nguyễn Tri Phương, Phường Cẩm Lệ, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Lô 8, 9, 10, Cách Mạng Tháng Tám, Phường Cẩm Lệ, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5520545478",
+    "secondId": "osm-node-5524094526",
+    "name": "Thầy Tô Thanh Hùng",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "144 Nguyễn Huệ, Xã Liên Hương, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "144 Nguyễn Huệ, Xã Liên Hương, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5520584228",
+    "secondId": "osm-node-5524094640",
+    "name": "Thầy Tô Thanh Vĩ",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "139 Bùi Thị Xuân, Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Bùi Thị Xuân, Phường Hàm Thắng, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460322",
+    "secondId": "osm-node-5589460323",
+    "name": "Yen Binh Homestay",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460322",
+    "secondId": "osm-node-5589463822",
+    "name": "yen Binh homestay",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5589460323",
+    "secondId": "osm-node-5589463822",
+    "name": "yen Binh homestay",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Unnamed Road Binh Khe Village, Ninh Nhat Commune, Ninh Binh City, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5594172424",
+    "secondId": "osm-node-5594172524",
+    "name": "Hoa Binh Hostel",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5599655121",
+    "secondId": "osm-node-5603665123",
+    "name": "Thọ phúc homestay",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "27 bản lác 1, Xã Mai Hạ, Tỉnh Phú Thọ, Việt Nam",
+    "secondAddress": "27b bản lác 1, Xã Mai Hạ, Tỉnh Phú Thọ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2028078829",
+    "secondId": "osm-node-5606335877",
+    "name": "Boston",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Phường Tân Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tân Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5579743321",
+    "secondId": "osm-node-5638848621",
+    "name": "Yen Ngoc",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "Xã Quản Bạ, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Quản Bạ, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5638925622",
+    "secondId": "osm-node-5638947422",
+    "name": "Nhà Nghỉ Biển Xanh",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "604 Nguyễn An Ninh, Phường Tam Thắng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "604 Nguyễn An Ninh, Phường Tam Thắng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2076855847",
+    "secondId": "osm-node-5674096880",
+    "name": "Hai Cafe",
+    "kind": "food",
+    "distanceMeters": 50,
+    "firstAddress": "111 Trần Phú, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "98 Nguyễn Thái Học, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5826875992",
+    "secondId": "osm-node-5826891585",
+    "name": "Green Valley hotel",
+    "kind": "lodging",
+    "distanceMeters": 62,
+    "firstAddress": "20 Highway, Xã Phong Nha, Tỉnh Quảng Trị, Việt Nam",
+    "secondAddress": "Highway 20, Đường Hồ Chí Minh, Xã Phong Nha, Tỉnh Quảng Trị, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4695553190",
+    "secondId": "osm-node-5922616535",
+    "name": "Video show place",
+    "kind": "sightseeing",
+    "distanceMeters": 34,
+    "firstAddress": "Xã An Nhơn Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã An Nhơn Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6017321585",
+    "secondId": "osm-node-6110548286",
+    "name": "quan an hong duc",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4931152321",
+    "secondId": "osm-node-6146812885",
+    "name": "Phú Hồng",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "19 Yên Bái, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "19 Đường Yên Bái, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6154809785",
+    "secondId": "osm-node-6154809885",
+    "name": "Do An Nhanh",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "79 pho me gia vien ninh binh, Xã Gia Viễn, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "79 Phó Me Gia Vieñ, Xã Gia Viễn, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6202400185",
+    "secondId": "osm-node-6202400186",
+    "name": "scooter",
+    "kind": "sightseeing",
+    "distanceMeters": 96,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6045873086",
+    "secondId": "osm-node-6224590485",
+    "name": "Casa Bonita",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6269100387",
+    "secondId": "osm-node-6269100388",
+    "name": "cơm chay",
+    "kind": "food",
+    "distanceMeters": 43,
+    "firstAddress": "Phường Dầu Giây, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Dầu Giây, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5804109961",
+    "secondId": "osm-node-6285338009",
+    "name": "Nha Nghi Van Luông",
+    "kind": "lodging",
+    "distanceMeters": 29,
+    "firstAddress": "Xã Vân Hồ, Tỉnh Sơn La, Việt Nam",
+    "secondAddress": "Xã Vân Hồ, Tỉnh Sơn La, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4735557427",
+    "secondId": "osm-node-6330002487",
+    "name": "Nhat Nam",
+    "kind": "food",
+    "distanceMeters": 92,
+    "firstAddress": "Huỳnh Thúc Kháng, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3647132544",
+    "secondId": "osm-node-6337147972",
+    "name": "The Kebab Shack",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6330034395",
+    "secondId": "osm-node-6384754285",
+    "name": "Wild Flower Homestay",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "37 Phố Bình Hòa, Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6359703585",
+    "secondId": "osm-node-6424376585",
+    "name": "Beginning Homestay",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "1/5, Lữ Gia, Đà Lạt, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "1/5, Lữ Gia, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5253652532",
+    "secondId": "osm-node-6467959091",
+    "name": "sâm dừa Nhà thiếu nhi",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6548910785",
+    "secondId": "osm-node-6548955885",
+    "name": "quán ăn suối bạc",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Xã Đạ Huoai 2, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Đạ Huoai 2, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5865318885",
+    "secondId": "osm-node-6552761486",
+    "name": "Pizza Chorio",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6587730286",
+    "secondId": "osm-node-6587737785",
+    "name": "Nhà anh Ten",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "Phường Trường Vinh, Tỉnh Nghệ An, Việt Nam",
+    "secondAddress": "Phường Trường Vinh, Tỉnh Nghệ An, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6594176685",
+    "secondId": "osm-node-6594185186",
+    "name": "Cơm bà thôi",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "100 Đường Lê Đình Dương, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "100 Lê Đình Dương, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6466626246",
+    "secondId": "osm-node-6657810885",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "29 Phố Hàng Giầy, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "29 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4090272750",
+    "secondId": "osm-node-6685568161",
+    "name": "Pizza Hut",
+    "kind": "food",
+    "distanceMeters": 33,
+    "firstAddress": "138 Phố Tôn Đức Thắng, Phường Văn Miếu - Quốc Tử Giám, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Ô Chợ Dừa, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5366253683",
+    "secondId": "osm-node-6811496215",
+    "name": "Lotteria",
+    "kind": "food",
+    "distanceMeters": 58,
+    "firstAddress": "Phường Hoà Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Hoà Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4396060291",
+    "secondId": "osm-node-6811496216",
+    "name": "Lotteria",
+    "kind": "food",
+    "distanceMeters": 57,
+    "firstAddress": "Phường Vườn Lài, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Hoà Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-6842451685",
+    "name": "HÙNGdn",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Đường Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6920067368",
+    "secondId": "osm-node-6920067373",
+    "name": "Biển Hồ Tràm",
+    "kind": "lodging",
+    "distanceMeters": 63,
+    "firstAddress": "Xã Hồ Tràm, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Hồ Tràm, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6316339585",
+    "secondId": "osm-node-6950438387",
+    "name": "Pháp Duyên",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "262A Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6176396286",
+    "secondId": "osm-node-7041287905",
+    "name": "Pho Cuoi",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7041352140",
+    "secondId": "osm-node-7043593840",
+    "name": "Green Hill Hostel & Tour",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "529a Nguyen Van Linh Street, Phường Hà Giang 2, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Phường Hà Giang 2, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4697346784",
+    "secondId": "osm-node-7056055215",
+    "name": "The Coffee House",
+    "kind": "food",
+    "distanceMeters": 49,
+    "firstAddress": "Phường Nghĩa Đô, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "160 Nguyễn Khánh Toàn, Phường Nghĩa Đô, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7077475585",
+    "secondId": "osm-node-7083865285",
+    "name": "Luong Son Homestay",
+    "kind": "lodging",
+    "distanceMeters": 71,
+    "firstAddress": "Phường Nùng Trí Cao, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "4, Phường Nùng Trí Cao, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7081653685",
+    "secondId": "osm-node-7085170885",
+    "name": "nhà khách 1 long phước",
+    "kind": "lodging",
+    "distanceMeters": 16,
+    "firstAddress": "Phường Tam Long, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tam Long, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7095281753",
+    "secondId": "osm-node-7095281758",
+    "name": "Hai Cử",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7099271385",
+    "secondId": "osm-node-7102019085",
+    "name": "Cộng Cà Phê",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Phố Lý Thường Kiệt, Phường Cửa Nam, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Cửa Nam, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6680247851",
+    "secondId": "osm-node-7109127587",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 65,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6581351585",
+    "secondId": "osm-node-7121655185",
+    "name": "Bong crazy",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4717672963",
+    "secondId": "osm-node-7125760485",
+    "name": "Hoi An Roastery",
+    "kind": "food",
+    "distanceMeters": 63,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5197657823",
+    "secondId": "osm-node-7125760485",
+    "name": "Hoi An Roastery",
+    "kind": "food",
+    "distanceMeters": 61,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7040346486",
+    "secondId": "osm-node-7138773485",
+    "name": "Ha Giang Discovery Hostel",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "Phường Hà Giang 1, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Phường Hà Giang 1, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5632464839",
+    "secondId": "osm-node-7141186087",
+    "name": "Oc tu nhien",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7152720787",
+    "secondId": "osm-node-7172113289",
+    "name": "Lan Homestay",
+    "kind": "lodging",
+    "distanceMeters": 39,
+    "firstAddress": "Xã Đàm Thuỷ, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Xã Đàm Thuỷ, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7155476185",
+    "secondId": "osm-node-7187116385",
+    "name": "em tà nung coffee farm",
+    "kind": "food",
+    "distanceMeters": 23,
+    "firstAddress": "Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7177474287",
+    "secondId": "osm-node-7194499814",
+    "name": "Hang Mua Central Homestay",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4791023824",
+    "secondId": "osm-node-7213250985",
+    "name": "Panda food",
+    "kind": "food",
+    "distanceMeters": 47,
+    "firstAddress": "14A Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7094679785",
+    "secondId": "osm-node-7222077185",
+    "name": "Mate Restaurant and Coffee Hoi An",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Âu Cơ, Phường Hội An Đông, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Âu Cơ, Phường Hội An Đông, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7079224685",
+    "secondId": "osm-node-7234528185",
+    "name": "Ihome Backpacker Resort",
+    "kind": "lodging",
+    "distanceMeters": 55,
+    "firstAddress": "Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4078213489",
+    "secondId": "osm-node-7255498185",
+    "name": "V-smile",
+    "kind": "food",
+    "distanceMeters": 55,
+    "firstAddress": "19 Hoàng Hoa Thám, Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7273528588",
+    "secondId": "osm-node-7273528589",
+    "name": "QA-Thành Lộc-Nguyễn du-kp. phú Lộc-p. Phú Đức- tx. Bình Long-Bình Phước",
+    "kind": "food",
+    "distanceMeters": 76,
+    "firstAddress": "Phường An Lộc, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường An Lộc, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4666728590",
+    "secondId": "osm-node-7290123885",
+    "name": "Nhât lê hotel",
+    "kind": "lodging",
+    "distanceMeters": 40,
+    "firstAddress": "6 Nguyễn Tri Phương, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "6/34, Nguyễn Tri Phương, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5123172125",
+    "secondId": "osm-node-7294316785",
+    "name": "AnhDƯỠNG",
+    "kind": "lodging",
+    "distanceMeters": 39,
+    "firstAddress": "Thôn 5, Hòa Thành, Xã Dang Kang, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "Thôn 5, Xã Dang Kang, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7294476588",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 38,
+    "firstAddress": "Nguyễn Trung Trực, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295746685",
+    "secondId": "osm-node-7295982585",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 17,
+    "firstAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-7296009586",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6842451685",
+    "secondId": "osm-node-7296009586",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "Đường Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295722185",
+    "secondId": "osm-node-7296009588",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7298022485",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "Nguyễn Trung Trực, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7294476588",
+    "secondId": "osm-node-7298022485",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7287504789",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Nguyễn Trung Trực, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7298022485",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7294476588",
+    "secondId": "osm-node-7300992986",
+    "name": "DUYdưỡng",
+    "kind": "lodging",
+    "distanceMeters": 27,
+    "firstAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Trần Hưng Đạo, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295732885",
+    "secondId": "osm-node-7300992987",
+    "name": "NhàThờTộcHọTRẦN",
+    "kind": "lodging",
+    "distanceMeters": 11,
+    "firstAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295746685",
+    "secondId": "osm-node-7300993085",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295982585",
+    "secondId": "osm-node-7300993085",
+    "name": "nnBẢY",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "411/4, Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6801113685",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6842451685",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "Đường Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7296009586",
+    "secondId": "osm-node-7300993486",
+    "name": "HÙNGđn",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Ông Ích Khiêm, Phường Thanh Khê, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7298324386",
+    "secondId": "osm-node-7300993488",
+    "name": "ĐứcMẹLaVang",
+    "kind": "sightseeing",
+    "distanceMeters": 12,
+    "firstAddress": "Xã Hải Lăng, Tỉnh Quảng Trị, Việt Nam",
+    "secondAddress": "Xã Hải Lăng, Tỉnh Quảng Trị, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7295722185",
+    "secondId": "osm-node-7300994585",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7296009588",
+    "secondId": "osm-node-7300994585",
+    "name": "HƯNGđn",
+    "kind": "lodging",
+    "distanceMeters": 23,
+    "firstAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xuân Diệm, Phường Điện Bàn Bắc, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7256977085",
+    "secondId": "osm-node-7301398385",
+    "name": "CF-Victory-Tổ 1-Ấp 1- TT.Tân Khai- Huyện hớn quản-tỉnh bình phước",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "Phường Tân Khai, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Tân Khai, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7429858886",
+    "secondId": "osm-node-7463901085",
+    "name": "gạo Tẻ",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "Phường Phú Lợi, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Phú Lợi, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7468563686",
+    "secondId": "osm-node-7468597785",
+    "name": "THUÝxàbang",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "Bàu Sen, Xã Châu Đức, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Bàu Sen, Xã Châu Đức, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4364361735",
+    "secondId": "osm-node-8129190713",
+    "name": "Nhà Hàng & Cà Phê EMM's",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "110 D1, Trần Huy Liệu, Hanoi, Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "110 D1, Trần Huy Liệu, Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8337349917",
+    "secondId": "osm-node-8344894817",
+    "name": "khu vui chơi Đô kid",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "Phường Đồng Xoài, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Đồng Xoài, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405573",
+    "secondId": "osm-node-8357405574",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "381 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "373 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405573",
+    "secondId": "osm-node-8357405578",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "381 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "72 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8357405574",
+    "secondId": "osm-node-8357405578",
+    "name": "Quán Coffee",
+    "kind": "food",
+    "distanceMeters": 90,
+    "firstAddress": "373 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "72 Đường Hoàng Tăng Bí, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351201",
+    "secondId": "osm-node-8414351261",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351639",
+    "secondId": "osm-node-8414351717",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 77,
+    "firstAddress": "Lê Thị Hồng, Phường Hạnh Thông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Hạnh Thông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351639",
+    "secondId": "osm-node-8414351784",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 67,
+    "firstAddress": "Lê Thị Hồng, Phường Hạnh Thông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Hạnh Thông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352003",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 42,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352079",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 68,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352003",
+    "secondId": "osm-node-8414352079",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351926",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352003",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 46,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352079",
+    "secondId": "osm-node-8414352153",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 71,
+    "firstAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường An Nhơn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414352302",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 84,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352302",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 58,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 46,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 92,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352302",
+    "secondId": "osm-node-8414352381",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 37,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414352455",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352223",
+    "secondId": "osm-node-8414352455",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 90,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414352519",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 100,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351142",
+    "secondId": "osm-node-8414352673",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 57,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352598",
+    "secondId": "osm-node-8414352673",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 73,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352752",
+    "secondId": "osm-node-8414352831",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 44,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414352831",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352752",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 87,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352831",
+    "secondId": "osm-node-8414352977",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352908",
+    "secondId": "osm-node-8414353056",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352908",
+    "secondId": "osm-node-8414353198",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353056",
+    "secondId": "osm-node-8414353198",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353132",
+    "secondId": "osm-node-8414353277",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 48,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351395",
+    "secondId": "osm-node-8414353277",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 80,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353056",
+    "secondId": "osm-node-8414353356",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353198",
+    "secondId": "osm-node-8414353356",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 48,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414351320",
+    "secondId": "osm-node-8414353435",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 64,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353356",
+    "secondId": "osm-node-8414353509",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 61,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352455",
+    "secondId": "osm-node-8414353509",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 53,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353435",
+    "secondId": "osm-node-8414353577",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 55,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414353656",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353577",
+    "secondId": "osm-node-8414353656",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 56,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7346206185",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414352977",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 94,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8414353656",
+    "secondId": "osm-node-8414353788",
+    "name": "Út Phú",
+    "kind": "lodging",
+    "distanceMeters": 47,
+    "firstAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Lê Thị Hồng, Phường Gò Vấp, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8808558377",
+    "secondId": "osm-node-8822685817",
+    "name": "Han Huyen Homestay",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "38 Ngô Quyền, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5983124785",
+    "secondId": "osm-node-9252326417",
+    "name": "Bánh Cuốn Bà Hạnh",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6813499477",
+    "secondId": "osm-node-9584911947",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "Phường Hoà Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Hoà Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9587269855",
+    "secondId": "osm-node-9587489388",
+    "name": "Jumbo Seafood",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2340161840",
+    "secondId": "osm-node-9593578320",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "208 Trần Văn Trà, Phường Tân Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tân Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9727101817",
+    "secondId": "osm-node-9727331917",
+    "name": "Phú Quốc Sim",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6698378755",
+    "secondId": "osm-node-9921292561",
+    "name": "Burger King",
+    "kind": "food",
+    "distanceMeters": 93,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4729196890",
+    "secondId": "osm-node-9921300161",
+    "name": "Quan Cam",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "58 Le Loi, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6698378752",
+    "secondId": "osm-node-9921315930",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 77,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921739917",
+    "secondId": "osm-node-9921740017",
+    "name": "Đất",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9959092217",
+    "secondId": "osm-node-9959105917",
+    "name": "Làng thêu An Hòa",
+    "kind": "sightseeing",
+    "distanceMeters": 26,
+    "firstAddress": "Xã Liêm Hà, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Xã Liêm Hà, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625535",
+    "secondId": "osm-node-9960625540",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 20,
+    "firstAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625535",
+    "secondId": "osm-node-9960625544",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9960625540",
+    "secondId": "osm-node-9960625544",
+    "name": "Pháo 130 K-59-1",
+    "kind": "sightseeing",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Tân Triều, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10166537621",
+    "secondId": "osm-node-10166537627",
+    "name": "Quán bánh mì",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10247214097",
+    "secondId": "osm-node-10255177808",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "85 P. Lê Văn Hiến, Từ Liêm, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10219271549",
+    "secondId": "osm-node-10258818730",
+    "name": "Cơm Ngon Hà Nội",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "Phố Văn Hội, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "35 P. Văn Hội, Từ Liêm, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10247214097",
+    "secondId": "osm-node-10262933715",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255177808",
+    "secondId": "osm-node-10262933715",
+    "name": "Ốc anh em",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "85 P. Lê Văn Hiến, Từ Liêm, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255177807",
+    "secondId": "osm-node-10262933717",
+    "name": "Cafe Nhà Kê",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "1 Ngõ 85 Lê Văn Hiến, Từ Liêm, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4504646891",
+    "secondId": "osm-node-10298693328",
+    "name": "Bánh cuốn gia truyền thanh vân",
+    "kind": "food",
+    "distanceMeters": 30,
+    "firstAddress": "14 Hàng Gà, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "14 Phố Hàng Gà, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3093689363",
+    "secondId": "osm-node-10539712109",
+    "name": "Cafe 43",
+    "kind": "food",
+    "distanceMeters": 38,
+    "firstAddress": "43 Trần Cao Vân, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "43 Trần Cao Vân, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10605404806",
+    "secondId": "osm-node-10605404905",
+    "name": "TA coffee",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "F7-8, Tuyên Quang, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "F7-8, Tuyên Quang, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10648787605",
+    "secondId": "osm-node-10649495905",
+    "name": "Bún đậu Thanh Hằng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "5 Phố Mã Mây, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10660341005",
+    "secondId": "osm-node-10669431106",
+    "name": "Bánh rán bà Ninh",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Phường Phù Liễn, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường Phù Liễn, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3514125539",
+    "secondId": "osm-node-10783518305",
+    "name": "Bánh Mì 25",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "25 Hàng Cá, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "25 Hàng Cá, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10811339728",
+    "secondId": "osm-node-10814116305",
+    "name": "Mai Chau Dreams Homestay",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Pom Coọng, bản Lác, Hòa Bình, Xã Mai Châu, Tỉnh Phú Thọ, Việt Nam",
+    "secondAddress": "Bản Lác - Pom Coong, Xã Mai Châu, Tỉnh Phú Thọ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10126113417",
+    "secondId": "osm-node-10875254005",
+    "name": "Thia Go",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11297601823",
+    "secondId": "osm-node-11297601824",
+    "name": "Cà phê Tháng Năm",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11308870517",
+    "secondId": "osm-node-11332720856",
+    "name": "Hai Nam Boutique Hotel",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11385661978",
+    "secondId": "osm-node-11385662685",
+    "name": "Bánh Xèo",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "secondAddress": "Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4364106490",
+    "secondId": "osm-node-11449233364",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5251628561",
+    "secondId": "osm-node-11461476601",
+    "name": "Bánh Canh Việt",
+    "kind": "food",
+    "distanceMeters": 69,
+    "firstAddress": "342 Nguyễn Văn Cừ, Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5255356021",
+    "secondId": "osm-node-11464505970",
+    "name": "Xoi Cat Lam",
+    "kind": "food",
+    "distanceMeters": 20,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921316651",
+    "secondId": "osm-node-11491185593",
+    "name": "Chốt Cafe",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "Phường An Cựu, Thành phố Huế, Việt Nam",
+    "secondAddress": "338 Phan Chu Trinh, Phường An Cựu, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405059",
+    "secondId": "osm-node-11491405060",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 39,
+    "firstAddress": "6B Đường Thành, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "2D Đường Thành, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11527158960",
+    "secondId": "osm-node-11527179496",
+    "name": "NAM MÔ ĐA BẢO PHẬT",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "Phường Bắc Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Bắc Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11533134437",
+    "secondId": "osm-node-11533134438",
+    "name": "The Log Restaurant",
+    "kind": "food",
+    "distanceMeters": 32,
+    "firstAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "8 Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405060",
+    "secondId": "osm-node-11609621388",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 39,
+    "firstAddress": "2D Đường Thành, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11491405059",
+    "secondId": "osm-node-11609621388",
+    "name": "Chả Cá Thăng Long",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "6B Đường Thành, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11500070704",
+    "secondId": "osm-node-11649543059",
+    "name": "Miến lươn Tân Tân",
+    "kind": "food",
+    "distanceMeters": 22,
+    "firstAddress": "17 Phố Tuệ Tĩnh, Phường Hai Bà Trưng, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "16 Phố Tuệ Tĩnh, Phường Hai Bà Trưng, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5349083324",
+    "secondId": "osm-node-11655732869",
+    "name": "Square Coffee",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "Phường Đồng Hới, Tỉnh Quảng Trị, Việt Nam",
+    "secondAddress": "Phường Đồng Hới, Tỉnh Quảng Trị, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6466626246",
+    "secondId": "osm-node-11671813065",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 85,
+    "firstAddress": "29 Phố Hàng Giầy, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "69 Phố Hàng Buồm, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6657810885",
+    "secondId": "osm-node-11671813065",
+    "name": "V-cuisine",
+    "kind": "food",
+    "distanceMeters": 77,
+    "firstAddress": "29 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "69 Phố Hàng Buồm, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11696224408",
+    "secondId": "osm-node-11696357168",
+    "name": "Na Huy Restaurant",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "Phường Hội An Tây, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An Tây, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11697617184",
+    "secondId": "osm-node-11701283129",
+    "name": "Phoenix Guesthouse",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Phường Hội An Tây, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An Tây, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823647229",
+    "secondId": "osm-node-11823699470",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "153 Đường Đỗ Hành, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11301313717",
+    "secondId": "osm-node-11889802982",
+    "name": "Núi B'Nom Potial",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "Xã Bảo Lâm 4, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Bảo Lâm 4, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11508368683",
+    "secondId": "osm-node-11892143447",
+    "name": "Núi Lantra",
+    "kind": "sightseeing",
+    "distanceMeters": 1,
+    "firstAddress": "Xã Gia Hiệp, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Gia Hiệp, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11508370408",
+    "secondId": "osm-node-11892143541",
+    "name": "Núi Brăh Yàng",
+    "kind": "sightseeing",
+    "distanceMeters": 1,
+    "firstAddress": "Xã Gia Hiệp, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Xã Gia Hiệp, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7248365886",
+    "secondId": "osm-node-11929829169",
+    "name": "Làng nghề Trường Sơn",
+    "kind": "sightseeing",
+    "distanceMeters": 68,
+    "firstAddress": "08 Trường Sơn, Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122292",
+    "secondId": "osm-node-12078134476",
+    "name": "Choo Choo Coffee",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "98 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122291",
+    "secondId": "osm-node-12078134477",
+    "name": "Coffee Chill 96",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134469",
+    "secondId": "osm-node-12078134479",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 59,
+    "firstAddress": "116 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134469",
+    "secondId": "osm-node-12078134481",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 71,
+    "firstAddress": "116 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078134479",
+    "secondId": "osm-node-12078134481",
+    "name": "Ga Đông Dương",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12078122284",
+    "secondId": "osm-node-12078134482",
+    "name": "Hảo Hảo Coffee",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "80 Hà Nội, Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Hoàn Kiếm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5450425721",
+    "secondId": "osm-node-12296322601",
+    "name": "So'n Hu'o'ng",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "Xã Minh Tân, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Minh Tân, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12299561532",
+    "secondId": "osm-node-12299561533",
+    "name": "French 105 mm cannon",
+    "kind": "sightseeing",
+    "distanceMeters": 49,
+    "firstAddress": "Phường Điện Biên Phủ, Tỉnh Điện Biên, Việt Nam",
+    "secondAddress": "Phường Điện Biên Phủ, Tỉnh Điện Biên, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12345255101",
+    "secondId": "osm-node-12372805701",
+    "name": "Gé Cafe",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10690009990",
+    "secondId": "osm-node-12466418009",
+    "name": "Okkio",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4716178797",
+    "secondId": "osm-node-12492265366",
+    "name": "Khỉ vàng",
+    "kind": "sightseeing",
+    "distanceMeters": 91,
+    "firstAddress": "Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12492312457",
+    "secondId": "osm-node-12492312473",
+    "name": "Nai",
+    "kind": "sightseeing",
+    "distanceMeters": 95,
+    "firstAddress": "Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Giảng Võ, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10289076109",
+    "secondId": "osm-node-12545967801",
+    "name": "Pho Viet Nam",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "14 Phạm Hồng Thái, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6282834186",
+    "secondId": "osm-node-12566952101",
+    "name": "Bánh Canh Cua Gia Định",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "75 Lý Thường Kiệt, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "18 Quang Trung, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12167609716",
+    "secondId": "osm-node-12624765801",
+    "name": "McDonald's",
+    "kind": "food",
+    "distanceMeters": 21,
+    "firstAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12629819201",
+    "secondId": "osm-node-12629821001",
+    "name": "Khach san Thuy Linh",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "QL30, Mỹ Long, Cao Lãnh, Đồng Tháp., Xã Mỹ Hiệp, Tỉnh Đồng Tháp, Việt Nam",
+    "secondAddress": "QL30, Mỹ Long, Cao Lãnh, Đồng Tháp., Xã Mỹ Hiệp, Tỉnh Đồng Tháp, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12633671601",
+    "secondId": "osm-node-12638210301",
+    "name": "Mộc Cafe Garden",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "Xã Mỹ Lộc, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Mỹ Lộc, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12759026101",
+    "secondId": "osm-node-12759088201",
+    "name": "Quán Bụi",
+    "kind": "food",
+    "distanceMeters": 20,
+    "firstAddress": "222-224, Lê Thánh Tôn, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "222-224, Lê Thánh Tôn, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11391772480",
+    "secondId": "osm-node-12797614657",
+    "name": "Panda Cafe",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "1350 Trần Hưng Đạo, Phường Long Xuyên, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "1440 Trần Hưng Đạo, Phường Long Xuyên, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5047534424",
+    "secondId": "osm-node-12805852194",
+    "name": "Khu Tưởng Niệm Chiến Sĩ Gạc Ma",
+    "kind": "sightseeing",
+    "distanceMeters": 53,
+    "firstAddress": "Xã Cam Lâm, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Xã Cam Lâm, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12382574001",
+    "secondId": "osm-node-12839924378",
+    "name": "Golden Lotus",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671301",
+    "secondId": "osm-node-12846757302",
+    "name": "Ganh",
+    "kind": "food",
+    "distanceMeters": 0,
+    "firstAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671305",
+    "secondId": "osm-node-12846757402",
+    "name": "Korean traditional",
+    "kind": "food",
+    "distanceMeters": 0,
+    "firstAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12846671302",
+    "secondId": "osm-node-12846758101",
+    "name": "Sandy Bay",
+    "kind": "lodging",
+    "distanceMeters": 0,
+    "firstAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886075",
+    "secondId": "osm-node-13006886076",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 70,
+    "firstAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886073",
+    "secondId": "osm-node-13006886076",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 83,
+    "firstAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886075",
+    "secondId": "osm-node-13006886077",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 32,
+    "firstAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13006886076",
+    "secondId": "osm-node-13006886077",
+    "name": "Traditional Village Hostel",
+    "kind": "lodging",
+    "distanceMeters": 86,
+    "firstAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Xã Avương, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11856893767",
+    "secondId": "osm-node-13027082984",
+    "name": "Đồi B'Nom Chérian",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4742476776",
+    "secondId": "osm-node-13027088834",
+    "name": "Đồi Hố Bom",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403527",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 73,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403528",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 59,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 35,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403529",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 78,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 41,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403530",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 98,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 87,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403531",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 51,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 90,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 49,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 61,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403528",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403531",
+    "secondId": "osm-node-13066403532",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 29,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403526",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 62,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403527",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 33,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403529",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 72,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403530",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403531",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 84,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13066403532",
+    "secondId": "osm-node-13066403533",
+    "name": "Homestay ##",
+    "kind": "lodging",
+    "distanceMeters": 76,
+    "firstAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Lũng Cú, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13173722614",
+    "secondId": "osm-node-13173722615",
+    "name": "Nhà hàng My Hưởng",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "1255 Đường Quang Trung, Phường Quế Võ, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "54 Đường Nguyễn Duy Trinh, Phường Quế Võ, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5609998737",
+    "secondId": "osm-node-13185847339",
+    "name": "Vườn Chay Giác Duyên",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "13 Trần Khắc Trân, TP Hồ Chí Minh, Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tân Định, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5625696021",
+    "secondId": "osm-node-13204937554",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 54,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13282529025",
+    "secondId": "osm-node-13282898097",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 53,
+    "firstAddress": "Phường Sa Pa, Tỉnh Lào Cai, Việt Nam",
+    "secondAddress": "Phường Sa Pa, Tỉnh Lào Cai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7138469785",
+    "secondId": "osm-node-13288936111",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 79,
+    "firstAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6315288819",
+    "secondId": "osm-node-13303889782",
+    "name": "Burger King",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8834925723",
+    "secondId": "osm-node-13305913905",
+    "name": "Núi Ông Diêu",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4753981641",
+    "secondId": "osm-node-13305913906",
+    "name": "Núi Gành Gió",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8836796566",
+    "secondId": "osm-node-13305913909",
+    "name": "Núi Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8837127028",
+    "secondId": "osm-node-13305913910",
+    "name": "Núi Đá Bạc",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11609677735",
+    "secondId": "osm-node-13305913911",
+    "name": "Núi Ông Thầy",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11609677736",
+    "secondId": "osm-node-13305913912",
+    "name": "Núi Chúa",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8836901618",
+    "secondId": "osm-node-13305913913",
+    "name": "Núi Vo Quấp",
+    "kind": "sightseeing",
+    "distanceMeters": 0,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13305569267",
+    "secondId": "osm-node-13307615812",
+    "name": "A25",
+    "kind": "lodging",
+    "distanceMeters": 96,
+    "firstAddress": "167 Phạm Ngũ Lão, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13336327015",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13336327016",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 50,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327015",
+    "secondId": "osm-node-13336327016",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 58,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327016",
+    "secondId": "osm-node-13336327017",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 57,
+    "firstAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "27 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13340704387",
+    "secondId": "osm-node-13340704388",
+    "name": "Bún chả",
+    "kind": "food",
+    "distanceMeters": 7,
+    "firstAddress": "Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13420752136",
+    "secondId": "osm-node-13420752137",
+    "name": "Phở",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Gia Định, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7074254686",
+    "secondId": "osm-node-13426495801",
+    "name": "The Home Pizza",
+    "kind": "food",
+    "distanceMeters": 78,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "129 Trần Hưng Đạo, Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327019",
+    "secondId": "osm-node-13456334725",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 43,
+    "firstAddress": "25/93, Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "362/20, Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327013",
+    "secondId": "osm-node-13456334726",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "358/10/4, Hẻm 25/42 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "358/16, Hẻm 25/42 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327014",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 85,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327015",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 97,
+    "firstAddress": "Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327016",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 64,
+    "firstAddress": "173 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13336327017",
+    "secondId": "osm-node-13456334735",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "27 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "194 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12896159802",
+    "secondId": "osm-node-13463353101",
+    "name": "May Bowls Muine",
+    "kind": "food",
+    "distanceMeters": 44,
+    "firstAddress": "246/2 Nguyễn Đình Chiểu, khu phố 3, Bình Thuận, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12452684151",
+    "secondId": "osm-node-13485154792",
+    "name": "Phuc Long",
+    "kind": "food",
+    "distanceMeters": 44,
+    "firstAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7112048385",
+    "secondId": "osm-node-13504058201",
+    "name": "Tuan's Vietnamese Cuisine",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "12.233350, 109.196461",
+    "secondAddress": "Trần Quang Khải",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10065434255",
+    "secondId": "osm-node-13542366200",
+    "name": "Phở Anh",
+    "kind": "food",
+    "distanceMeters": 23,
+    "firstAddress": "Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Nhiêu Lộc, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9921315930",
+    "secondId": "osm-node-13542865076",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13301356140",
+    "secondId": "osm-node-13542865092",
+    "name": "Big Bowl",
+    "kind": "food",
+    "distanceMeters": 82,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4164895890",
+    "secondId": "osm-node-13580421901",
+    "name": "Chops",
+    "kind": "food",
+    "distanceMeters": 19,
+    "firstAddress": "4 Phố Quảng An, Phường Tây Hồ, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "4 Phố Quảng An, Phường Tây Hồ, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878502",
+    "secondId": "osm-node-13584878605",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 50,
+    "firstAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878502",
+    "secondId": "osm-node-13584879001",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13584878605",
+    "secondId": "osm-node-13584879001",
+    "name": "pho",
+    "kind": "food",
+    "distanceMeters": 63,
+    "firstAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường B'Lao, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13593119304",
+    "secondId": "osm-node-13593119305",
+    "name": "BBQ",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13456334725",
+    "secondId": "osm-node-13688604730",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 79,
+    "firstAddress": "362/20, Hẻm 25 Thạnh Lộc 19, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "69/14, Hẻm 69 Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13456334780",
+    "secondId": "osm-node-13688604730",
+    "name": "Phòng cho thuê",
+    "kind": "lodging",
+    "distanceMeters": 67,
+    "firstAddress": "109/1, Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "69/14, Hẻm 69 Thạnh Lộc 13, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13685861401",
+    "secondId": "osm-node-13690101201",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 18,
+    "firstAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13685861401",
+    "secondId": "osm-node-13690260203",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13690101201",
+    "secondId": "osm-node-13690260203",
+    "name": "Đỉnh Hàm Rồng",
+    "kind": "sightseeing",
+    "distanceMeters": 3,
+    "firstAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Phước Hải, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12520021059",
+    "secondId": "osm-node-13797751701",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 34,
+    "firstAddress": "110 Hậu Giang, Ho Chi Minh City, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "110-112, Đường Hậu Giang, Phường Bình Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4252850543",
+    "secondId": "osm-node-13797933901",
+    "name": "Bánh Khọt Cô Ba",
+    "kind": "food",
+    "distanceMeters": 62,
+    "firstAddress": "1 Hoàng Hoa Thám, Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13848962501",
+    "secondId": "osm-node-13848962502",
+    "name": "Heritage Charm",
+    "kind": "lodging",
+    "distanceMeters": 8,
+    "firstAddress": "Phường Tây Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Tây Hoa Lư, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13958363786",
+    "secondId": "osm-node-13979166286",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "12.247779, 109.196150",
+    "secondAddress": "12.247852, 109.195248",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13200843861",
+    "secondId": "osm-node-14045090483",
+    "name": "Star Cafe",
+    "kind": "food",
+    "distanceMeters": 60,
+    "firstAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hoà Cường, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14085447796",
+    "secondId": "osm-node-14085464612",
+    "name": "Nuoc Mia",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "Phường Hồng Bàng, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường Hồng Bàng, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13511150201",
+    "secondId": "osm-node-14219070301",
+    "name": "Phở Cuốn Chinh Thắng",
+    "kind": "food",
+    "distanceMeters": 46,
+    "firstAddress": "Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "4A Phố Lạc Chinh, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13110584901",
+    "secondId": "osm-node-14225544590",
+    "name": "AHA CaFe",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "N09B1, Phố Thành Thái, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13007772801",
+    "secondId": "osm-node-14229733401",
+    "name": "Sa Môc",
+    "kind": "food",
+    "distanceMeters": 36,
+    "firstAddress": "Xã Tả Van, Tỉnh Lào Cai, Việt Nam",
+    "secondAddress": "Xã Tả Van, Tỉnh Lào Cai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14241623858",
+    "secondId": "osm-node-14241623859",
+    "name": "Thuận Ký Mì Gia",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "131 Đường số 1, Phường An Lạc, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "129 Đường số 1, Phường An Lạc, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12475675820",
+    "secondId": "osm-node-14245109972",
+    "name": "Khao Lao",
+    "kind": "food",
+    "distanceMeters": 69,
+    "firstAddress": "Đường Lý Thái Tổ, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "Đường Lý Thái Tổ, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253806501",
+    "secondId": "osm-node-14253868901",
+    "name": "Poomba",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14254237401",
+    "secondId": "osm-node-14254263799",
+    "name": "Highlands coffee",
+    "kind": "food",
+    "distanceMeters": 82,
+    "firstAddress": "Phường Tân Lập, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "Phường Tân Lập, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5311759821",
+    "secondId": "osm-node-14298923317",
+    "name": "Starbucks",
+    "kind": "food",
+    "distanceMeters": 35,
+    "firstAddress": "Phường Bàn Cờ, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Xuân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14309360814",
+    "secondId": "osm-node-14309490290",
+    "name": "The Grand Cafe",
+    "kind": "food",
+    "distanceMeters": 37,
+    "firstAddress": "Xã Hồ Tràm, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Hồ Tràm, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253801201",
+    "secondId": "osm-node-14318787201",
+    "name": "MADANG",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phố Trần Văn Lai, Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14253837001",
+    "secondId": "osm-node-14318830301",
+    "name": "Janggunzip",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "0772 041 234, Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Đường Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14344105958",
+    "secondId": "osm-node-14346479401",
+    "name": "Phở Bắc Hạnh",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Phường An Hải, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường An Hải, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13747116301",
+    "secondId": "osm-node-14350708301",
+    "name": "The Q Hotel",
+    "kind": "lodging",
+    "distanceMeters": 0,
+    "firstAddress": "87-89-91, Nguyen Truong To, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "87 Phố Nguyễn Trường Tộ, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-75223418",
+    "secondId": "osm-way-75223426",
+    "name": "Tien Dat",
+    "kind": "lodging",
+    "distanceMeters": 76,
+    "firstAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-148033228",
+    "secondId": "osm-way-148033230",
+    "name": "Công viên Trần Hưng Đạo",
+    "kind": "sightseeing",
+    "distanceMeters": 80,
+    "firstAddress": "Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phan Thiết, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-166553797",
+    "secondId": "osm-way-167989649",
+    "name": "KTX D1 + D2",
+    "kind": "lodging",
+    "distanceMeters": 28,
+    "firstAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9584824717",
+    "secondId": "osm-way-193142046",
+    "name": "Khách Sạn Novotel Saigon Centre",
+    "kind": "lodging",
+    "distanceMeters": 19,
+    "firstAddress": "Phường Xuân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "167 Hai Bà Trưng, Phường Xuân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-206878069",
+    "secondId": "osm-way-206878070",
+    "name": "Mekong Lodge",
+    "kind": "lodging",
+    "distanceMeters": 47,
+    "firstAddress": "Xã Cái Bè, Tỉnh Đồng Tháp, Việt Nam",
+    "secondAddress": "Xã Cái Bè, Tỉnh Đồng Tháp, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2486220932",
+    "secondId": "osm-way-240937747",
+    "name": "Rex Hotel",
+    "kind": "lodging",
+    "distanceMeters": 17,
+    "firstAddress": "Phường An Biên, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường An Biên, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-259364933",
+    "secondId": "osm-way-260961850",
+    "name": "Saigon 85",
+    "kind": "lodging",
+    "distanceMeters": 34,
+    "firstAddress": "85 Thùy Vân",
+    "secondAddress": "85 Thùy Vân",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9587618724",
+    "secondId": "osm-way-262963870",
+    "name": "Công viên Làng Hoa Gò Vấp",
+    "kind": "sightseeing",
+    "distanceMeters": 66,
+    "firstAddress": "Phường Thông Tây Hội, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Nguyễn Văn Khối, Phường Thông Tây Hội, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4733234323",
+    "secondId": "osm-way-263508050",
+    "name": "Hoàng Long",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "249 Thủ Khoa Huân, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4733888825",
+    "secondId": "osm-way-263508390",
+    "name": "Đồi Dương",
+    "kind": "lodging",
+    "distanceMeters": 68,
+    "firstAddress": "209 Lê Lợi",
+    "secondAddress": "10.924601, 108.113539",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4740889021",
+    "secondId": "osm-way-263508393",
+    "name": "Bình Minh",
+    "kind": "lodging",
+    "distanceMeters": 77,
+    "firstAddress": "211 Lê Lợi",
+    "secondAddress": "10.925212, 108.114197",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2281493560",
+    "secondId": "osm-way-283717015",
+    "name": "The Cliff Resort",
+    "kind": "lodging",
+    "distanceMeters": 52,
+    "firstAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2982170534",
+    "secondId": "osm-way-283717034",
+    "name": "Poshanu Resort",
+    "kind": "lodging",
+    "distanceMeters": 65,
+    "firstAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1390208350",
+    "secondId": "osm-way-330873394",
+    "name": "Thai hoa muine resort",
+    "kind": "lodging",
+    "distanceMeters": 34,
+    "firstAddress": "56 Huỳnh Thúc Kháng, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-336053458",
+    "secondId": "osm-way-336053459",
+    "name": "Công viên Thắng Lợi",
+    "kind": "sightseeing",
+    "distanceMeters": 89,
+    "firstAddress": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4062613623",
+    "secondId": "osm-way-403665543",
+    "name": "Bao Quynh",
+    "kind": "lodging",
+    "distanceMeters": 66,
+    "firstAddress": "26 Nguyễn Đình Chiểu, Phan Thiet, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "26 Nguyễn Đình Chiểu, Phan Thiet, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-767010917",
+    "secondId": "osm-way-407649216",
+    "name": "Peaceful Resort",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "10.717308, 108.001396",
+    "secondAddress": "10.717328, 108.001179",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5251607348",
+    "secondId": "osm-way-455256288",
+    "name": "Mường Thanh Hotel",
+    "kind": "lodging",
+    "distanceMeters": 41,
+    "firstAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6531727385",
+    "secondId": "osm-way-457745431",
+    "name": "PE97",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "97 Tỉnh lộ 706B, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2057009068",
+    "secondId": "osm-way-470209797",
+    "name": "Ocean Star Resort",
+    "kind": "lodging",
+    "distanceMeters": 40,
+    "firstAddress": "22 Nguyễn Đình Chiểu, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-3093676888",
+    "secondId": "osm-way-540450017",
+    "name": "VDB Nha Trang Hotel",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "50 Phạm Văn Đồng, Nha Trang",
+    "secondAddress": "12.278872, 109.202461",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5211690157",
+    "secondId": "osm-way-543238382",
+    "name": "Nhà trọ sinh viên Thành Phát",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-543238430",
+    "secondId": "osm-way-543238431",
+    "name": "Công viên 178",
+    "kind": "sightseeing",
+    "distanceMeters": 24,
+    "firstAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6144406489",
+    "secondId": "osm-way-543247020",
+    "name": "Nhà Nghỉ Mekong Logis",
+    "kind": "lodging",
+    "distanceMeters": 27,
+    "firstAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-1783216036",
+    "secondId": "osm-way-543421594",
+    "name": "Khách sạn Hoa Phượng",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "12/14/16 Trần Phú, Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5257032716",
+    "secondId": "osm-way-543819225",
+    "name": "Sheraton Cần Thơ",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "209 30 Tháng 4, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13742347291",
+    "secondId": "osm-way-543840816",
+    "name": "Lẩu Nướng 51",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "12D Hẻm 51 Đường 3 Tháng 2, Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "12D Hẻm 51 Đường 3 Tháng 2, Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5295283535",
+    "secondId": "osm-way-548086177",
+    "name": "Đài tưởng niệm Liệt sĩ Vân Canh",
+    "kind": "sightseeing",
+    "distanceMeters": 17,
+    "firstAddress": "Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372029211",
+    "secondId": "osm-way-556949612",
+    "name": "Thiên Ân Quán",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372135859",
+    "secondId": "osm-way-556954867",
+    "name": "quán cơm 34 lý tự trọng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "34 Lý Tự Trọng, tp Hà Tĩnh, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5372135859",
+    "secondId": "osm-way-556954986",
+    "name": "Quán cơm 34 Lý Tự Trọng",
+    "kind": "food",
+    "distanceMeters": 98,
+    "firstAddress": "34 Lý Tự Trọng, tp Hà Tĩnh, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Lý Tự Trọng, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373849174",
+    "secondId": "osm-way-556955005",
+    "name": "nhà hàng bún chả Que Tre",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Nguyễn Khắc Viện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Nguyễn Khắc Viện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373849176",
+    "secondId": "osm-way-556955008",
+    "name": "Nhà Hàng bún chả Hợp Thành",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Nguyễn Khắc Viện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Nguyễn Khắc Viện, Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373901771",
+    "secondId": "osm-way-557024956",
+    "name": "Nhà Hàng Tân Giang",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373898306",
+    "secondId": "osm-way-557032998",
+    "name": "Café Athens",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5373921749",
+    "secondId": "osm-way-557053136",
+    "name": "Cafe Điện Ảnh",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "secondAddress": "Phường Thành Sen, Tỉnh Hà Tĩnh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-557175763",
+    "secondId": "osm-way-557175765",
+    "name": "Công viên Yến Phi",
+    "kind": "sightseeing",
+    "distanceMeters": 64,
+    "firstAddress": "12.254292, 109.195774",
+    "secondAddress": "Phan Chu Trinh, Nha Trang, Khánh Hòa",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-565277229",
+    "secondId": "osm-way-565277667",
+    "name": "nhà hàng",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5672798426",
+    "secondId": "osm-way-565302845",
+    "name": "Cafe Nit",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "36 Lê Quý Đôn, Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5444874593",
+    "secondId": "osm-way-565312042",
+    "name": "Thai Market",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5619500624",
+    "secondId": "osm-way-577760711",
+    "name": "Thuý Bánh canh",
+    "kind": "food",
+    "distanceMeters": 55,
+    "firstAddress": "Phường Long Hương, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Long Hương, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5629880510",
+    "secondId": "osm-way-589565576",
+    "name": "Caffe kimis",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Nông Trang, Tỉnh Phú Thọ, Việt Nam",
+    "secondAddress": "Nguyễn Tất Thành, Phường Nông Trang, Tỉnh Phú Thọ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5648749657",
+    "secondId": "osm-way-591706501",
+    "name": "Thất tình Quán",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "Phường Hoà Bình, Tỉnh Phú Thọ, Việt Nam",
+    "secondAddress": "4, Phường Hoà Bình, Tỉnh Phú Thọ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4131725789",
+    "secondId": "osm-way-612890930",
+    "name": "Địa đạo Phú Thọ Hòa",
+    "kind": "sightseeing",
+    "distanceMeters": 66,
+    "firstAddress": "Phường Phú Thọ Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Phú Thọ Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5894538758",
+    "secondId": "osm-way-624223367",
+    "name": "Cong Vien Duong 4",
+    "kind": "sightseeing",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Chánh Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Chánh Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6821692763",
+    "secondId": "osm-way-632374434",
+    "name": "hoa hiên",
+    "kind": "food",
+    "distanceMeters": 24,
+    "firstAddress": "35 Trần Quang Khải, Hội An, Quảng Nam, Phường Hội An Đông, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An Đông, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-261181197",
+    "secondId": "osm-way-669630370",
+    "name": "Công viên Võ Văn Kiệt",
+    "kind": "sightseeing",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13352502126",
+    "secondId": "osm-way-674904839",
+    "name": "Mai Boutique Villa Hoi An",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-675081726",
+    "secondId": "osm-way-675104629",
+    "name": "Căn tin",
+    "kind": "food",
+    "distanceMeters": 97,
+    "firstAddress": "Phường Hoà Thuận, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Phường Hoà Thuận, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6816894516",
+    "secondId": "osm-way-675609214",
+    "name": "Công viên Hòa Bình",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-675609220",
+    "secondId": "osm-way-675609221",
+    "name": "Công viên Lộc Vừng",
+    "kind": "sightseeing",
+    "distanceMeters": 90,
+    "firstAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-118541971",
+    "secondId": "osm-way-695775607",
+    "name": "Trung tâm Thanh thiếu nhi Huế",
+    "kind": "sightseeing",
+    "distanceMeters": 14,
+    "firstAddress": "8 Lê Lợi, Thừa Thiên - Huế, Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6652681622",
+    "secondId": "osm-way-707995225",
+    "name": "Vườn Ốc WongNai",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "34 Trần Hưng Đạo, Bà Rịa - Vũng Tàu, Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "34 Trần Hưng Đạo, Bà Rịa - Vũng Tàu, Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2297147235",
+    "secondId": "osm-way-743778551",
+    "name": "Đài liệt sĩ",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Vũng Tàu, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7018371481",
+    "secondId": "osm-way-750622142",
+    "name": "Lương ký Mì gia",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "1 Huỳnh Mẫn Đạt, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "1 Huỳnh Mẫn Đạt, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-751042596",
+    "secondId": "osm-way-751042597",
+    "name": "đồng cỏ lau 3",
+    "kind": "sightseeing",
+    "distanceMeters": 52,
+    "firstAddress": "Xã Bình Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Xã Bình Hưng, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10243680039",
+    "secondId": "osm-way-751277591",
+    "name": "Khách Sạn Ruby Côn Đảo",
+    "kind": "lodging",
+    "distanceMeters": 6,
+    "firstAddress": "15 Lê Duẩn, Bà Rịa Vũng Tàu, Đặc khu Côn Đảo, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "15 Lê Duẩn, Bà Rịa Vũng Tàu, Đặc khu Côn Đảo, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10311880272",
+    "secondId": "osm-way-764092577",
+    "name": "Vòng xoay Tân Thành",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Sơn Đông, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Bến Tre, Phường Sơn Đông, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10311880271",
+    "secondId": "osm-way-764092578",
+    "name": "Vòng xoay Bình Nguyên",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Sơn Đông, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Bến Tre, Phường Sơn Đông, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14246148025",
+    "secondId": "osm-way-770242602",
+    "name": "Công viên Vị Hoàng",
+    "kind": "sightseeing",
+    "distanceMeters": 52,
+    "firstAddress": "78 Vị Hoàng, Phường Nam Định, Tỉnh Ninh Bình, Việt Nam",
+    "secondAddress": "Phường Nam Định, Tỉnh Ninh Bình, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7324276966",
+    "secondId": "osm-way-770242619",
+    "name": "Quảng trường Thống Nhất",
+    "kind": "sightseeing",
+    "distanceMeters": 67,
+    "firstAddress": "Phường Lê Thanh Nghị, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường Lê Thanh Nghị, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-802104995",
+    "secondId": "osm-way-802104998",
+    "name": "Silverland Central",
+    "kind": "lodging",
+    "distanceMeters": 32,
+    "firstAddress": "14-16, Lê Lai, Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Bến Thành, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-842688454",
+    "secondId": "osm-way-843094659",
+    "name": "Công viên Tân Cảng",
+    "kind": "sightseeing",
+    "distanceMeters": 48,
+    "firstAddress": "Tân Cảng, Ho Chi Minh City, Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8020647813",
+    "secondId": "osm-way-860579381",
+    "name": "Sữa Chua Trân Châu Hạ Long - Cs 191",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "15 - 17, Lê Đại Hành, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "15 - 17, Lê Đại Hành, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8274823567",
+    "secondId": "osm-way-890246259",
+    "name": "Chuồn Chuồn Coffee & Bistro",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "Thôn 5, Xã Nam Ban Lâm Hà, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "Thôn 5, Xã Nam Ban Lâm Hà, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-892577129",
+    "secondId": "osm-way-892577210",
+    "name": "Gogi",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "Phường Thanh Xuân, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Thanh Xuân, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-892577307",
+    "secondId": "osm-way-892577388",
+    "name": "King BBQ",
+    "kind": "food",
+    "distanceMeters": 61,
+    "firstAddress": "Phường Thanh Xuân, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Thanh Xuân, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-893007419",
+    "secondId": "osm-way-893007420",
+    "name": "Villa Kyothu",
+    "kind": "lodging",
+    "distanceMeters": 12,
+    "firstAddress": "LKUB-2, Đường 2E, Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "LKUB-1, Đường 2E, Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-897564809",
+    "secondId": "osm-way-898227948",
+    "name": "Nhà Trọ",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "69 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "70 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6884103544",
+    "secondId": "osm-way-898540593",
+    "name": "Sunway Hanoi",
+    "kind": "lodging",
+    "distanceMeters": 23,
+    "firstAddress": "19 Phạm Đình Hổ, Phường Hai Bà Trưng, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "19 Phạm Đình Hổ, Phường Hai Bà Trưng, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514943",
+    "secondId": "osm-way-899514948",
+    "name": "Le Monde Steak",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514940",
+    "secondId": "osm-way-899514949",
+    "name": "GangNam Bulgogi",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514942",
+    "secondId": "osm-way-899514951",
+    "name": "Wrap&Roll",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514953",
+    "secondId": "osm-way-899514959",
+    "name": "Dookki",
+    "kind": "food",
+    "distanceMeters": 16,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514961",
+    "secondId": "osm-way-899514963",
+    "name": "Cowboy Jack's",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-899514993",
+    "secondId": "osm-way-899514994",
+    "name": "The Pizza Company",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Long Biên, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-897564809",
+    "secondId": "osm-way-901157578",
+    "name": "Nhà trọ",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "69 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "73 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-898227948",
+    "secondId": "osm-way-901157578",
+    "name": "Nhà trọ",
+    "kind": "lodging",
+    "distanceMeters": 30,
+    "firstAddress": "70 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "73 Tân Nhuệ/Thụy Phương, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12473783268",
+    "secondId": "osm-way-908417669",
+    "name": "Công viên Long Biên",
+    "kind": "sightseeing",
+    "distanceMeters": 92,
+    "firstAddress": "Phường Việt Hưng, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Việt Hưng, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8692203670",
+    "secondId": "osm-way-938248425",
+    "name": "The A Coffee & Escape Game",
+    "kind": "food",
+    "distanceMeters": 6,
+    "firstAddress": "262a Huỳnh Công Giản, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "262A Huỳnh Công Giản, Phường Tân Ninh, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8904957855",
+    "secondId": "osm-way-962675095",
+    "name": "Công viên Nguyễn Nhân Bỉ",
+    "kind": "sightseeing",
+    "distanceMeters": 2,
+    "firstAddress": "Phường Vũ Ninh, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "Phường Vũ Ninh, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14069971773",
+    "secondId": "osm-way-964416579",
+    "name": "Khách sạn Mường Thanh Luxury Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "395 Đường Ngô Gia Tự, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "395 Đường Ngô Gia Tự, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8980937102",
+    "secondId": "osm-way-970449051",
+    "name": "Công viên Đồi Cao",
+    "kind": "sightseeing",
+    "distanceMeters": 65,
+    "firstAddress": "Đường Kim Ngọc, Vĩnh Yên, Phường Vĩnh Phúc, Tỉnh Phú Thọ, Việt Nam",
+    "secondAddress": "Phường Vĩnh Phúc, Tỉnh Phú Thọ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-5485874465",
+    "secondId": "osm-way-977795576",
+    "name": "Nhà hàng Cảnh Hồ",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "Đường Trường Chinh, Phường Phương Liệt, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "173B Đường Trường Chinh, Phường Phương Liệt, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1025088295",
+    "secondId": "osm-way-1025088296",
+    "name": "Công viên Châu Thành",
+    "kind": "sightseeing",
+    "distanceMeters": 64,
+    "firstAddress": "Xã Phú Túc, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Xã Phú Túc, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12096628672",
+    "secondId": "osm-way-1040730527",
+    "name": "Hoàng Gia 03",
+    "kind": "food",
+    "distanceMeters": 42,
+    "firstAddress": "số 03, Phố Nguyễn Thị Định, Phường Yên Hoà, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Phường Yên Hoà, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6640901648",
+    "secondId": "osm-way-1040806925",
+    "name": "Quán Nướng Abéo",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "10 Phố Kim Mã, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "10 Phố Kim Mã, Phường Ba Đình, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13843796858",
+    "secondId": "osm-way-1042523033",
+    "name": "Bánh xèo Quê Nẫu",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "49 Nguyễn Quang Bích, Phường Tân Bình, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "49 Nguyễn Quang Bích, Phường Tân Bình, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9741822687",
+    "secondId": "osm-way-1060318605",
+    "name": "Khách sạn Mường Thanh Luxury Cà Mau",
+    "kind": "lodging",
+    "distanceMeters": 26,
+    "firstAddress": "Lô C3A - Khu Trung Tâm Hành Chính - Chính Trị Cà Mau, Đường số 1, Phường An Xuyên, Tỉnh Cà Mau, Việt Nam",
+    "secondAddress": "Lô C3A - Khu Trung Tâm Hành Chính - Chính Trị Cà Mau, Đường số 1, Phường An Xuyên, Tỉnh Cà Mau, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-7104497585",
+    "secondId": "osm-way-1063227185",
+    "name": "Công viên Ngô Gia Tự",
+    "kind": "sightseeing",
+    "distanceMeters": 7,
+    "firstAddress": "Ngô Gia Tự, Phường Bắc Giang, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "Phường Bắc Giang, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1064303921",
+    "secondId": "osm-way-1064303922",
+    "name": "Công Viên Trần Quang Khải",
+    "kind": "sightseeing",
+    "distanceMeters": 81,
+    "firstAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9911660993",
+    "secondId": "osm-way-1081410188",
+    "name": "Công Viên Trần Văn Ơn",
+    "kind": "sightseeing",
+    "distanceMeters": 57,
+    "firstAddress": "Trần Quốc Tuấn, Bến Tre, Phường An Hội, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Phường An Hội, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10054034978",
+    "secondId": "osm-way-1098017439",
+    "name": "Mikazuki Đà Nẵng Hotel",
+    "kind": "lodging",
+    "distanceMeters": 45,
+    "firstAddress": "Phường Hải Vân, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hải Vân, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1108576027",
+    "secondId": "osm-way-1108576028",
+    "name": "Công viên Cầu Rào",
+    "kind": "sightseeing",
+    "distanceMeters": 77,
+    "firstAddress": "Phường Hải An, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Phường Hải An, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1110288163",
+    "secondId": "osm-way-1110288264",
+    "name": "Công viên",
+    "kind": "sightseeing",
+    "distanceMeters": 62,
+    "firstAddress": "Xã Giồng Riềng, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Giồng Riềng, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10255192009",
+    "secondId": "osm-way-1121172771",
+    "name": "Fin BBQ",
+    "kind": "food",
+    "distanceMeters": 28,
+    "firstAddress": "Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "secondAddress": "Cạnh Ky   Học Viện Tài CHính, 9 Ngõ 87 Lê Văn Hiến, Phường Đông Ngạc, Thành phố Hà Nội, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10574606584",
+    "secondId": "osm-way-1134520817",
+    "name": "Đền Thờ Liệt Sĩ xã Hữu Định",
+    "kind": "sightseeing",
+    "distanceMeters": 8,
+    "firstAddress": "Phường Phú Tân, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Phường Phú Tân, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13083692966",
+    "secondId": "osm-way-1148275990",
+    "name": "Công viên Chà Là 1",
+    "kind": "sightseeing",
+    "distanceMeters": 19,
+    "firstAddress": "Xã Nghĩa Trụ, Tỉnh Hưng Yên, Việt Nam",
+    "secondAddress": "Xã Nghĩa Trụ, Tỉnh Hưng Yên, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10711290348",
+    "secondId": "osm-way-1152348234",
+    "name": "SBS GI",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "1623 Đường Hai Bà Trưng, Ho Chi Minh City, Phường Xuân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "193 Đường Hai Bà Trưng, Ho Chi Minh City, Phường Xuân Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1107308686",
+    "secondId": "osm-way-1158936961",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 24,
+    "firstAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1107308686",
+    "secondId": "osm-way-1158936962",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 63,
+    "firstAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1158936961",
+    "secondId": "osm-way-1158936962",
+    "name": "Công viên Bến Nhứt",
+    "kind": "sightseeing",
+    "distanceMeters": 58,
+    "firstAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Long Thạnh, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1159194090",
+    "secondId": "osm-way-1159194091",
+    "name": "Quảng trường Hữu Nghị",
+    "kind": "sightseeing",
+    "distanceMeters": 85,
+    "firstAddress": "Phường Tịnh Biên, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Phường Tịnh Biên, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-10783731446",
+    "secondId": "osm-way-1159585562",
+    "name": "TT Pilates Nha Trang",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "2 Đường Nguyễn Thị Minh Khai, Nha Trang, Khánh Hòa",
+    "secondAddress": "2 Đường Nguyễn Thị Minh Khai, Nha Trang, Khánh Hòa",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002195",
+    "secondId": "osm-way-1160002197",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 77,
+    "firstAddress": "Long An, Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1167513732",
+    "secondId": "osm-way-1167513742",
+    "name": "Ironwood Foot Bridge",
+    "kind": "sightseeing",
+    "distanceMeters": 25,
+    "firstAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "secondAddress": "Phường Thuận Hoá, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1176733779",
+    "secondId": "osm-way-1176733780",
+    "name": "Công viên Vĩnh Thông",
+    "kind": "sightseeing",
+    "distanceMeters": 19,
+    "firstAddress": "Xã Ba Chúc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Ba Chúc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9991869767",
+    "secondId": "osm-way-1176733783",
+    "name": "Khu Trưng bày Tội ác Chiến tranh của Poltpot",
+    "kind": "sightseeing",
+    "distanceMeters": 3,
+    "firstAddress": "TL. 955B, Xã Ba Chúc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Ba Chúc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002197",
+    "secondId": "osm-way-1180996208",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 37,
+    "firstAddress": "Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1160002195",
+    "secondId": "osm-way-1180996208",
+    "name": "Căn cứ Xứ uỷ Nam Bộ",
+    "kind": "sightseeing",
+    "distanceMeters": 43,
+    "firstAddress": "Long An, Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "secondAddress": "Xã Nhơn Hoà Lập, Tỉnh Tây Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11232207041",
+    "secondId": "osm-way-1185531170",
+    "name": "MaMa Sushi",
+    "kind": "food",
+    "distanceMeters": 10,
+    "firstAddress": "Phường Kon Tum, Tỉnh Quảng Ngãi, Việt Nam",
+    "secondAddress": "250 Trần Văn Hai, Phường Kon Tum, Tỉnh Quảng Ngãi, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11075049338",
+    "secondId": "osm-way-1193135788",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "Phường Tân Thuận, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Tân Thuận, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11250446665",
+    "secondId": "osm-way-1214258881",
+    "name": "Indochine Coffee Kon Tum",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "Phường Kon Tum, Tỉnh Quảng Ngãi, Việt Nam",
+    "secondAddress": "Phường Kon Tum, Tỉnh Quảng Ngãi, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794105",
+    "secondId": "osm-way-1228794106",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 17,
+    "firstAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "secondAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794105",
+    "secondId": "osm-way-1228794107",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 31,
+    "firstAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "secondAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1228794106",
+    "secondId": "osm-way-1228794107",
+    "name": "Căn Tin Restaurant",
+    "kind": "food",
+    "distanceMeters": 25,
+    "firstAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "secondAddress": "Xã Đá Bạc, Tỉnh Cà Mau, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149945",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149945",
+    "secondId": "osm-way-1251149946",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 21,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149946",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 25,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149945",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 13,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11630323944",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1251149946",
+    "secondId": "osm-way-1251149947",
+    "name": "Golden Star Villa",
+    "kind": "lodging",
+    "distanceMeters": 24,
+    "firstAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "secondAddress": "49 Nguyễn Hoàng, Phường Kim Long, Thành phố Huế, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1256790914",
+    "secondId": "osm-way-1256790915",
+    "name": "Công viên Tam Lư",
+    "kind": "sightseeing",
+    "distanceMeters": 99,
+    "firstAddress": "Phố Tam Lư 1, Phường Đồng Nguyên, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "Phố Tam Lư 1, Phường Đồng Nguyên, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11703442495",
+    "secondId": "osm-way-1258963012",
+    "name": "Dịch vụ tổ chức tiệc cưới Thu Sương",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "45 Nơ Trang Gưh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "secondAddress": "45 Nơ Trang Gưh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823647229",
+    "secondId": "osm-way-1273238214",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "153 Đường Đỗ Hành, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11823699470",
+    "secondId": "osm-way-1273238214",
+    "name": "Astra Coffee and Tea",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "secondAddress": "C77, Tuyên Quang, Phan Thiết, Bình Thuận, Phường Phú Thuỷ, Tỉnh Lâm Đồng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-35952574",
+    "secondId": "osm-way-1281365649",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 14,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-35952574",
+    "secondId": "osm-way-1281365650",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 29,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1281365649",
+    "secondId": "osm-way-1281365650",
+    "name": "Cầu An Hội",
+    "kind": "sightseeing",
+    "distanceMeters": 15,
+    "firstAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "Phường Hội An, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13578134122",
+    "secondId": "osm-way-1285561137",
+    "name": "Lee Villa Phu Quoc",
+    "kind": "lodging",
+    "distanceMeters": 14,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-8322238172",
+    "secondId": "osm-way-1291950403",
+    "name": "bia di tích Trung ương Đoàn tại bản Dõn, huyện Sơn Dương, tỉnh Tuyên Quang",
+    "kind": "sightseeing",
+    "distanceMeters": 16,
+    "firstAddress": "Xã Minh Thanh, Tỉnh Tuyên Quang, Việt Nam",
+    "secondAddress": "Xã Minh Thanh, Tỉnh Tuyên Quang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12319043888",
+    "secondId": "osm-way-1331423729",
+    "name": "Vườn Hoa 10 Khả Lễ",
+    "kind": "sightseeing",
+    "distanceMeters": 6,
+    "firstAddress": "Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13470950902",
+    "secondId": "osm-way-1334531669",
+    "name": "Le Indochina Hotel Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 20,
+    "firstAddress": "45 Đường Nguyễn Đăng Đạo, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "45 Đường Nguyễn Đăng Đạo, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12898515110",
+    "secondId": "osm-way-1337100875",
+    "name": "ruộng",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "54 Phố Lý Chiêu Hoàng, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "54 Phố Lý Chiêu Hoàng, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13687690396",
+    "secondId": "osm-way-1341021910",
+    "name": "nhẹ cafe - 81 Lê Văn Thịnh",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "81 Đường Lê Văn Thịnh, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "81 Đường Lê Văn Thịnh, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-6947229585",
+    "secondId": "osm-way-1343390353",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "393 Đường Trần Hưng Đạo, Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "393 Đường Trần Hưng Đạo, Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1349608593",
+    "secondId": "osm-way-1349608594",
+    "name": "Công viên cầu Ông Hiển",
+    "kind": "sightseeing",
+    "distanceMeters": 36,
+    "firstAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Phường Rạch Giá, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12517760314",
+    "secondId": "osm-way-1352857138",
+    "name": "Phở Gan Cháy Vinh Xương",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "182 Đường Trần Lựu, Phường Vũ Ninh, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "182 Đường Trần Lựu, Phường Vũ Ninh, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4428469690",
+    "secondId": "osm-way-1368096120",
+    "name": "Sunny Hotel",
+    "kind": "lodging",
+    "distanceMeters": 7,
+    "firstAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-4427543391",
+    "secondId": "osm-way-1368278516",
+    "name": "Khách sạn Bằng Giang",
+    "kind": "lodging",
+    "distanceMeters": 4,
+    "firstAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Phường Thục Phán, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13470950903",
+    "secondId": "osm-way-1370501874",
+    "name": "Amira Hotel Bắc Ninh",
+    "kind": "lodging",
+    "distanceMeters": 5,
+    "firstAddress": "255A Đường Nguyễn Gia Thiều, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "255A Đường Nguyễn Gia Thiều, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12747436957",
+    "secondId": "osm-way-1376694973",
+    "name": "Mai Tùng House - Núi Cấm",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "Xã Núi Cấm, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Xã Núi Cấm, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353552",
+    "secondId": "osm-way-1377353553",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 42,
+    "firstAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353552",
+    "secondId": "osm-way-1377353554",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 63,
+    "firstAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1377353553",
+    "secondId": "osm-way-1377353554",
+    "name": "Chung cư P.H Complex Nha Trang",
+    "kind": "lodging",
+    "distanceMeters": 51,
+    "firstAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nam Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-9956193983",
+    "secondId": "osm-way-1383789553",
+    "name": "Khách sạn Sông Bằng",
+    "kind": "lodging",
+    "distanceMeters": 3,
+    "firstAddress": "Phường Nùng Trí Cao, Tỉnh Cao Bằng, Việt Nam",
+    "secondAddress": "Phường Nùng Trí Cao, Tỉnh Cao Bằng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1411860963",
+    "secondId": "osm-way-1411860968",
+    "name": "Chú Minh",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "656A Đường Đồng Khởi, Phường Trảng Dài, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "654A Đường Đồng Khởi, Phường Trảng Dài, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12896037571",
+    "secondId": "osm-way-1423066180",
+    "name": "nhẹ cafe - Kinh Bắc Flagship",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "1 Đường Lê Quang Đạo, Phường Từ Sơn, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "1 Đường Lê Quang Đạo, Phường Từ Sơn, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-2942888081",
+    "secondId": "osm-way-1433520310",
+    "name": "Nhà Hàng Đại Phú",
+    "kind": "food",
+    "distanceMeters": 18,
+    "firstAddress": "Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "Phường Đông Hưng Thuận, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13202329414",
+    "secondId": "osm-way-1436381412",
+    "name": "Hometown Bamboo Prime Villa",
+    "kind": "lodging",
+    "distanceMeters": 2,
+    "firstAddress": "1 Đường Ngô Cao Lãng, Phường Sơn Trà, Thành phố Đà Nẵng, Việt Nam",
+    "secondAddress": "1 Đường Ngô Cao Lãng, Phường Sơn Trà, Thành phố Đà Nẵng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13208773850",
+    "secondId": "osm-way-1437134460",
+    "name": "Nhà hàng Lẩu cua Kinh Bắc",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "99 Đường Lạc Long Quân, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "99 Đường Lạc Long Quân, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13333300004",
+    "secondId": "osm-way-1453840489",
+    "name": "Nhà Kho Coffee",
+    "kind": "food",
+    "distanceMeters": 12,
+    "firstAddress": "Phường Long Xuyên, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Ung Văn Khiêm, Phường Long Xuyên, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13359804795",
+    "secondId": "osm-way-1456717247",
+    "name": "JuiceTime",
+    "kind": "food",
+    "distanceMeters": 13,
+    "firstAddress": "116 Đường An Dương Vương, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "118 Đường An Dương Vương, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-11311249959",
+    "secondId": "osm-way-1457546055",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Tân An, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13368668824",
+    "secondId": "osm-way-1457660436",
+    "name": "Mixue",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "Đường Tô Quyền, Xã Nghĩa Trụ, Tỉnh Hưng Yên, Việt Nam",
+    "secondAddress": "Đường Tô Quyền, Xã Nghĩa Trụ, Tỉnh Hưng Yên, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13369868358",
+    "secondId": "osm-way-1457822464",
+    "name": "Mì Sườn Bò",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "66 Đề Thám, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "66 Đề Thám, Phường Ninh Kiều, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-454322289",
+    "secondId": "osm-way-1461311678",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 8,
+    "firstAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-454322289",
+    "secondId": "osm-way-1461311679",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 12,
+    "firstAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1461311678",
+    "secondId": "osm-way-1461311679",
+    "name": "Hospital Cave",
+    "kind": "sightseeing",
+    "distanceMeters": 4,
+    "firstAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "secondAddress": "Đặc khu Cát Hải, Thành phố Hải Phòng, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13414586524",
+    "secondId": "osm-way-1462452256",
+    "name": "Ventana Nha Trang Hotel",
+    "kind": "lodging",
+    "distanceMeters": 9,
+    "firstAddress": "127/5, Nguyễn Thiện Thuật, Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "secondAddress": "Phường Nha Trang, Tỉnh Khánh Hoà, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13448240544",
+    "secondId": "osm-way-1466237270",
+    "name": "Gia Bảo Tây Đô 4",
+    "kind": "lodging",
+    "distanceMeters": 10,
+    "firstAddress": "46 Đường số 1, Phường Cái Răng, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "46 Đường số 1, Phường Cái Răng, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12329915316",
+    "secondId": "osm-way-1467619144",
+    "name": "Highlands Coffee",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "33 Đường Nguyễn Cao, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "33 Đường Nguyễn Cao, Phường Kinh Bắc, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1469357722",
+    "secondId": "osm-way-1469357723",
+    "name": "An An",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "593 Đường Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "595 Đường Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1476780673",
+    "secondId": "osm-way-1477368233",
+    "name": "Am Thuc",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "Phường An Hội, Tỉnh Vĩnh Long, Việt Nam",
+    "secondAddress": "Phường An Hội, Tỉnh Vĩnh Long, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063122",
+    "secondId": "osm-way-1479927266",
+    "name": "Cơm Chay Hiển Nam",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "3 Trần Thị Kỷ, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "secondAddress": "3 Trần Thị Kỷ, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063124",
+    "secondId": "osm-way-1479927272",
+    "name": "Trà Tháng 4",
+    "kind": "food",
+    "distanceMeters": 3,
+    "firstAddress": "168 Diên Hồng, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "secondAddress": "168 Trần Thị Kỷ, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13575063123",
+    "secondId": "osm-way-1479927274",
+    "name": "Cà phê Trung Nguyên",
+    "kind": "food",
+    "distanceMeters": 4,
+    "firstAddress": "172 Diên Hồng, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "secondAddress": "172 Diên Hồng, Quy Nhơn, Phường Quy Nhơn Nam, Tỉnh Gia Lai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1489994541",
+    "secondId": "osm-way-1491292432",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 11,
+    "firstAddress": "99 Đường Châu Văn Liêm, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "790 Đường Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1489994541",
+    "secondId": "osm-way-1491292433",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 15,
+    "firstAddress": "99 Đường Châu Văn Liêm, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "792 Đường Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1491292432",
+    "secondId": "osm-way-1491292433",
+    "name": "Dân Ích",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "790 Đường Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "792 Đường Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13684173272",
+    "secondId": "osm-way-1493360478",
+    "name": "Jollibee",
+    "kind": "food",
+    "distanceMeters": 1,
+    "firstAddress": "1001 Phú Riềng Đỏ, Đồng Xoài, Phường Bình Phước, Thành phố Đồng Nai, Việt Nam",
+    "secondAddress": "Phường Bình Phước, Thành phố Đồng Nai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13705950132",
+    "secondId": "osm-way-1496181589",
+    "name": "Nhà hàng bún cá cay Sơn Thủy",
+    "kind": "food",
+    "distanceMeters": 5,
+    "firstAddress": "67 Phố Bồ Sơn, Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "secondAddress": "67 Phố Bồ Sơn, Phường Võ Cường, Thành phố Bắc Ninh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1342698349",
+    "secondId": "osm-way-1499839998",
+    "name": "Oxy",
+    "kind": "food",
+    "distanceMeters": 8,
+    "firstAddress": "159 Lương Định Của, Dĩ An - Bình Dương, Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "159 Lương Định Của, Dĩ An - Bình Dương, Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-12422922460",
+    "secondId": "osm-way-1499840004",
+    "name": "Bún đậu Thị Nở (cơ sở 5)",
+    "kind": "food",
+    "distanceMeters": 2,
+    "firstAddress": "147/05, Lương Định Của, Dĩ An - Bình Dương, Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "147/05, Lương Định Của, Dĩ An - Bình Dương, Phường Đông Hoà, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13657036294",
+    "secondId": "osm-way-1521115214",
+    "name": "Khu tượng đài Đồi Sim",
+    "kind": "sightseeing",
+    "distanceMeters": 22,
+    "firstAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "secondAddress": "Đặc khu Phú Quốc, Tỉnh An Giang, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13420538681",
+    "secondId": "osm-way-1525476352",
+    "name": "Phong Phú",
+    "kind": "food",
+    "distanceMeters": 58,
+    "firstAddress": "46 Đường Lê Hồng Phong, Phường Chợ Quán, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "672 Đường Trần Hưng Ðạo, Phường Chợ Quán, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-13285171434",
+    "secondId": "osm-way-1526476656",
+    "name": "Tru by Hilton Can Tho Cai Khe",
+    "kind": "lodging",
+    "distanceMeters": 88,
+    "firstAddress": "112 D, Trần Phú, Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "secondAddress": "Phường Cái Khế, Thành phố Cần Thơ, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1527759225",
+    "secondId": "osm-way-1527759226",
+    "name": "Cơm gà Hoàng Ký",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "98-100, Đường Huỳnh Mẫn Đạt, Phường Chợ Quán, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "94 Đường Huỳnh Mẫn Đạt, Phường Chợ Quán, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1529700668",
+    "secondId": "osm-way-1529700680",
+    "name": "Hải Ký Mì Gia",
+    "kind": "food",
+    "distanceMeters": 9,
+    "firstAddress": "349A Đường Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "351 Đường Nguyễn Trãi, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1530568993",
+    "secondId": "osm-way-1530765898",
+    "name": "Tuyền",
+    "kind": "food",
+    "distanceMeters": 26,
+    "firstAddress": "431 Đường Phan Văn Trị, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "440 Đường Phan Văn Trị, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-way-1529700692",
+    "secondId": "osm-way-1533234100",
+    "name": "Phát Thành",
+    "kind": "food",
+    "distanceMeters": 64,
+    "firstAddress": "132 Đường Bùi Hữu Nghĩa, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "secondAddress": "524 Đường Phan Văn Trị, Phường An Đông, Thành phố Hồ Chí Minh, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14182622490",
+    "secondId": "osm-way-1559048467",
+    "name": "Công viên UHOME - KDC Bắc Lê Lợi",
+    "kind": "sightseeing",
+    "distanceMeters": 11,
+    "firstAddress": "Đường số 4, Phường Nghĩa Lộ, Tỉnh Quảng Ngãi, Việt Nam",
+    "secondAddress": "Phường Nghĩa Lộ, Tỉnh Quảng Ngãi, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14247237610",
+    "secondId": "osm-way-1564814503",
+    "name": "Tre Xanh Hotel",
+    "kind": "lodging",
+    "distanceMeters": 1,
+    "firstAddress": "9 Hai Bà Trưng, Pleiku, Phường Diên Hồng, Tỉnh Gia Lai, Việt Nam",
+    "secondAddress": "9 Hai Bà Trưng, Pleiku, Phường Diên Hồng, Tỉnh Gia Lai, Việt Nam",
+    "needsReview": true
+  },
+  {
+    "firstId": "osm-node-14248691046",
+    "secondId": "osm-way-1564918651",
+    "name": "Nhà Hàng Cường Dê",
+    "kind": "food",
+    "distanceMeters": 14,
+    "firstAddress": "1 Hoàng Văn Thụ, Phường Phan Đình Phùng, Tỉnh Thái Nguyên, Việt Nam",
+    "secondAddress": "Phường Phan Đình Phùng, Tỉnh Thái Nguyên, Việt Nam",
+    "needsReview": true
+  }
+]

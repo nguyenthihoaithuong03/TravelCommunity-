@@ -1,4 +1,13 @@
+import CommunityIcon from "./layout/CommunityIcon";
+import "../styles/commentSection.css";
+import { subscribeRealtimeRefresh } from "../hooks/subscribeRealtimeRefresh";
+import socketClient from "../socketClient";
+import TranslatedText from "./TranslatedText";
+import { useLanguage as useSiteLanguage } from "../contexts/LanguageContext";
+import { useLanguage, type InterfaceMessage } from "../contexts/LanguageContext";
 import {
+  useCallback,
+  useRef,
   useEffect,
   useState,
   type ChangeEvent,
@@ -28,6 +37,10 @@ interface CommentData {
 interface CommentsResponse {
   success: boolean;
   comments: CommentData[];
+  nextCursor: string | null;
+  hasMore: boolean;
+  totalCount: number;
+  threadId?: string;
 }
 
 interface CreateCommentResponse {
@@ -50,6 +63,8 @@ interface LikeCommentResponse {
   likes: string[];
 }
 interface CommentSectionProps {
+  inputId?: string;
+  photoId?: string;
   postId: string;
   currentUserId: string;
   currentUserName: string;
@@ -65,15 +80,22 @@ interface ReplyTarget {
 
 function CommentSection({
   postId,
+  photoId,
+  inputId = `comment-${postId}`,
   currentUserId,
   currentUserName,
   currentUserAvatar,
   onCommentsCountChange,
 }: CommentSectionProps) {
+  const { ui } = useSiteLanguage();
+  const { t, language } = useLanguage();
+  const locale = language === "vi" ? "vi-VN" : "en-US";
   const [comments, setComments] =
     useState<CommentData[]>([]);
 
   const [content, setContent] = useState("");
+  const composer = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { const el=composer.current;if(el){el.style.height="auto";el.style.height=`${Math.min(el.scrollHeight,120)}px`;} }, [content]);
 
   const [selectedImage, setSelectedImage] =
     useState<File | null>(null);
@@ -93,7 +115,7 @@ function CommentSection({
   const [deletingCommentId, setDeletingCommentId] =
     useState<string | null>(null);
 
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<InterfaceMessage>(null);
 
   const [likingCommentId, setLikingCommentId] =
     useState<string | null>(null);
@@ -111,32 +133,111 @@ function CommentSection({
     useState(false);
 
   // Lấy bình luận từ Backend
-  useEffect(() => {
-    const getComments = async () => {
-      try {
-        const response =
-          await axiosClient.get<CommentsResponse>(
-            `/comments/posts/${postId}`
-          );
-
-        const loadedComments = response.data.comments;
-
-        setComments(loadedComments);
-        onCommentsCountChange(
-          loadedComments.length
-        );
-      } catch (error: any) {
-        setMessage(
-          error.response?.data?.message ||
-            "Không thể lấy bình luận"
-        );
-      } finally {
-        setIsLoading(false);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
+  const totalRef = useRef(0);
+  const requestRef = useRef<AbortController | null>(null);
+  const countCallback = useRef(onCommentsCountChange);
+  countCallback.current = onCommentsCountChange;
+  const loadComments = useCallback(async (cursor: string | null) => {
+    if (requestRef.current) return;
+    const controller = new AbortController(); requestRef.current = controller;
+    setLoadError(false);
+    if (cursor) setLoadingMore(true); else setIsLoading(true);
+    try {
+      const { data } = await axiosClient.get<CommentsResponse>(`/comments/posts/${postId}`, {
+        params: { ...(cursor ? { cursor } : {}), photoId }, signal: controller.signal,
+      });
+      if (controller.signal.aborted) return;
+      setComments(current => {
+        const seen = new Set(current.map(comment => comment._id));
+        return [...current, ...data.comments.filter(comment => {
+          if (!comment.author?._id || seen.has(comment._id)) return false;
+          seen.add(comment._id); return true;
+        })].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a._id.localeCompare(b._id));
+      });
+      totalRef.current = data.totalCount; setTotalCount(data.totalCount);
+      countCallback.current(data.totalCount);
+      setNextCursor(data.nextCursor); setHasMore(data.hasMore);
+    } catch { if (!controller.signal.aborted) setLoadError(true); }
+    finally {
+      if (requestRef.current === controller) {
+        requestRef.current = null; setIsLoading(false); setLoadingMore(false);
       }
-    };
+    }
+  }, [postId, photoId]);
+  useEffect(() => {
+    setComments([]); setNextCursor(null); setHasMore(false); setTotalCount(0); totalRef.current = 0;
+    void loadComments(null);
+    return () => { requestRef.current?.abort(); requestRef.current = null; };
+  }, [loadComments]);
 
-    getComments();
-  }, [postId]);
+  const commentsRef = useRef(comments);
+  commentsRef.current = comments;
+  const refreshCommentRef = useRef<(commentId: string) => void>(() => undefined);
+  useEffect(() => {
+    let active = true;
+    let running = false;
+    const pending = new Set<string>();
+    let revision = 0;
+    const controller = new AbortController();
+    const refresh = async () => {
+      if (running) return;
+      running = true;
+      try {
+        while (active && pending.size) {
+          // Let the current pagination request finish before merging a thread.
+          if (requestRef.current) {
+            await new Promise(resolve => window.setTimeout(resolve, 100));
+            continue;
+          }
+          const commentId = pending.values().next().value!;
+          pending.delete(commentId);
+          const requestRevision = revision;
+          try {
+            const { data } = await axiosClient.get<CommentsResponse>(`/comments/posts/${postId}`, {
+              params: { commentId, photoId }, signal: controller.signal,
+            });
+            if (!active || !data.threadId) continue;
+            if (requestRevision !== revision) { pending.add(commentId); continue; }
+            setComments(current => {
+              const freshIds = new Set(data.comments.map(comment => comment._id));
+              const kept = current.filter(comment => comment._id !== data.threadId && comment.parentComment !== data.threadId && !freshIds.has(comment._id));
+              return [...kept, ...data.comments.filter(comment => comment.author?._id)]
+                .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a._id.localeCompare(b._id));
+            });
+            totalRef.current = data.totalCount; setTotalCount(data.totalCount);
+            countCallback.current(data.totalCount);
+          } catch (error: unknown) {
+            if (!active) return;
+            const status = (error as { response?: { status?: number } }).response?.status;
+            if (status === 403) setComments([]);
+          }
+        }
+      } finally { running = false; }
+    };
+    const enqueue = (commentId: string) => { revision++; pending.add(commentId); void refresh(); };
+    refreshCommentRef.current = enqueue;
+    const onPostUpdated = (event: { postId: string; eventType: string; commentId?: string }) => {
+      if (event?.postId !== postId || typeof event.commentId !== "string") return;
+      if (event.eventType !== "comment-created" && !commentsRef.current.some(comment => comment._id === event.commentId)) return;
+      enqueue(event.commentId);
+    };
+    const stopReconnect = subscribeRealtimeRefresh([], async () => {
+      await loadComments(null);
+      commentsRef.current.forEach(comment => enqueue(comment._id));
+    });
+    socketClient.on("post-updated", onPostUpdated);
+    return () => {
+      stopReconnect();
+      active = false; controller.abort(); pending.clear();
+      refreshCommentRef.current = () => undefined;
+      socketClient.off("post-updated", onPostUpdated);
+    };
+  }, [postId, photoId]);
 
   // Giải phóng ảnh xem trước
   useEffect(() => {
@@ -176,16 +277,12 @@ function CommentSection({
     ];
 
     if (!allowedTypes.includes(image.type)) {
-      setMessage(
-        "Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP"
-      );
+      setMessage({ key: "imageTypeError" });
       return;
     }
 
     if (image.size > 5 * 1024 * 1024) {
-      setMessage(
-        "Ảnh không được vượt quá 5 MB"
-      );
+      setMessage({ key: "imageSizeError" });
       return;
     }
 
@@ -197,7 +294,7 @@ function CommentSection({
     setPreviewUrl(
       URL.createObjectURL(image)
     );
-    setMessage("");
+    setMessage(null);
   };
 
   const removeSelectedImage = () => {
@@ -213,16 +310,15 @@ function CommentSection({
     event: FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
-    setMessage("");
+    setMessage(null);
 
     if (!content.trim() && !selectedImage) {
-      setMessage(
-        "Bạn cần nhập nội dung hoặc chọn một ảnh"
-      );
+      setMessage({ key: "commentRequired" });
       return;
     }
 
     const formData = new FormData();
+    if (photoId) formData.append("photoId", photoId);
 
     formData.append(
       "content",
@@ -252,15 +348,13 @@ function CommentSection({
           formData
         );
 
+      refreshCommentRef.current(response.data.comment._id);
       setComments((currentComments) => {
+        if (currentComments.some(comment => comment._id === response.data.comment._id)) return currentComments;
         const updatedComments = [
           ...currentComments,
           response.data.comment,
         ];
-
-        onCommentsCountChange(
-          updatedComments.length
-        );
 
         return updatedComments;
       });
@@ -270,8 +364,7 @@ function CommentSection({
       removeSelectedImage();
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể gửi bình luận"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "sendCommentError" })
       );
     } finally {
       setIsSubmitting(false);
@@ -290,7 +383,7 @@ function CommentSection({
     window.setTimeout(() => {
       document
         .getElementById(
-          `comment-${postId}`
+          inputId
         )
         ?.focus();
     }, 50);
@@ -300,7 +393,7 @@ function CommentSection({
     comment: CommentData
   ) => {
     const isConfirmed = window.confirm(
-      "Bạn có chắc muốn xóa bình luận này không?"
+      t("confirmDeleteComment")
     );
 
     if (!isConfirmed) {
@@ -314,6 +407,7 @@ function CommentSection({
         `/comments/${comment._id}`
       );
 
+      refreshCommentRef.current(comment._id);
       setComments((currentComments) => {
         const updatedComments =
           currentComments.filter(
@@ -323,10 +417,6 @@ function CommentSection({
             currentComment.parentComment !==
               comment._id
           );
-
-        onCommentsCountChange(
-          updatedComments.length
-        );
 
         return updatedComments;
       });
@@ -339,8 +429,7 @@ function CommentSection({
       }
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể xóa bình luận"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "deleteCommentError" })
       );
     } finally {
       setDeletingCommentId(null);
@@ -371,8 +460,7 @@ function CommentSection({
       );
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể thích bình luận"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "likeCommentError" })
       );
     } finally {
       setLikingCommentId(null);
@@ -385,7 +473,7 @@ function CommentSection({
     setEditingCommentId(comment._id);
     setEditContent(comment.content);
     setOpenCommentMenuId(null);
-    setMessage("");
+    setMessage(null);
   };
 
   const handleCancelEditComment = () => {
@@ -402,15 +490,13 @@ function CommentSection({
     const trimmedContent = editContent.trim();
 
     if (!trimmedContent) {
-      setMessage(
-        "Nội dung bình luận không được để trống"
-      );
+      setMessage({ key: "emptyComment" });
       return;
     }
 
     try {
       setIsUpdatingComment(true);
-      setMessage("");
+      setMessage(null);
 
       const response =
         await axiosClient.patch<UpdateCommentResponse>(
@@ -430,8 +516,7 @@ function CommentSection({
       setEditContent("");
     } catch (error: any) {
       setMessage(
-        error.response?.data?.message ||
-          "Không thể sửa bình luận"
+        (error.response?.data?.message ? { text: error.response.data.message } : { key: "editCommentError" })
       );
     } finally {
       setIsUpdatingComment(false);
@@ -439,7 +524,7 @@ function CommentSection({
   };
 
   const rootComments = comments.filter(
-    (comment) => !comment.parentComment
+    (comment) => comment.author?._id && !comment.parentComment
   );
 
   const getReplies = (
@@ -447,7 +532,7 @@ function CommentSection({
   ) => {
     return comments.filter(
       (comment) =>
-        comment.parentComment ===
+        comment.author?._id && comment.parentComment ===
         rootCommentId
     );
   };
@@ -457,6 +542,7 @@ function CommentSection({
     rootCommentId: string,
     isReply: boolean
   ) => {
+    if (!comment.author?._id || typeof comment.author.fullName !== "string") return null;
     return (
       <div
         className={
@@ -469,7 +555,7 @@ function CommentSection({
         <Link
   className="comment-avatar comment-avatar-link"
   to={`/users/${comment.author._id}`}
-  title={`Xem trang cá nhân của ${comment.author.fullName}`}
+  title={t("profileOf", { name: comment.author.fullName })}
 >
   {comment.author.avatarUrl ? (
     <img
@@ -516,7 +602,7 @@ function CommentSection({
                       type="button"
                       onClick={handleCancelEditComment}
                     >
-                      Hủy
+                      {t("cancel")}
                     </button>
 
                     <button
@@ -528,14 +614,14 @@ function CommentSection({
                       }
                     >
                       {isUpdatingComment
-                        ? "Đang lưu..."
-                        : "Lưu"}
+                        ? t("saving")
+                        : t("save")}
                     </button>
                   </div>
                 </form>
               ) : (
                 comment.content && (
-                  <p>{comment.content}</p>
+                  <p>{<TranslatedText text={comment.content} preserve={[comment.author.fullName, currentUserName]} />}</p>
                 )
               )}
             </div>
@@ -546,7 +632,7 @@ function CommentSection({
                 <button
                   className="comment-more-button"
                   type="button"
-                  aria-label="Tùy chọn bình luận"
+                  aria-label={t("commentOptions")}
                   onClick={() =>
                     setOpenCommentMenuId(
                       openCommentMenuId === comment._id
@@ -567,7 +653,7 @@ function CommentSection({
                         handleStartEditComment(comment)
                       }
                     >
-                      ✏️ Sửa bình luận
+                      {t("editComment")}
                     </button>
 
                     <button
@@ -583,8 +669,8 @@ function CommentSection({
                     >
                       🗑️{" "}
                       {deletingCommentId === comment._id
-                        ? "Đang xóa..."
-                        : "Xóa bình luận"}
+                        ? t("deleting")
+                        : t("deleteComment")}
                     </button>
                   </div>
                 )}
@@ -596,7 +682,7 @@ function CommentSection({
             <img
               className="comment-attached-image"
               src={comment.imageUrl}
-              alt="Ảnh bình luận"
+              alt={t("commentImage")}
             />
           )}
 
@@ -604,13 +690,13 @@ function CommentSection({
             <span>
               {new Date(
                 comment.createdAt
-              ).toLocaleString("vi-VN", {
+              ).toLocaleString(locale, {
                 dateStyle: "short",
                 timeStyle: "short",
               })}
             </span>
 
-            <button
+            <button title={(comment.likes ?? []).includes(currentUserId) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")} aria-label={(comment.likes ?? []).includes(currentUserId) ? (language === "vi" ? "Bỏ yêu thích" : "Remove love") : (language === "vi" ? "Yêu thích" : "Love")} aria-pressed={(comment.likes ?? []).includes(currentUserId)}
               className={
                 (comment.likes ?? []).includes(
                   currentUserId
@@ -628,13 +714,14 @@ function CommentSection({
                 )
               }
             >
+              <CommunityIcon name="heart" active={(comment.likes ?? []).includes(currentUserId)}/>
               {likingCommentId === comment._id
                 ? "..."
                 : (comment.likes ?? []).includes(
                       currentUserId
                     )
-                  ? "Đã thích"
-                  : "Thích"}
+                  ? t("liked")
+                  : t("like")}
 
               {(comment.likes ?? []).length > 0 &&
                 ` (${(comment.likes ?? []).length})`}
@@ -649,7 +736,7 @@ function CommentSection({
                 )
               }
             >
-              Trả lời
+              {t("reply")}
             </button>
 
           </div>
@@ -662,22 +749,18 @@ function CommentSection({
     <section className="facebook-comments">
       <div className="comment-sort">
         <strong>
-          {comments.length} bình luận
+          {t("commentCount", { count: totalCount })}
         </strong>
 
-        <button type="button">
-          Phù hợp nhất ▾
-        </button>
+
       </div>
 
       {isLoading ? (
         <p className="comment-status">
-          Đang tải bình luận...
+          {t("loadingComments")}
         </p>
-      ) : rootComments.length === 0 ? (
-        <p className="comment-status">
-          Chưa có bình luận nào.
-        </p>
+      ) : rootComments.length === 0 && !loadError ? (
+        <div className="comment-empty" role="status"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5a9.5 9.5 0 0 1 19 0Z"/></svg><strong>{language === "vi" ? "Chưa có bình luận" : "No comments yet"}</strong><span>{language==='vi'?'Hãy là người đầu tiên chia sẻ cảm nghĩ.':'Be the first to share your thoughts.'}</span></div>
       ) : (
         <div className="comment-threads">
           {rootComments.map((rootComment) => {
@@ -714,10 +797,20 @@ function CommentSection({
         </div>
       )}
 
+      {(loadError || hasMore) && !isLoading && <div className={`comment-status${loadError ? " is-error" : ""}`} role="status">
+        {loadError && <p>{t("loadCommentsError")}</p>}
+        {(loadError || hasMore) && !isLoading && <button type="button" disabled={loadingMore}
+          onClick={() => void loadComments(nextCursor)}>
+          {loadingMore ? t("loadingComments") : loadError
+            ? (language === "vi" ? "Th\u1eed l\u1ea1i" : "Retry")
+            : (language === "vi" ? "Xem th\u00eam b\u00ecnh lu\u1eadn" : "Load more comments")}
+        </button>}
+      </div>}
+
       {replyingTo && (
         <div className="replying-notice">
           <span>
-            Đang trả lời{" "}
+            {t("replying")}{" "}
             <strong>
               {
                 replyingTo.comment.author
@@ -731,9 +824,7 @@ function CommentSection({
             onClick={() =>
               setReplyingTo(null)
             }
-          >
-            ×
-          </button>
+          >{ui("×")}          </button>
         </div>
       )}
 
@@ -741,15 +832,13 @@ function CommentSection({
         <div className="comment-image-preview">
           <img
             src={previewUrl}
-            alt="Ảnh bình luận đã chọn"
+            alt={t("selectedCommentImage")}
           />
 
           <button
             type="button"
             onClick={removeSelectedImage}
-          >
-            ×
-          </button>
+          >{ui("×")}          </button>
         </div>
       )}
 
@@ -769,31 +858,33 @@ function CommentSection({
         </div>
 
         <div className="comment-input-wrapper">
-          <input
-            id={`comment-${postId}`}
-            type="text"
+          <textarea
+            ref={composer}
+            rows={1}
+            aria-label={t("commentPlaceholder")}
+            id={inputId}
             value={content}
             onChange={(event) =>
               setContent(event.target.value)
             }
             placeholder={
               replyingTo
-                ? `Trả lời ${replyingTo.comment.author.fullName}...`
-                : "Viết bình luận..."
+                ? t("replyPlaceholder", { name: replyingTo.comment.author?.fullName || "" })
+                : t("commentPlaceholder")
             }
             maxLength={500}
           />
 
           <div className="comment-input-tools">
             <label
-              htmlFor={`gallery-${postId}`}
-              title="Chọn ảnh"
+              htmlFor={`gallery-${inputId}`}
+              title={t("chooseImage")}
             >
-              🖼️
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-6 4 4 3-3 5 5"/><circle cx="16" cy="8" r="1"/></svg>
             </label>
 
             <input
-              id={`gallery-${postId}`}
+              id={`gallery-${inputId}`}
               type="file"
               accept="image/jpeg,image/png,image/webp"
               hidden
@@ -801,14 +892,14 @@ function CommentSection({
             />
 
             <label
-              htmlFor={`camera-${postId}`}
-              title="Chụp ảnh"
+              htmlFor={`camera-${inputId}`}
+              title={t("takePhoto")}
             >
-              📷
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>
             </label>
 
             <input
-              id={`camera-${postId}`}
+              id={`camera-${inputId}`}
               type="file"
               accept="image/*"
               capture="environment"
@@ -818,14 +909,15 @@ function CommentSection({
 
             <button
               type="submit"
-              title="Gửi bình luận"
+              title={t("sendComment")}
+              aria-label={t("sendComment")}
               disabled={
                 isSubmitting ||
                 (!content.trim() &&
                   !selectedImage)
               }
             >
-              {isSubmitting ? "..." : "➤"}
+              {isSubmitting ? "..." : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m3 3 19 9-19 9 4-9-4-9Zm4 9h15"/></svg>}
             </button>
           </div>
         </div>
@@ -833,7 +925,7 @@ function CommentSection({
 
       {message && (
         <div className="comment-message">
-          {message}
+          {message && ("key" in message ? t(message.key) : <TranslatedText ui text={message.text} />)}
         </div>
       )}
     </section>

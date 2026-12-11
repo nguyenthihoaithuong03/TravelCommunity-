@@ -1,3 +1,4 @@
+import { getSocketIO } from "../config/socket.js";
 import type { Response } from "express";
 import mongoose from "mongoose";
 
@@ -21,21 +22,28 @@ export const getNotifications = async (
       });
     }
 
-    const notifications =
-      await Notification.find({
-        recipient: userId,
-      })
-        .populate(
-          "sender",
-          "fullName avatarUrl"
-        )
-        .sort({ createdAt: -1 })
-        .limit(50);
+    const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
+      return res.status(400).json({ success: false, message: "Invalid limit" });
+    }
+    let cursorFilter = {};
+    if (req.query.cursor !== undefined) {
+      if (typeof req.query.cursor !== "string") return res.status(400).json({ success: false, message: "Invalid cursor" });
+      const [date, id, extra] = req.query.cursor.split("|");
+      if (!date || !id || extra !== undefined || !/^[a-fA-F0-9]{24}$/.test(id) || !Number.isFinite(Date.parse(date))) {
+        return res.status(400).json({ success: false, message: "Invalid cursor" });
+      }
+      cursorFilter = { $or: [{ createdAt: { $lt: new Date(date) } }, { createdAt: new Date(date), _id: { $lt: new mongoose.Types.ObjectId(id) } }] };
+    }
+    const rows = await Notification.find({ recipient: userId, ...cursorFilter })
+      .populate("sender", "fullName avatarUrl")
+      .sort({ createdAt: -1, _id: -1 }).limit(limit + 1);
+    const hasMore = rows.length > limit;
+    const notifications = rows.slice(0, limit);
+    const last = notifications.at(-1);
+    return res.status(200).json({ success: true, notifications, hasMore,
+      nextCursor: hasMore && last ? `${last.createdAt.toISOString()}|${last._id}` : null });
 
-    return res.status(200).json({
-      success: true,
-      notifications,
-    });
   } catch (error) {
     console.error(
       "Lỗi lấy danh sách thông báo:",
@@ -152,6 +160,7 @@ export const markNotificationAsRead =
         });
       }
 
+      getSocketIO()?.to(`user:${userId}`).emit("notifications-read");
       return res.status(200).json({
         success: true,
         notification,
@@ -196,6 +205,7 @@ export const markAllNotificationsAsRead =
         }
       );
 
+      getSocketIO()?.to(`user:${userId}`).emit("notifications-read");
       return res.status(200).json({
         success: true,
         message:

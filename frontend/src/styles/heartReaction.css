@@ -1,0 +1,8 @@
+.tc-heart { flex-shrink:0; vertical-align:middle; }
+button:has(> .tc-heart),button:has(.tc-heart) { transition:background-color 180ms ease,color 180ms ease; }
+.home-page .main-feed .compact-action.liked:has(.tc-heart),.public-profile-page .compact-action.liked:has(.tc-heart),.post-detail-modal .compact-action.liked:has(.tc-heart),.tc-photo-post-actions button.liked:has(.tc-heart),.facebook-comments .comment-like-button.liked { color:#E65070; background:transparent; }
+.home-page .main-feed .compact-action:has(.tc-heart):hover,.public-profile-page .compact-action:has(.tc-heart):hover,.post-detail-modal .compact-action:has(.tc-heart):hover,.tc-photo-post-actions button:has(.tc-heart):hover,.facebook-comments .comment-like-button:hover { background:#fceff2; }
+.facebook-comments .comment-like-button { display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.tc-heart.is-loved { animation:tcHeartLove 200ms ease-out; }
+@keyframes tcHeartLove { 0%{transform:scale(.9)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+@media(prefers-reduced-motion:reduce){.tc-heart.is-loved{animation:none;}}

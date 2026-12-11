@@ -1,0 +1,28 @@
+/* Shared comment presentation: post and photo scopes use the same states. */
+.facebook-comments { font-family:var(--tc-font-discussion); font-size:14px; line-height:1.5; min-width:0; gap:10px; }
+.facebook-comments :is(button,input,textarea,select) { font-family:inherit; }
+.facebook-comments .comment-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:22px 8px; gap:0; background:transparent; color:#78837e; border:0; }
+.facebook-comments .comment-empty > svg { display:block; flex:none; width:28px; height:28px; max-width:28px; margin-bottom:8px; color:#89958f; }
+.facebook-comments .comment-empty > strong { display:block; font-size:15px; font-weight:600; color:#53645c; }
+.facebook-comments .comment-empty > span { display:block; margin-top:4px; font-size:13px; line-height:1.5; }
+.facebook-comments .comment-status:not(.is-error) { padding:8px 0; margin:0; background:transparent; color:#69766f; font-size:13px; }
+.facebook-comments .comment-status.is-error,.facebook-comments .comment-message { font-size:13px; }
+.facebook-comments .facebook-comment-form { gap:8px; align-items:flex-start; margin-top:10px; }
+.facebook-comments .facebook-comment-form .comment-avatar { width:32px; height:32px; flex:0 0 32px; }
+.facebook-comments .facebook-comment-form .comment-input-wrapper { min-width:0; display:flex; flex-wrap:wrap; align-items:center; padding:7px 10px; border-radius:18px; background:#f0f3f2; gap:4px; }
+.facebook-comments .facebook-comment-form textarea { box-sizing:border-box; flex:1 1 100%; width:100%; min-width:0; min-height:24px; max-height:120px; resize:none; overflow-y:auto; margin:0; padding:0; border:0; background:transparent; font-size:14px; line-height:1.5; }
+.facebook-comments .facebook-comment-form textarea::placeholder { font-size:14px; color:#78837e; }
+.facebook-comments .comment-input-wrapper:focus-within { outline:2px solid #168071; outline-offset:1px; }
+.facebook-comments .comment-input-tools { margin-left:auto; display:flex; align-items:center; gap:6px; }
+.facebook-comments .comment-input-tools :is(label,button) { display:grid; place-items:center; width:30px; height:30px; padding:4px; margin:0; border:0; border-radius:50%; background:transparent; color:#527367; cursor:pointer; }
+.facebook-comments .comment-input-tools svg { width:18px; height:18px; }
+.facebook-comments .comment-input-tools :is(label,button):hover { background:#e1ebe6; }
+.facebook-comments .comment-input-tools button:disabled { opacity:.45; cursor:default; }
+.facebook-comments .comment-sort { font-size:13px; }
+.facebook-comments .comment-sort strong { font-weight:600; }
+.facebook-comments .comment-replies { margin-left:24px; min-width:0; }
+@media(max-width:480px){.facebook-comments .comment-input-tools :is(label,button){width:36px;height:36px;}}
+
+.facebook-comments .comment-input-wrapper { background:#f4f5f1; border:1px solid transparent; }
+.facebook-comments .comment-input-wrapper:focus-within { border-color:#afccbf; }
+.facebook-comments .comment-bubble { background:#f3f5f0; border-radius:14px; }

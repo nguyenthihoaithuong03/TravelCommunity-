@@ -4,9 +4,8 @@ import mongoose, {
   type Types,
 } from "mongoose";
 
-export type PostType =
-  | "normal"
-  | "companion_trip";
+export type PostType = "normal" | "companion_trip";
+export type PostVisibility = "public" | "friends" | "private";
 
 export interface IPost extends Document {
   author: Types.ObjectId;
@@ -14,14 +13,14 @@ export interface IPost extends Document {
   imageUrls: string[];
   location: string;
   likes: Types.ObjectId[];
-
-  // Phân biệt bài thường và bài tìm bạn
   postType: PostType;
-
-  // Liên kết chuyến đi nếu là bài tìm bạn
   trip: Types.ObjectId | null;
 
+  // PHẦN QUYỀN RIÊNG TƯ BÀI VIẾT
+  visibility: PostVisibility;
+
   isActive: boolean;
+  manuallyDeleted: boolean;
   sharesCount: number;
   createdAt: Date;
   updatedAt: Date;
@@ -35,52 +34,29 @@ const postSchema = new Schema<IPost>(
       required: true,
       index: true,
     },
-
     content: {
       type: String,
-      required: [
-        true,
-        "Nội dung bài viết không được để trống",
-      ],
+      required: function (this: IPost) {
+        return this.postType === "companion_trip" || (!this.location?.trim() && !this.imageUrls?.length);
+      },
+      default: "",
       trim: true,
-      maxlength: [
-        2000,
-        "Nội dung không được vượt quá 2000 ký tự",
-      ],
+      maxlength: [2000, "Nội dung không được vượt quá 2000 ký tự"],
     },
-
-    imageUrls: {
-      type: [String],
-      default: [],
-    },
-
+    imageUrls: { type: [String], default: [] },
     location: {
       type: String,
       trim: true,
-      maxlength: [
-        200,
-        "Địa điểm không được vượt quá 200 ký tự",
-      ],
+      maxlength: [200, "Địa điểm không được vượt quá 200 ký tự"],
       default: "",
     },
-
-    likes: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: "User",
-      },
-    ],
-
+    likes: [{ type: Schema.Types.ObjectId, ref: "User" }],
     postType: {
       type: String,
-      enum: [
-        "normal",
-        "companion_trip",
-      ],
+      enum: ["normal", "companion_trip"],
       default: "normal",
       index: true,
     },
-
     trip: {
       type: Schema.Types.ObjectId,
       ref: "Trip",
@@ -88,81 +64,45 @@ const postSchema = new Schema<IPost>(
       index: true,
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    // PHẦN QUYỀN RIÊNG TƯ: bài cũ chưa có trường này
+    // vẫn được hiểu là công khai nhờ giá trị mặc định.
+    visibility: {
+      type: String,
+      enum: ["public", "friends", "private"],
+      default: "public",
       index: true,
     },
-
+    isActive: { type: Boolean, default: true, index: true },
+    manuallyDeleted: { type: Boolean, default: false },
     sharesCount: {
       type: Number,
       default: 0,
-      min: [
-        0,
-        "Số lượt chia sẻ không được nhỏ hơn 0",
-      ],
+      min: [0, "Số lượt chia sẻ không được nhỏ hơn 0"],
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-/*
- * Bài tìm bạn đồng hành bắt buộc
- * phải liên kết với một chuyến đi.
- */
+// PHẦN KIỂM TRA LIÊN KẾT CHUYẾN ĐI
 postSchema.pre("validate", function () {
-  if (
-    this.postType === "companion_trip" &&
-    !this.trip
-  ) {
-    this.invalidate(
-      "trip",
-      "Bài tìm bạn đồng hành phải liên kết với chuyến đi"
-    );
+  if (this.postType === "companion_trip" && !this.trip) {
+    this.invalidate("trip", "Bài tìm bạn đồng hành phải liên kết với chuyến đi");
   }
-
-  /*
-   * Bài viết bình thường không được liên kết
-   * với dữ liệu chuyến đi.
-   */
-  if (
-    this.postType === "normal" &&
-    this.trip
-  ) {
-    this.invalidate(
-      "trip",
-      "Bài viết bình thường không được liên kết với chuyến đi"
-    );
+  if (this.postType === "normal" && this.trip) {
+    this.invalidate("trip", "Bài viết bình thường không được liên kết với chuyến đi");
   }
 });
 
-/*
- * Mỗi chuyến đi chỉ có một bài tìm bạn
- * đồng hành trên bảng tin.
- *
- * Các bài thường có trip = null nên không
- * bị ảnh hưởng bởi chỉ mục này.
- */
 postSchema.index(
-  {
-    trip: 1,
-  },
+  { trip: 1 },
   {
     unique: true,
     partialFilterExpression: {
       postType: "companion_trip",
-      trip: {
-        $type: "objectId",
-      },
+      trip: { $type: "objectId" },
     },
   }
 );
 
-const Post = mongoose.model<IPost>(
-  "Post",
-  postSchema
-);
-
+const Post = mongoose.model<IPost>("Post", postSchema);
 export default Post;

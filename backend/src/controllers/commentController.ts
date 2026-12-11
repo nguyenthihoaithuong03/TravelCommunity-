@@ -1,3 +1,6 @@
+import { hasPostPhoto } from "../services/postPhotos.js";
+import { parseListCursor, listCursor } from "./listCursor.js";
+import { createPostAccessFilter, emitPostChange } from "./postController.js";
 import { Readable } from "node:stream";
 import type { Response } from "express";
 import mongoose from "mongoose";
@@ -81,6 +84,8 @@ export const getPostComments = async (
   res: Response
 ) => {
   try {
+    const userId = req.user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: "Authentication required" });
     const postId = getRouteParam(
       req.params.postId
     );
@@ -100,31 +105,54 @@ export const getPostComments = async (
 
     const post = await Post.findOne({
       _id: postObjectId,
-      isActive: true,
-    }).select("author");
+      ...(await createPostAccessFilter(userId)),
+    }).select("author imageUrls");
 
     if (!post) {
-      return res.status(404).json({
+      return res.status(403).json({
         success: false,
-        message: "Không tìm thấy bài viết",
+        message: "B\u1ea1n kh\u00f4ng c\u00f3 quy\u1ec1n truy c\u1eadp b\u00e0i vi\u1ebft n\u00e0y",
       });
     }
 
-    const comments = await Comment.find({
-      post: postObjectId,
-      isActive: true,
-    })
-      .populate(
-        "author",
-        "fullName email avatarUrl"
-      )
-      .sort({
-        createdAt: 1,
-      });
-
+    const photoId = typeof req.query.photoId === "string" ? req.query.photoId : null;
+    if (photoId && !hasPostPhoto(post, photoId)) return res.status(404).json({message:"Photo unavailable"});
+    let cursor;
+    try { cursor = parseListCursor(req.query.cursor); }
+    catch { return res.status(400).json({ success: false, message: "Invalid cursor" }); }
+    const activeAuthorIds = await User.distinct("_id", { isActive: true });
+    const base = { photoId, author: { $in: activeAuthorIds }, post: postObjectId, isActive: true };
+    let threadId: mongoose.Types.ObjectId | undefined;
+    if (req.query.commentId !== undefined) {
+      if (typeof req.query.commentId !== "string" || !mongoose.isValidObjectId(req.query.commentId)) {
+        return res.status(400).json({ success: false, message: "Invalid comment ID" });
+      }
+      const target = await Comment.findOne({ _id: req.query.commentId, post: postObjectId, photoId }).select("parentComment");
+      if (!target) return res.status(404).json({ success: false, message: "Comment unavailable" });
+      threadId = target.parentComment ?? new mongoose.Types.ObjectId(String(target._id));
+    }
+    const roots = await Comment.find({ ...base, parentComment: null,
+      ...(threadId ? { _id: threadId } : {}),
+      ...(!threadId && cursor ? { $or: [
+        { createdAt: { $gt: cursor.createdAt } },
+        { createdAt: cursor.createdAt, _id: { $gt: cursor._id } },
+      ] } : {}),
+    }).populate({ path: "author", select: "fullName email avatarUrl", match: { isActive: true } })
+      .sort({ createdAt: 1, _id: 1 }).limit(11);
+    const hasMore = roots.length > 10;
+    const page = roots.slice(0, 10);
+    const replies = await Comment.find({ ...base, parentComment: { $in: page.filter(item => item.author != null).map(item => item._id) } })
+      .populate({ path: "author", select: "fullName email avatarUrl", match: { isActive: true } })
+      .sort({ createdAt: 1, _id: 1 });
+    const totalCount = await Comment.countDocuments(base);
     return res.status(200).json({
       success: true,
-      comments,
+      comments: [...page, ...replies].filter(comment => comment.author != null)
+        .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || String(a._id).localeCompare(String(b._id))),
+      totalCount,
+      ...(threadId ? { threadId: String(threadId) } : {}),
+      hasMore,
+      nextCursor: hasMore && page.length ? listCursor(page[page.length - 1]!) : null,
     });
   } catch (error) {
     console.error(
@@ -216,16 +244,18 @@ export const createComment = async (
 
     const post = await Post.findOne({
       _id: postObjectId,
-      isActive: true,
-    }).select("author");
+      ...(await createPostAccessFilter(userId)),
+    }).select("author imageUrls");
 
     if (!post) {
-      return res.status(404).json({
+      return res.status(403).json({
         success: false,
-        message: "Không tìm thấy bài viết",
+        message: "B\u1ea1n kh\u00f4ng c\u00f3 quy\u1ec1n truy c\u1eadp b\u00e0i vi\u1ebft n\u00e0y",
       });
     }
 
+    const photoId = typeof req.body.photoId === "string" ? req.body.photoId : null;
+    if (photoId && !hasPostPhoto(post, photoId)) return res.status(404).json({message:"Photo unavailable"});
     let parentCommentObjectId:
       | mongoose.Types.ObjectId
       | null = null;
@@ -255,9 +285,10 @@ export const createComment = async (
 
       const parentComment = await Comment.findOne({
           _id: parentCommentObjectId,
+          photoId,
           post: postObjectId,
           isActive: true,
-        }).select("author");
+        }).select("author imageUrls");
 
       if (!parentComment) {
         return res.status(404).json({
@@ -277,6 +308,7 @@ export const createComment = async (
       : "";
 
     const comment = new Comment({
+      photoId,
       post: postObjectId,
       author: userObjectId,
       parentComment:
@@ -349,6 +381,8 @@ export const createComment = async (
 
     }
 
+    await emitPostChange(String(comment.post), "comment-created", String(comment._id));
+
     return res.status(201).json({
       success: true,
       message: parentCommentObjectId
@@ -414,6 +448,10 @@ export const deleteComment = async (
     const commentObjectId =
       new mongoose.Types.ObjectId(commentId);
 
+    const existingComment = await Comment.findById(commentId);
+    if (!existingComment) return res.status(404).json({message:"Comment unavailable"});
+    const visiblePost = await Post.findOne({_id:existingComment.post,...await createPostAccessFilter(userId!)});
+    if (!visiblePost || (existingComment.photoId && !hasPostPhoto(visiblePost,existingComment.photoId))) return res.status(403).json({message:"Photo or post unavailable"});
     const comment =
       await Comment.findOneAndUpdate(
         {
@@ -471,6 +509,8 @@ export const deleteComment = async (
         comment: commentObjectId,
       });
     }
+
+    await emitPostChange(String(comment.post), "comment-deleted", String(comment._id));
 
     return res.status(200).json({
       success: true,
@@ -534,6 +574,17 @@ export const toggleLikeComment = async (
       });
     }
 
+    const canViewPost = await Post.findOne({
+      _id: comment.post,
+      ...(await createPostAccessFilter(userId)),
+    });
+    if (!canViewPost || (comment.photoId && !hasPostPhoto(canViewPost,comment.photoId))) {
+      return res.status(403).json({
+        success: false,
+        message: "B\u1ea1n kh\u00f4ng c\u00f3 quy\u1ec1n truy c\u1eadp b\u00e0i vi\u1ebft n\u00e0y",
+      });
+    }
+
     // Hỗ trợ cả các bình luận cũ chưa có likes
     if (!Array.isArray(comment.likes)) {
       comment.likes = [];
@@ -544,27 +595,35 @@ export const toggleLikeComment = async (
         likedUserId.toString() === userId
     );
 
-    if (hasLiked) {
-      comment.likes = comment.likes.filter(
-        (likedUserId) =>
-          likedUserId.toString() !== userId
-      );
-    } else {
-      comment.likes.push(
-        new mongoose.Types.ObjectId(userId)
-      );
+    const objectUserId = new mongoose.Types.ObjectId(userId);
+    const updatedComment = await Comment.findOneAndUpdate(
+      {
+        _id: comment._id,
+        isActive: true,
+        likes: hasLiked ? objectUserId : { $ne: objectUserId },
+      },
+      hasLiked
+        ? { $pull: { likes: objectUserId } }
+        : { $addToSet: { likes: objectUserId } },
+      { new: true }
+    );
+    const result = updatedComment ?? await Comment.findOne({ _id: comment._id, isActive: true });
+    if (!result) {
+      return res.status(404).json({ success: false, message: "Kh\u00f4ng t\u00ecm th\u1ea5y b\u00ecnh lu\u1eadn" });
     }
+    const likes = result.likes ?? [];
+    const isLiked = likes.some(id => id.toString() === userId);
 
-    await comment.save();
+    if (updatedComment) await emitPostChange(String(comment.post), "comment-liked", String(comment._id));
 
     return res.status(200).json({
       success: true,
-      message: hasLiked
+      message: !isLiked
         ? "Đã bỏ thích bình luận"
         : "Đã thích bình luận",
-      isLiked: !hasLiked,
-      likesCount: comment.likes.length,
-      likes: comment.likes,
+      isLiked,
+      likesCount: likes.length,
+      likes,
     });
   } catch (error) {
     console.error(
@@ -634,6 +693,10 @@ export const updateComment = async (
       });
     }
 
+    const existingComment = await Comment.findById(commentId);
+    if (!existingComment) return res.status(404).json({message:"Comment unavailable"});
+    const visiblePost = await Post.findOne({_id:existingComment.post,...await createPostAccessFilter(userId!)});
+    if (!visiblePost || (existingComment.photoId && !hasPostPhoto(visiblePost,existingComment.photoId))) return res.status(403).json({message:"Photo or post unavailable"});
     const comment =
       await Comment.findOneAndUpdate(
         {
@@ -660,6 +723,8 @@ export const updateComment = async (
           "Không tìm thấy bình luận hoặc bạn không có quyền sửa",
       });
     }
+
+    await emitPostChange(String(comment.post), "comment-edited", String(comment._id));
 
     return res.status(200).json({
       success: true,
