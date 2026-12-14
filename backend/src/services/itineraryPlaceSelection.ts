@@ -545,33 +545,87 @@ export function sameOriginPlace(a:RoutePlace,b:RoutePlace){
  const aa=address(a.address??''),bb=address(b.address??'');
  return !aa||!bb||aa===bb||aa.endsWith(' '+bb)||bb.endsWith(' '+aa);
 }
+export type OriginCategorySearch = { tags: string[]; words: string[] };
+const originCategories: Array<{pattern:RegExp;tags:string[];words:string[]}> = [
+ // Vietnamese shorthand "ga Thanh Hoa" means railway station in Thanh Hoa.
+ {pattern:/^(?:ga(?: tau| xe lua)?|nha ga|railway station|train station)\s+/,tags:['railway:station','railway:halt'],words:['ga','tau','xe','lua','nha','o','tai','gan','railway','train','station','halt']},
+ {pattern:/\b(?:ben xe|xe buyt|tram xe buyt|bus station|bus stop)\b/,tags:['amenity:bus_station','highway:bus_stop','public_transport:station','public_transport:platform'],words:['ben','xe','buyt','tram','o','tai','gan','bus','station','stop']},
+ {pattern:/\b(?:khach san|hotel|homestay|nha nghi)\b/,tags:['tourism:hotel','tourism:guest_house','tourism:hostel','tourism:motel'],words:['khach','san','hotel','homestay','nha','nghi','o','tai','gan','hostel','motel']},
+ {pattern:/\b(?:quan ca phe|ca phe|cafe|coffee shop)\b/,tags:['amenity:cafe'],words:['quan','ca','phe','o','tai','gan','cafe','coffee','shop']},
+ {pattern:/\b(?:nha hang|quan an|restaurant)\b/,tags:['amenity:restaurant','amenity:fast_food'],words:['nha','hang','quan','an','o','tai','gan','restaurant','fast','food']},
+];
+export function originCategorySearch(query:string):OriginCategorySearch|null {
+ const q=normalizeOriginQuery(query);
+ const found=originCategories.find(item=>item.pattern.test(q));
+ if(!found)return null;
+ return {tags:found.tags,words:q.split(/\s+/).filter(Boolean).filter(word=>!found.words.includes(word))};
+}
+function featureText(p:Record<string,unknown>) {
+ return normalizeOriginQuery([p.name,p.street,p.district,p.city,p.county,p.state,p.country].filter(v=>typeof v==='string').join(' '));
+}
+function featureAreaText(p:Record<string,unknown>) {
+ return normalizeOriginQuery([p.street,p.district,p.city,p.county,p.state,p.country].filter(v=>typeof v==='string').join(' '));
+}
+export function originFeatureMatchesQuery(p:Record<string,unknown>,query:string,category=originCategorySearch(query)):boolean {
+ if(String(p.countrycode??'').toLowerCase()!=='vn')return false;
+ const key=String(p.osm_key??''),value=String(p.osm_value??'');
+ const allowed=category
+  ? category.tags.includes(`${key}:${value}`)
+  : Object.entries(originTags).some(([k,values])=>k===key&&values.includes(value));
+ if(!allowed)return false;
+ const required=category?.words??normalizeOriginQuery(query).split(/\s+/).filter(Boolean);
+ if(category?.words.length) {
+  // Require the complete requested area phrase in ONE administrative field.
+  // Do not let "thanh" from "Thành phố Đồng Nai" plus "hoa" from
+  // "Trung Hòa" accidentally satisfy the requested area "Thanh Hóa".
+  const areaPhrase=required.join(' ');
+  const administrativeFields=[p.state,p.county,p.city,p.district,p.suburb]
+    .filter((value):value is string=>typeof value==='string'&&value.trim().length>0)
+    .map(value=>normalizeOriginQuery(value));
+  return administrativeFields.some(value=>value===areaPhrase||value.includes(areaPhrase));
+ }
+ const searchable=featureText(p);
+ const words=searchable.split(/[^a-z0-9]+/).filter(Boolean);
+ return required.every(token=>words.some(word=>word===token));
+}
 export async function autocompleteOrigin(query:string) {
- const result=await searchPhoton(query);const items:RoutePlace[]=[];const scores=new Map<string,number>();
- const q=canonicalOriginQuery(query),tokens=q.split(" ").filter(Boolean);
- for(const feature of result.data){
+ const normalized=normalizeOriginQuery(query);
+ if(normalized.length<3)return {items:[],hasMore:false,nextPage:null,defaultPlace:null};
+ const category=originCategorySearch(query);
+ const areaQuery=category?.words.join(' ').trim()??'';
+ // One Photon request per keystroke. Repeated osm_tag parameters ask Photon for the
+ // relevant OSM feature classes without firing several serialized requests.
+ const searchText=category?(areaQuery.length>=2?areaQuery:query):query;
+ const response=await searchPhoton(searchText,category?.tags,50);
+ const candidates=new Map<string,{place:RoutePlace;score:number}>();
+ for(const feature of response.data){
   if(!record(feature)||!record(feature.properties)||!record(feature.geometry))continue;
   const p=feature.properties,c=feature.geometry.coordinates;
-  if(String(p.countrycode).toLowerCase()!=='vn'||!Array.isArray(c))continue;
+  if(!Array.isArray(c)||c.length<2)continue;
+  if(!originFeatureMatchesQuery(p,query,category))continue;
   const longitude=Number(c[0]),latitude=Number(c[1]);
   const type=({N:'node',W:'way',R:'relation'} as Record<string,string>)[String(p.osm_type)];
-  if(!type||!/^\d+$/.test(String(p.osm_id))||!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)continue;
+  if(!type||!/^[1-9]\d*$/.test(String(p.osm_id))||!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)continue;
+  // Do not turn unnamed streets into places: require a real OSM name.
+  const name=typeof p.name==='string'?p.name.trim():'';
+  if(!name||name.length>200)continue;
   const address=[p.housenumber,p.street,p.district,p.city,p.county,p.state,p.country].filter((v):v is string=>typeof v==='string'&&!!v.trim()).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
-  const name=String(p.name||p.street||p.city||'').trim();if(!name)continue;
-  const n=normalizeOriginQuery(name),a=normalizeOriginQuery(address),all=n+' '+a;
-  const coverage=tokens.filter(t=>all.split(/[^a-z0-9]+/).some(w=>w.startsWith(t))).length/Math.max(1,tokens.length);
-  if(coverage<.8)continue;
-  if(tokens.filter(t=>/^\d+(?:[/-]\d+)*$/.test(t)).some(t=>!all.split(/[^a-z0-9/-]+/).includes(t)))continue;
-  if(q.includes('dai hoc')&&!n.includes('dai hoc')&&p.osm_value!=='university')continue;
-  const score=(n===q?100:n.startsWith(q)?80:n.includes(q)?65:0)+coverage*30+tokens.filter(t=>n.includes(t)).length*4+Math.min(address.length/100,3);
-  const place={id:`osm-${type}-${p.osm_id}`,name:name.slice(0,200),address:address.slice(0,500),latitude,longitude,source:'OpenStreetMap / Photon',checkedAt:result.checkedAt};
-  scores.set(place.id,score);items.push(place);
-
+  const id=`osm-${type}-${p.osm_id}`;
+  const place={id,name,address:address.slice(0,500),latitude,longitude,source:'OpenStreetMap / Photon',checkedAt:response.checkedAt} as RoutePlace;
+  const normalizedName=normalizeOriginQuery(name),normalizedAddress=normalizeOriginQuery(address);
+  const areaTokens=category?.words??normalizeOriginQuery(query).split(/\s+/).filter(Boolean);
+  const exactName=normalizedName===normalizeOriginQuery(query);
+  const areaCoverage=areaTokens.filter(token=>(normalizedName+' '+normalizedAddress).split(/[^a-z0-9]+/).some(word=>word===token||word.startsWith(token))).length;
+  const score=(exactName?100:0)+areaCoverage*20+(address?5:0)+(category?30:0);
+  const previous=candidates.get(id);
+  if(!previous||score>previous.score)candidates.set(id,{place,score});
  }
+ const ranked=[...candidates.values()].sort((a,b)=>b.score-a.score||a.place.name.localeCompare(b.place.name,'vi'));
  const unique:RoutePlace[]=[];
- for(const place of items.sort((a,b)=>(scores.get(b.id)??0)-(scores.get(a.id)??0)||(b.address?.length??0)-(a.address?.length??0))){
-  if(!unique.some(v=>sameOriginPlace(v,place)))unique.push(place);
+ for(const item of ranked){
+  if(!unique.some(existing=>sameOriginPlace(existing,item.place)))unique.push(item.place);
  }
- const selected=unique.slice(0,8);
- for(const place of selected)await writePlaceCache('itinerary-origin:v1:'+place.id,{data:[place],checkedAt:result.checkedAt,expires:Date.now()+86400000});
+ const selected=unique.slice(0,12);
+ await Promise.all(selected.map(place=>writePlaceCache('itinerary-origin:v1:'+place.id,{data:[place],checkedAt:response.checkedAt,expires:Date.now()+86400000})));
  return {items:selected,hasMore:false,nextPage:null,defaultPlace:null};
 }

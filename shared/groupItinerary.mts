@@ -13,6 +13,7 @@ export interface RoutePlace { address?:string; source?:string; checkedAt?:string
 export interface CoachLeg {
  operator:string; pickupName:string; pickupAddress:string; dropoffName:string; dropoffAddress:string;
  departureAt:string; arrivalAt:string; fareVnd:number|null; sourceUrl:string;
+ checkedAt?:string; scheduleStatus?:"published_schedule"|"date_confirmed";
 }
 export interface CoachSelection { outbound:CoachLeg; inbound:CoachLeg }
 export function readCoachSelection(value:unknown):CoachSelection|undefined {
@@ -24,7 +25,9 @@ export function readCoachSelection(value:unknown):CoachSelection|undefined {
   const sourceUrl=str(v.sourceUrl??'',300);
   if(sourceUrl){let url:URL;try{url=new URL(sourceUrl);}catch{throw new PlanError('URL nguồn xe không hợp lệ');}
    if(url.protocol!=='https:' || url.username || url.password)throw new PlanError('Nguồn xe phải là URL HTTPS công khai');}
-  return {operator:str(v.operator,150,1),pickupName:str(v.pickupName,150,1),pickupAddress:str(v.pickupAddress,300,1),dropoffName:str(v.dropoffName,150,1),dropoffAddress:str(v.dropoffAddress,300,1),departureAt,arrivalAt,fareVnd:price(v.fareVnd),sourceUrl};
+  const checkedAt = typeof v.checkedAt === 'string' && Number.isFinite(Date.parse(v.checkedAt)) ? str(v.checkedAt,40) : undefined;
+  const scheduleStatus = v.scheduleStatus === 'date_confirmed' ? 'date_confirmed' : v.scheduleStatus === 'published_schedule' ? 'published_schedule' : undefined;
+  return {operator:str(v.operator,150,1),pickupName:str(v.pickupName,150,1),pickupAddress:str(v.pickupAddress,300,1),dropoffName:str(v.dropoffName,150,1),dropoffAddress:str(v.dropoffAddress,300,1),departureAt,arrivalAt,fareVnd:price(v.fareVnd),sourceUrl,...(checkedAt?{checkedAt}:{}),...(scheduleStatus?{scheduleStatus}:{})};
  };
  return {outbound:leg(selection.outbound),inbound:leg(selection.inbound)};
 }

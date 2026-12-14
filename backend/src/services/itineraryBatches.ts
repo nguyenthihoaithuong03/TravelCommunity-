@@ -5,9 +5,9 @@ import { GeminiActivityDateError, requestGroupPlan, validateFeasibility, validat
 import { requireConcretePlaces } from "./itineraryGrounding.js";
 export function inputFromTrip(value: unknown, bounds: { start: string; end: string }) {
   if (!record(value)) throw new PlanError("Thiếu dữ liệu tạo lịch trình");
-  const time = (v: unknown, fallback: string) => typeof v === "string" && /^\d{2}:\d{2}$/.test(v) ? v : fallback;
-  // Only time-of-day is caller supplied. Dates always come from the database trip.
-  return parseGroupInput({ ...value, start: `${bounds.start}T${time(value.departureTime, '07:00')}`, end: `${bounds.end}T${time(value.returnTime, '20:00')}` }, bounds.start, bounds.end);
+  // The user supplies dates only. The planner chooses feasible departure/return
+  // times inside the full Vietnam-local calendar days; legacy time fields are ignored.
+  return parseGroupInput({ ...value, start: `${bounds.start}T00:00`, end: `${bounds.end}T23:59`, coach: undefined }, bounds.start, bounds.end);
 }
 export function assertTripDates(plan: GroupPlan, bounds: { start: string; end: string }) {
   if (plan.input.start.slice(0,10) !== bounds.start || plan.input.end.slice(0,10) !== bounds.end) throw new PlanError("Ngày chuyến đi đã thay đổi. Tạo lại lịch trình theo ngày Trip hiện tại; không sửa ngày trong form AI.");
@@ -18,8 +18,33 @@ export function batchWindows(input: GroupInput) {
   while (start < input.end) {
     const boundary = new Date(Date.parse(start.slice(0,10)) + 3 * 86400000).toISOString().slice(0,10) + 'T12:00';
     let end = boundary < input.end ? boundary : input.end;
-    for(const leg of input.coach ? [input.coach.outbound,input.coach.inbound] : []) {
-      if(leg.departureAt<end && leg.arrivalAt>end)end=leg.arrivalAt;
+    if (input.coach) {
+      // Keep the outbound leg wholly inside the first segment. If it crosses
+      // this boundary, extend the segment through its arrival.
+      const outbound = input.coach.outbound;
+      if (outbound.departureAt < end && outbound.arrivalAt > end) {
+        end = outbound.arrivalAt;
+      }
+
+      // Keep the complete return day (breakfast, sightseeing, checkout,
+      // packing and transfer to the station) inside the FINAL segment.
+      // Split at noon on the PREVIOUS day, not midnight on the return date.
+      // If we split at return-date 00:00, Gemini's date-only schema still
+      // advertises that date as allowed; it may put checkout at 10:00 in the
+      // preceding batch, which then fails the exact timestamp window check.
+      // The noon split also preserves a continuous boundary between batches.
+      const inbound = input.coach.inbound;
+      if (end < input.end && inbound.departureAt > start && inbound.departureAt < end) {
+        const returnDate = new Date(`${inbound.departureAt.slice(0, 10)}T00:00:00Z`);
+        returnDate.setUTCDate(returnDate.getUTCDate() - 1);
+        const finalSegmentStart = `${returnDate.toISOString().slice(0, 10)}T12:00`;
+        if (finalSegmentStart > start) end = finalSegmentStart;
+      }
+
+      // Never split an overnight leg across two generated segments.
+      if (inbound.departureAt < end && inbound.arrivalAt > end) {
+        end = inbound.arrivalAt;
+      }
     }
     windows.push({ start, end }); start = end;
   }
@@ -29,19 +54,22 @@ export function retainBoundaryTransports(
   plan: GroupPlan,
   rules: { outbound: boolean; inbound: boolean }
 ): GroupPlan {
-  const ordered = [...plan.activities].sort(
-    (a, b) => a.start.localeCompare(b.start)
-  );
+  // Select boundary legs from transport activities only. Meals, rest and
+  // hygiene may occur before departure or after arrival and must not cause
+  // the real outbound/return coach activity to be removed.
+  const transports = plan.activities
+    .filter(activity => activity.kind === 'transport')
+    .sort((a, b) => a.start.localeCompare(b.start));
 
   const keep = new Set<string>();
 
-  if (rules.outbound && ordered[0]?.kind === 'transport') {
-    keep.add(ordered[0].id);
+  if (rules.outbound && transports[0]) {
+    keep.add(transports[0].id);
   }
 
-  const last = ordered.at(-1);
-  if (rules.inbound && last?.kind === 'transport') {
-    keep.add(last.id);
+  const lastTransport = transports.at(-1);
+  if (rules.inbound && lastTransport) {
+    keep.add(lastTransport.id);
   }
 
   const removed = new Set(

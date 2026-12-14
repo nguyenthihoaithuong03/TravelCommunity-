@@ -1,9 +1,7 @@
-import CoachSchedulePicker from './ai/CoachSchedulePicker';
 import TravelPlanMap from './ai/TravelPlanMap';
-import TravelPlacePicker from './ai/TravelPlacePicker';
 import CommunityIcon from "./layout/CommunityIcon";
 import PlaceCombobox from './ai/PlaceCombobox';
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import axiosClient from "../api/axiosClient";
 import { calculatePlan, planDiff, validatePlan,  tripParticipants, type RoutePlace, type GroupInput, type GroupPlan } from "../../../shared/groupItinerary.mts";
@@ -21,18 +19,12 @@ export default function AiItinerary({ trip, onSaved, canEdit = true, hasActiviti
   }, []);
   const chatSection = useRef<HTMLElement>(null);
   const base = standalone ? "/trips/ai-draft" : `/trips/${trip._id}/ai-itinerary`;
-  const [form, setForm] = useState<GroupInput>({ origin: "", destination: trip.destination, start: `${standalone?"":date(trip.startDate)}T07:00`, end: `${standalone?"":date(trip.endDate)}T20:00`, groupSize: trip.members.length + 1, adults: trip.members.length + 1, children: 0, budget: trip.budget || null, transport: "", style: "Tiết kiệm", interests: "", lodging: "", notes: "" });
+  const [form, setForm] = useState<GroupInput>({ origin: "", destination: trip.destination, start: `${standalone?"":date(trip.startDate)}T00:00`, end: `${standalone?"":date(trip.endDate)}T23:59`, groupSize: trip.members.length + 1, adults: trip.members.length + 1, children: 0, budget: trip.budget || null, transport: "AI đề xuất", style: "Tiết kiệm", interests: "", lodging: "", notes: "" });
 
   const [budgetPerPerson,setBudgetPerPerson] = useState(0);
   const destinationPlace=standalone?form.destinationPlace:trip.destinationPlace;
-  const [provisionalCoach, setProvisionalCoach] = useState(false);
   const [otherTransport, setOtherTransport] = useState(false);
   const [showForm, setShowForm] = useState(mapMode);
-  const [chosenPlaces,setChosenPlaces] = useState<RoutePlace[]>([]);
-  const [focusedPlace,setFocusedPlace] = useState<RoutePlace | undefined>(undefined);
-  const plannerMapRef = useRef<HTMLDivElement>(null);
-  useEffect(()=>setFocusedPlace(undefined),[destinationPlace?.id]);
-  const mapPoints = useMemo(() => [form.originPlace,destinationPlace,...chosenPlaces].filter((p):p is RoutePlace=>!!p),[form.originPlace,destinationPlace,chosenPlaces]);
   const [loaded, setLoaded] = useState<Saved | null>(null);
   const [current, setCurrent] = useState<GroupPlan | null>(null);
   const [pending, setPending] = useState<GroupPlan | null>(null);
@@ -52,7 +44,7 @@ export default function AiItinerary({ trip, onSaved, canEdit = true, hasActiviti
   const [loadingSaved,setLoadingSaved]=useState(true);
   const tripStart = standalone?form.start.slice(0,10).split("T")[0]!:date(trip.startDate), tripEnd = standalone?form.end.slice(0,10).split("T")[0]!:date(trip.endDate);
   const participants=standalone?{groupSize:form.groupSize,adults:form.groupSize,children:0,budget:budgetPerPerson>0?budgetPerPerson*form.groupSize:null}:tripParticipants(trip);
-  const effectiveInput = { ...form, ...participants, origin: form.originPlace?.name ?? form.origin, destination:destinationPlace?.name ?? trip.destination, destinationPlace:destinationPlace, start: `${tripStart}T${form.start.split("T")[1]??"07:00"}`, end: `${tripEnd}T${form.end.split("T")[1]??"20:00"}` };
+  const effectiveInput = { ...form, ...participants, origin: form.originPlace?.name ?? form.origin, destination:destinationPlace?.name ?? trip.destination, destinationPlace:destinationPlace, start: `${tripStart}T00:00`, end: `${tripEnd}T23:59` };
   useEffect(() => {
     if(standalone){setLoaded({plan:null,revision:0,manualCount:0,chat:[],history:[]});setLoadingSaved(false);return;}
     const controller = new AbortController();
@@ -89,7 +81,7 @@ export default function AiItinerary({ trip, onSaved, canEdit = true, hasActiviti
         if (kind === "revise" && !prompt.trim()) return;
         const basis = pending ?? current;
         type Result = { pending?: false; plan: GroupPlan; revisionId: string } | { pending: true; completedBatches: number; totalBatches: number };
-        const payload = kind === "generate" ? { input: { ...effectiveInput, departureTime: effectiveInput.start.slice(11), returnTime: effectiveInput.end.slice(11) } } : { plan: basis, message: prompt, scope, lockedIds: locked };
+        const payload = kind === "generate" ? { input: effectiveInput } : { plan: basis, message: prompt, scope, lockedIds: locked };
         let data: Result;
         do {
           data = (await axiosClient.post<Result>(`${base}/${kind}`, payload)).data;
@@ -161,35 +153,54 @@ export default function AiItinerary({ trip, onSaved, canEdit = true, hasActiviti
     {!loaded && !loadingSaved && <><p role="status">Chưa tải được dữ liệu lịch trình.</p><button type="button" onClick={() => { setMessage(""); setReload(v => v + 1); }}>Tải lại</button></>}
     
     {canEdit && showForm && (!visible || expanded || mapMode) && <>
-    <div className="ai-travel-workspace"><form className="ai-create-form" onSubmit={e => { e.preventDefault(); void action("generate"); }}>
+    <div className={`ai-travel-workspace ai-trip-form-workspace ai-trip-form-workspace--single${standalone ? "" : " ai-trip-form-overlay"}`}>
+      <div className="ai-trip-form-modal-card">
+      {!standalone && <header className="ai-trip-form-modal-top"><span>TravelCommunity <b>· AI Trip Planner</b></span><button type="button" aria-label="Đóng form" onClick={() => setShowForm(false)}>×</button></header>}
+      {!standalone && <header className="ai-trip-form-modal-hero"><span className="ai-trip-form-eyebrow">AI TRIP PLANNER</span><h1>Tạo lịch trình du lịch bằng AI</h1><p>Nhập thông tin chuyến đi, AI sẽ thiết kế hành trình phù hợp nhất cho bạn.</p></header>}
+      <form className="ai-create-form ai-trip-form" onSubmit={e => { e.preventDefault(); void action("generate"); }}>
       <fieldset disabled={!!busy || !!manual || loadingSaved || !loaded}>
-        <div className="ai-field ai-field-origin"><span className="ai-field-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg></span><PlaceCombobox compact base={base} kind="origin" label="Nơi đi" placeholder="Tìm địa điểm khởi hành..." value={form.originPlace} onChange={selected=>setForm(previous=>({...previous,origin:selected?.name ?? '',originPlace:selected,coach:undefined}))}/></div>
-        {standalone?<div className="ai-field ai-field-destination"><span className="ai-field-symbol"><CommunityIcon name="pin"/></span><PlaceCombobox compact base="/trips" kind="destination" label="Nơi đến" placeholder="Chọn điểm đến..." value={destinationPlace} onChange={place=>{setForm(p=>({...p,destination:place?.name??'',destinationPlace:place,selectedPlaceIds:[],coach:undefined}));setChosenPlaces([]);}}/></div>:<label className="ai-field ai-field-destination"><span className="ai-field-symbol"><CommunityIcon name="pin"/></span><span>Nơi đến<input readOnly value={destinationPlace?.name || trip.destination}/></span></label>}
-        <div className="ai-create-times"><label className="ai-field ai-field-date"><span className="ai-field-symbol"><CommunityIcon name="calendar"/></span><span>Ngày đi<input type="date" required readOnly={!standalone} value={tripStart} onChange={e=>setForm(p=>({...p,start:`${e.target.value}T${p.start.split("T")[1]||"07:00"}`,coach:undefined}))}/></span></label><label className="ai-field ai-field-date"><span className="ai-field-symbol"><CommunityIcon name="calendar"/></span><span>Ngày về<input type="date" required readOnly={!standalone} min={tripStart} value={tripEnd} onChange={e=>setForm(p=>({...p,end:`${e.target.value}T${p.end.split("T")[1]||"20:00"}`,coach:undefined}))}/></span></label></div>
-        <label className="ai-field"><span className="ai-field-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/></svg></span><span>Số người{standalone?<span className="ai-people-stepper"><button type="button" aria-label="Giảm số người" disabled={form.groupSize<=1} onClick={()=>setForm(p=>({...p,groupSize:Math.max(1,p.groupSize-1),adults:Math.max(1,p.groupSize-1),coach:undefined}))}>−</button><input aria-label="Số người" type="number" min="1" max="100" required value={form.groupSize} onChange={e=>{const n=Math.max(1,Math.min(100,Number(e.target.value)||1));setForm(p=>({...p,groupSize:n,adults:n,children:0,coach:undefined}));}}/><button type="button" aria-label="Tăng số người" disabled={form.groupSize>=100} onClick={()=>setForm(p=>({...p,groupSize:Math.min(100,p.groupSize+1),adults:Math.min(100,p.groupSize+1),coach:undefined}))}>+</button></span>:<input readOnly value={participants.groupSize}/>}</span></label><label className="ai-field"><span className="ai-field-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m0 5h-6v4h6"/></svg></span><span>Chi phí/người{standalone?<input type="text" inputMode="numeric" value={budgetPerPerson?budgetPerPerson.toLocaleString("vi-VN"):""} placeholder="VND / người" onChange={e=>setBudgetPerPerson(Math.min(1000000000000,Number(e.target.value.replace(/[^0-9]/g,""))))}/>:<input readOnly value={money(participants.budget)}/>}</span></label>
-        {!standalone && !destinationPlace && <p role="alert">Hãy sửa chuyến đi và chọn điểm đến trước khi tạo lịch trình.</p>}
-        <label className="ai-field"><span className="ai-field-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 18v3m10-3v3M8 15h1m6 0h1"/></svg></span><span>Phương tiện<select required value={otherTransport || (!!form.transport && !['Xe máy','Ô tô','Xe khách'].includes(form.transport)) ? 'Khác' : form.transport} onChange={e=>{const v=e.target.value;setOtherTransport(v==='Khác');setForm(p=>({...p,transport:v==='Khác'?'':v,coach:undefined}));}}><option value="">Chọn phương tiện</option>{['Xe máy','Ô tô','Xe khách','Khác'].map(v=><option key={v}>{v}</option>)}</select></span></label>
-        <label className="ai-field ai-field-interests"><span className="ai-field-symbol"><CommunityIcon name="heart"/></span><span>Sở thích<textarea rows={3} maxLength={500} placeholder="Ví dụ: thích biển, ăn hải sản, chụp ảnh..." value={form.interests} onChange={e=>setForm(p=>({...p,interests:e.target.value}))}/></span></label>
-        {(otherTransport || (!!form.transport && !['Xe máy','Ô tô','Xe khách'].includes(form.transport))) && <label>Phương tiện khác<input required maxLength={500} value={form.transport} onChange={e=>setForm({...form,transport:e.target.value})}/></label>}
-        {/xe khách|coach|bus/i.test(form.transport) && <>
-          <CoachSchedulePicker base={base} input={effectiveInput} onSelect={coach=>setForm(v=>({...v,coach}))}/>
-          {!form.coach&&<label className="ai-planner-coach-consent"><input type="checkbox" checked={provisionalCoach} onChange={e=>setProvisionalCoach(e.target.checked)}/>Tạo lịch trình dự kiến, vận tải chưa xác minh</label>}
-        </>}
-        <details className="ai-extra-options"><summary>Giờ đi/về và yêu cầu thêm</summary><div className="ai-create-times">
-          <label>Giờ xuất phát<input type="time" required value={(form.start.split("T")[1]||"07:00")} onChange={e=>setForm({...form,start:`${tripStart}T${e.target.value}`,coach:undefined})}/></label>
-          <label>Giờ về dự kiến<input type="time" required value={(form.end.split("T")[1]||"20:00")} onChange={e=>setForm({...form,end:`${tripEnd}T${e.target.value}`,coach:undefined})}/></label>
+        <div className="ai-form-section-heading"><h3>Thông tin chuyến đi</h3></div>
+        <div className="ai-trip-route-grid">
+          <div className="ai-route-fields-row">
+            <div className="ai-route-field ai-field-origin"><PlaceCombobox compact base={base} kind="origin" mapPicker={false} hideAttribution label="Điểm xuất phát" placeholder="Nhập nơi khởi hành..." value={form.originPlace} onChange={selected=>setForm(previous=>({...previous,origin:selected?.name ?? '',originPlace:selected,coach:undefined}))}/></div>
+            {standalone
+              ? <div className="ai-route-field ai-field-destination"><PlaceCombobox compact={false} base="/trips" kind="destination" label="Điểm đến" placeholder="Bạn muốn đi đâu?" value={destinationPlace} onChange={place=>setForm(p=>({...p,destination:place?.name??'',destinationPlace:place,selectedPlaceIds:[],coach:undefined}))}/></div>
+              : <label className="ai-route-field ai-field-destination"><span>Điểm đến</span><input readOnly value={destinationPlace?.name || trip.destination}/></label>}
+          </div>
+          <button type="button" className="ai-route-swap" aria-label="Đổi điểm xuất phát và điểm đến" onClick={() => setForm(previous => ({...previous, origin: previous.destination, destination: previous.origin, originPlace: previous.destinationPlace, destinationPlace: previous.originPlace, coach: undefined}))}>⇄</button>
         </div>
-        <label><span>Yêu cầu thêm <small>Không bắt buộc</small></span><textarea rows={3} maxLength={1000} placeholder="Nhập mong muốn của bạn về chuyến đi..." value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/></label></details>
-
-        {effectiveInput.end <= effectiveInput.start && <p role="alert">Giờ kết thúc phải sau giờ khởi hành.</p>}
-        <button className="ai-create-submit" type="submit" disabled={!tripStart || !tripEnd || !form.originPlace || !destinationPlace || !form.transport.trim() || (/xe khách|coach|bus/i.test(form.transport) && !form.coach && !provisionalCoach) || effectiveInput.end <= effectiveInput.start}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>
-          {busy === 'generate' ? 'Đang tạo lịch trình...' : 'Tạo lịch trình'}
-        </button>
+        {base !== "/trips" && <div className="ai-origin-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>}
+        <div className="ai-trip-date-grid">
+          <label className="ai-simple-field"><span>Ngày đi</span><input type="date" required readOnly={!standalone} value={tripStart} onChange={e=>setForm(p=>({...p,start:`${e.target.value}T00:00`,coach:undefined}))}/></label>
+          <label className="ai-simple-field"><span>Ngày về</span><input type="date" required readOnly={!standalone} min={tripStart} value={tripEnd} onChange={e=>setForm(p=>({...p,end:`${e.target.value}T23:59`,coach:undefined}))}/></label>
+        </div>
+        <div className="ai-trip-options-grid">
+          <label className="ai-simple-field"><span>Số người</span>{standalone
+            ? <span className="ai-people-stepper"><button type="button" aria-label="Giảm số người" disabled={form.groupSize<=1} onClick={()=>setForm(p=>({...p,groupSize:Math.max(1,p.groupSize-1),adults:Math.max(1,p.groupSize-1),coach:undefined}))}>−</button><input aria-label="Số người" type="number" min="1" max="100" required value={form.groupSize} onChange={e=>{const n=Math.max(1,Math.min(100,Number(e.target.value)||1));setForm(p=>({...p,groupSize:n,adults:n,children:0,coach:undefined}));}}/><button type="button" aria-label="Tăng số người" disabled={form.groupSize>=100} onClick={()=>setForm(p=>({...p,groupSize:Math.min(100,p.groupSize+1),adults:Math.min(100,p.groupSize+1),coach:undefined}))}>+</button></span>
+            : <input readOnly value={participants.groupSize}/>}</label>
+          <label className="ai-simple-field"><span>Ngân sách (VNĐ)</span>{standalone
+            ? <input type="text" inputMode="numeric" value={budgetPerPerson?budgetPerPerson.toLocaleString("vi-VN"):""} placeholder="Ngân sách mỗi người" onChange={e=>setBudgetPerPerson(Math.min(1000000000000,Number(e.target.value.replace(/[^0-9]/g,""))))}/>
+            : <input readOnly value={money(participants.budget)}/>}</label>
+          <label className="ai-simple-field"><span>Phương tiện</span><select required value={otherTransport || (!!form.transport && !['AI đề xuất','Xe máy','Ô tô','Xe khách','Máy bay','Tàu hỏa'].includes(form.transport)) ? 'Khác' : form.transport} onChange={e=>{const v=e.target.value;setOtherTransport(v==='Khác');setForm(p=>({...p,transport:v==='Khác'?'':v,coach:undefined}));}}><option value="AI đề xuất">AI đề xuất</option>{['Xe khách','Máy bay','Tàu hỏa','Ô tô','Xe máy','Khác'].map(v=><option key={v}>{v}</option>)}</select></label>
+        </div>
+        {!standalone && !destinationPlace && <p role="alert">Hãy sửa chuyến đi và chọn điểm đến trước khi tạo lịch trình.</p>}
+        <div className="ai-trip-interests">
+          <div className="ai-trip-interests-heading"><strong>Sở thích du lịch</strong></div>
+          <div className="ai-interest-chips" aria-label="Sở thích du lịch">
+            {["Ẩm thực","Check-in","Thiên nhiên","Nghỉ dưỡng","Văn hóa","Phiêu lưu"].map(item=>{
+              const selected=form.interests.split(",").map(v=>v.trim()).filter(Boolean).includes(item);
+              return <button key={item} type="button" aria-pressed={selected} onClick={()=>setForm(p=>{const values=p.interests.split(",").map(v=>v.trim()).filter(Boolean);const next=values.includes(item)?values.filter(v=>v!==item):[...values,item];return {...p,interests:next.join(", ")};})}>{item}</button>;
+            })}
+          </div>
+        </div>
+        {(otherTransport || (!!form.transport && !['AI đề xuất','Xe máy','Ô tô','Xe khách','Máy bay','Tàu hỏa'].includes(form.transport))) && <label className="ai-simple-field"><span>Phương tiện khác</span><input required maxLength={500} value={form.transport} onChange={e=>setForm({...form,transport:e.target.value})}/></label>}
+        <details className="ai-extra-options"><summary>Yêu cầu riêng <small>(không bắt buộc)</small></summary><label><textarea rows={2} maxLength={1000} placeholder="Ví dụ: ưu tiên quán ăn ngon, địa điểm đẹp, tiết kiệm chi phí..." value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/></label></details>
+        <button className="ai-create-submit" type="submit" disabled={!tripStart || !tripEnd || tripEnd < tripStart || !form.originPlace || !destinationPlace || !form.transport.trim()}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>{busy === 'generate' ? 'Đang tạo lịch trình...' : 'Tạo lịch trình bằng AI'}</button>
       </fieldset>
-    </form><div className="ai-planner-map-column" ref={plannerMapRef}><TravelPlanMap points={mapPoints} focus={focusedPlace}/></div>
-    {destinationPlace && <TravelPlacePicker key={`${destinationPlace.id}:${destinationPlace.latitude}:${destinationPlace.longitude}`} destination={destinationPlace} selected={form.selectedPlaceIds ?? []} disabled={!!busy || !!manual || loadingSaved || !loaded} onChange={(ids,places)=>{setForm(previous=>({...previous,selectedPlaceIds:ids}));setChosenPlaces(places);}} onFocus={place=>{setFocusedPlace(place);plannerMapRef.current?.scrollIntoView({behavior:"smooth",block:"nearest"});}}/>}</div>
-    </>}
+    </form>
+      </div>
+    </div>
+        </>}
     {message && (!visible || expanded || !!busy) && <p role="status">{message}</p>}
     {staleDates && (!visible || expanded) && <p role="alert">Ngày Trip đã thay đổi. Hãy tạo lại lịch trình theo ngày mới trước khi chỉnh sửa hoặc lưu.</p>}
     {staleParticipants && expanded && <p role="status">Thành viên/ngân sách đã thay đổi. Hãy cập nhật toàn bộ lịch trình trước khi lưu.</p>}

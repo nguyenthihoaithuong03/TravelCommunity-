@@ -7,8 +7,8 @@ import { inputFromTrip, batchWindows, assertTripDates } from "./itineraryBatches
 for (const days of [3, 7, 15, 20]) test(`${days} days: database dates override client and batches cover entire trip`, () => {
   const bounds = { start: "2026-12-01", end: `2026-12-${String(days).padStart(2, '0')}` };
   const input = inputFromTrip({ ...samplePlan().input, start: "2000-01-01T00:00", end: "2000-01-02T00:00", departureTime: "06:30", returnTime: "21:00" }, bounds);
-  assert.equal(input.start, `${bounds.start}T06:30`);
-  assert.equal(input.end, `${bounds.end}T21:00`);
+  assert.equal(input.start, `${bounds.start}T00:00`);
+  assert.equal(input.end, `${bounds.end}T23:59`);
   const windows = batchWindows(input);
   assert.equal(windows[0]?.start, input.start);
   assert.equal(windows.at(-1)?.end, input.end);
@@ -17,7 +17,8 @@ for (const days of [3, 7, 15, 20]) test(`${days} days: database dates override c
 test("changed Trip dates reject stale plan and refresh generation dates", () => {
   const bounds = { start: "2026-12-02", end: "2026-12-05" };
   assert.throws(() => assertTripDates(samplePlan(), bounds));
-  assert.equal(inputFromTrip(samplePlan().input, bounds).start, "2026-12-02T07:00");
+  assert.equal(inputFromTrip(samplePlan().input, bounds).start, "2026-12-02T00:00");
+  assert.equal(inputFromTrip(samplePlan().input, bounds).end, "2026-12-05T23:59");
 });
 const valid = (p: unknown) => validatePlan(p, "2026-12-01", "2026-12-03");
 test('selected sightseeing IDs survive validation and reject omitted stops', () => {
@@ -190,4 +191,16 @@ test('transport import rejects unsourced, expired and malformed records',()=>{
  assert.throws(()=>validateTransportData({}));
  assert.throws(()=>validateTransportData([{leg:{}}]));
  assert.deepEqual(validateTransportData([]),[]);
+});
+
+test('meal variety catches non-consecutive repeats across the full trip',()=>{
+ const p=samplePlan(2),template=p.activities.find(a=>a.kind==='food')!;
+ const venues:PlaceEvidence[]=Array.from({length:3},(_,i)=>({id:`osm-node-${990+i}`,name:`Restaurant ${i}`,address:'Mock only',kind:'food',latitude:11+i*.0001,longitude:108,source:'OpenStreetMap',sourceUrl:`https://www.openstreetmap.org/node/${990+i}`,checkedAt:'2026-11-23T00:00:00Z'}));
+ p.activities=[
+  {...template,id:'meal-a1',start:'2026-12-01T07:00',end:'2026-12-01T07:45',placeId:venues[0]!.id},
+  {...template,id:'meal-b',start:'2026-12-01T12:00',end:'2026-12-01T12:45',placeId:venues[1]!.id},
+  {...template,id:'meal-a2',start:'2026-12-02T07:00',end:'2026-12-02T07:45',placeId:venues[0]!.id},
+ ];
+ assert.throws(()=>validateMealVariety(p,venues),{code:'AI_MEAL_VARIETY'});
+ assert.doesNotThrow(()=>validateMealVariety(p,venues.slice(0,2)));
 });

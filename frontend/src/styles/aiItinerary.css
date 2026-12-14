@@ -410,3 +410,823 @@
 .ai-travel-page .ai-journey-body>button{margin-top:auto;min-height:42px;width:100%;border:0;border-radius:22px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:10px;}
 .ai-travel-page .ai-journey-body>button.is-saved{background:#dff3eb;color:#08796d;}.ai-travel-page .ai-journey-body>button.is-empty{background:#eee6f8;color:#78509e;}.ai-journey-body>button:disabled{opacity:.55;cursor:not-allowed;}
 .ai-planner-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}.ai-travel-page .ai-planner-filters>button{border:0;border-radius:20px;padding:8px 14px;background:#f1f6f3;color:#51645d;font:inherit;font-size:14px;cursor:pointer;}.ai-travel-page .ai-planner-filters>button[aria-pressed=true]{background:#d9f0e5;color:#08796d;}
+.ai-auto-schedule-note{margin:4px 0 12px;padding:10px 12px;border:1px solid #cfe8df;border-radius:10px;background:#f2faf6;color:#286b5b;font-size:13px;line-height:1.55;}
+
+/* TravelCommunity AI planner form refresh - approved desktop-first layout */
+.ai-planner-page-shell .ai-travel-page{background:linear-gradient(180deg,#f5faf6 0%,#fbfaf6 100%);gap:18px;padding-bottom:34px;}
+.ai-planner-page-shell .ai-planner-banner{min-height:265px;padding:42px max(7vw,32px) 54px;background-image:linear-gradient(90deg,rgba(250,253,248,.96) 0%,rgba(250,253,248,.82) 38%,rgba(250,253,248,.08) 78%),url('/images/ai-planner-sunrise.webp');background-position:center,right center;background-size:100% 100%,cover;border-radius:0 0 30px 30px;justify-content:center;color:#123d32;}
+.ai-planner-page-shell .ai-planner-banner:after{display:none;}
+.ai-planner-page-shell .ai-planner-banner-copy{position:relative;z-index:1;max-width:760px;}
+.ai-planner-page-shell .ai-planner-eyebrow{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:#ffffffdc;border:1px solid #dcebe1;color:#24785a;font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:12px;}
+.ai-planner-page-shell .ai-planner-banner h1{font-family:inherit;font-size:clamp(34px,4vw,54px);font-style:normal;font-weight:800;letter-spacing:-.045em;line-height:1.08;color:#124b3a;text-shadow:none;margin:0 0 12px;}
+.ai-planner-page-shell .ai-planner-banner p{max-width:590px;color:#294f43;font-size:16px;line-height:1.65;font-weight:500;margin:0;}
+.ai-planner-page-shell .ai-planner-banner>.ai-banner-flight{display:none;}
+.ai-planner-page-shell .ai-travel-page>.ai-itinerary{width:min(1280px,calc(100% - 64px));margin:0 auto;}
+.ai-planner-page-shell .ai-trip-form-workspace{display:block;width:100%;}
+.ai-planner-page-shell .ai-trip-form{width:100%;max-width:none;padding:28px 34px 30px!important;border:1px solid #e3eee6!important;border-radius:28px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 18px 48px rgba(31,83,58,.09)!important;}
+.ai-planner-page-shell .ai-trip-form>fieldset{display:flex;flex-direction:column;gap:18px!important;margin:0;padding:0;border:0;min-width:0;}
+.ai-planner-page-shell .ai-form-section-heading{display:flex;align-items:center;gap:13px;margin-bottom:2px;}
+.ai-planner-page-shell .ai-form-heading-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#e9f5ed;color:#21845b;}
+.ai-planner-page-shell .ai-form-heading-icon svg{width:22px;height:22px;}
+.ai-planner-page-shell .ai-form-section-heading h3{margin:0;color:#18372e;font-size:22px;font-weight:800;letter-spacing:-.025em;}
+.ai-planner-page-shell .ai-form-section-heading p{margin:3px 0 0;color:#788b80;font-size:13px;}
+.ai-planner-page-shell .ai-trip-route-grid,.ai-planner-page-shell .ai-trip-date-grid{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:14px;align-items:end;}
+.ai-planner-page-shell .ai-trip-date-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.ai-planner-page-shell .ai-route-swap{align-self:center;justify-self:center;margin-top:24px;color:#27805d;font-size:23px;font-weight:700;}
+.ai-planner-page-shell .ai-trip-form .ai-field{display:flex;align-items:center;gap:11px;min-width:0;min-height:68px;padding:9px 14px 9px 10px;border:1px solid #e1ebe5;border-radius:16px;background:#fbfdfb;box-sizing:border-box;}
+.ai-planner-page-shell .ai-trip-form .ai-field:focus-within{border-color:#8fc8a6;background:#fff;box-shadow:0 0 0 3px rgba(58,151,99,.09);}
+.ai-planner-page-shell .ai-trip-form .ai-field-symbol{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#eaf5ed;color:#23815a;display:grid;place-items:center;}
+.ai-planner-page-shell .ai-trip-form .ai-field-symbol svg{width:19px;height:19px;}
+.ai-planner-page-shell .ai-trip-form .ai-field>span:last-child,.ai-planner-page-shell .ai-trip-form .ai-field>.ai-place-combobox{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;color:#314b40;font-size:13px;font-weight:700;}
+.ai-planner-page-shell .ai-trip-form .ai-field :is(input,select,textarea){width:100%;min-width:0;min-height:25px;padding:2px 0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#193b30;font:inherit;font-size:15px;font-weight:600;outline-offset:3px;}
+.ai-planner-page-shell .ai-trip-form .ai-field input::placeholder,.ai-planner-page-shell .ai-trip-form .ai-field textarea::placeholder{color:#9aa9a0;font-weight:400;}
+.ai-planner-page-shell .ai-trip-form .ai-field-date{min-width:0;}
+.ai-planner-page-shell .ai-trip-form .ai-field-date .ai-field-symbol{display:grid;width:34px;flex-basis:34px;}
+.ai-planner-page-shell .ai-trip-form .ai-field-date input{font-size:15px!important;}
+.ai-planner-page-shell .ai-trip-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.ai-planner-page-shell .ai-trip-form .ai-people-stepper{display:flex;align-items:center;gap:10px;}
+.ai-planner-page-shell .ai-trip-form .ai-people-stepper button{width:30px;height:30px;min-height:30px;border:0;border-radius:9px;background:#edf5ef;color:#246d4c;font-size:18px;cursor:pointer;}
+.ai-planner-page-shell .ai-trip-form .ai-people-stepper input{max-width:48px;text-align:center;}
+.ai-planner-page-shell .ai-trip-interests{display:grid;gap:9px;}
+.ai-planner-page-shell .ai-trip-interests-heading{display:flex;align-items:baseline;gap:10px;}
+.ai-planner-page-shell .ai-trip-interests-heading strong{color:#29483b;font-size:15px;}
+.ai-planner-page-shell .ai-trip-interests-heading small{color:#8a9b91;font-size:12px;}
+.ai-planner-page-shell .ai-trip-form .ai-field-interests{min-height:78px;align-items:flex-start;}
+.ai-planner-page-shell .ai-trip-form .ai-field-interests textarea{min-height:48px;resize:vertical;line-height:1.5;}
+.ai-planner-page-shell .ai-trip-form .ai-extra-options{padding:2px 0 0;border-top:1px solid #edf1ed;}
+.ai-planner-page-shell .ai-trip-form .ai-extra-options summary{padding:9px 0;color:#47745d;font-size:13px;font-weight:700;cursor:pointer;}
+.ai-planner-page-shell .ai-trip-form .ai-extra-options summary small{margin-left:6px;color:#98a69d;font-weight:400;}
+.ai-planner-page-shell .ai-trip-form .ai-auto-schedule-note{margin:0;padding:12px 15px;border-radius:13px;background:#f1f8f2;color:#537360;font-size:13px;line-height:1.5;}
+.ai-planner-page-shell .ai-trip-form .ai-create-submit{width:min(540px,100%);min-height:58px;align-self:center;margin:2px auto 0!important;border-radius:999px;background:linear-gradient(105deg,#16865b,#43a765 72%,#a2c94b)!important;box-shadow:0 10px 22px rgba(37,132,81,.22);font-size:17px;font-weight:800;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease;}
+.ai-planner-page-shell .ai-trip-form .ai-create-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 26px rgba(37,132,81,.28);}
+.ai-planner-page-shell .ai-trip-form .ai-create-submit span{margin-left:8px;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#25845b;font-size:20px;}
+.ai-planner-page-shell .ai-trip-form .ai-create-submit:disabled{opacity:.55;cursor:not-allowed;}
+.ai-planner-page-shell .ai-trip-form .ai-place-combobox>label{color:#314b40;font-size:13px;font-weight:700;}
+.ai-planner-page-shell .ai-trip-form .ai-place-input-wrap{display:flex;align-items:center;}
+.ai-planner-page-shell .ai-trip-form .ai-place-input-wrap input{font-size:15px!important;}
+.ai-planner-page-shell .ai-trip-form .ai-place-results{z-index:30;}
+@media(max-width:900px){.ai-planner-page-shell .ai-trip-options-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.ai-planner-page-shell .ai-trip-form{padding:24px!important;}}
+@media(max-width:640px){.ai-planner-page-shell .ai-travel-page>.ai-itinerary{width:calc(100% - 24px);}.ai-planner-page-shell .ai-planner-banner{min-height:205px;padding:28px 22px 38px;background-position:center,right center;}.ai-planner-page-shell .ai-planner-banner h1{font-size:34px;}.ai-planner-page-shell .ai-planner-banner p{font-size:14px;}.ai-planner-page-shell .ai-trip-form{padding:18px!important;border-radius:21px!important;}.ai-planner-page-shell .ai-trip-route-grid{grid-template-columns:minmax(0,1fr);gap:10px;}.ai-planner-page-shell .ai-route-swap{display:none;}.ai-planner-page-shell .ai-trip-date-grid,.ai-planner-page-shell .ai-trip-options-grid{grid-template-columns:minmax(0,1fr);gap:10px;}.ai-planner-page-shell .ai-form-section-heading h3{font-size:19px;}.ai-planner-page-shell .ai-trip-form .ai-create-submit{min-height:54px;font-size:15px;}}
+
+/* FINAL DESKTOP FORM LAYOUT FIX
+   Standalone planner no longer renders a map column beside the form.
+   The previous 40fr/60fr workspace grid squeezed the form into a narrow rail. */
+.ai-planner-page-shell .ai-travel-page .ai-travel-workspace,
+.ai-planner-page-shell .ai-travel-page .ai-trip-form-workspace {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-travel-workspace > .ai-create-form,
+.ai-planner-page-shell .ai-travel-page .ai-trip-form-workspace > .ai-create-form {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-create-form > fieldset {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-trip-route-grid,
+.ai-planner-page-shell .ai-travel-page .ai-trip-date-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+  align-items: end !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-trip-date-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-trip-options-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-trip-route-grid > *,
+.ai-planner-page-shell .ai-travel-page .ai-trip-date-grid > *,
+.ai-planner-page-shell .ai-travel-page .ai-trip-options-grid > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-create-form .ai-field {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-create-form .ai-field > span:last-child,
+.ai-planner-page-shell .ai-travel-page .ai-create-form .ai-field > .ai-place-combobox {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-create-form .ai-field-symbol {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.ai-planner-page-shell .ai-travel-page .ai-create-form .ai-field :is(input, select, textarea) {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 760px) {
+  .ai-planner-page-shell .ai-travel-page .ai-trip-route-grid,
+  .ai-planner-page-shell .ai-travel-page .ai-trip-date-grid,
+  .ai-planner-page-shell .ai-travel-page .ai-trip-options-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ai-planner-page-shell .ai-travel-page .ai-route-swap {
+    display: none !important;
+  }
+}
+
+
+/* Definitive standalone AI form layout: one full-width form, no empty map column. */
+.ai-trip-form-workspace--single {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+.ai-trip-form-workspace--single > .ai-trip-form {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single > .ai-trip-form > fieldset {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-route-grid,
+.ai-trip-form-workspace--single .ai-trip-date-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+  align-items: end !important;
+}
+.ai-trip-form-workspace--single .ai-trip-date-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.ai-trip-form-workspace--single .ai-trip-options-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+}
+.ai-trip-form-workspace--single .ai-trip-route-grid > *,
+.ai-trip-form-workspace--single .ai-trip-date-grid > *,
+.ai-trip-form-workspace--single .ai-trip-options-grid > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-field {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-field > span:last-child,
+.ai-trip-form-workspace--single .ai-field > .ai-place-combobox {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.ai-trip-form-workspace--single .ai-field-symbol {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+.ai-trip-form-workspace--single .ai-field :is(input, select, textarea) {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+  .ai-trip-form-workspace--single .ai-trip-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .ai-trip-form-workspace--single .ai-trip-route-grid,
+  .ai-trip-form-workspace--single .ai-trip-date-grid,
+  .ai-trip-form-workspace--single .ai-trip-options-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ai-trip-form-workspace--single .ai-route-swap { display: none !important; }
+}
+
+
+
+/* Final form redesign: full-width, balanced fields and a proper overlay
+   when launched from a trip-detail card. Scoped to the AI itinerary only. */
+.ai-trip-form-workspace--single { display:grid!important; grid-template-columns:minmax(0,1fr)!important; width:100%!important; max-width:none!important; min-width:0!important; }
+.ai-trip-form-workspace--single > .ai-trip-form-modal-card { width:100%; min-width:0; box-sizing:border-box; }
+.ai-trip-form-workspace--single .ai-trip-form { width:100%!important; max-width:none!important; min-width:0!important; margin:0!important; padding:30px 36px 34px!important; border:1px solid #e4eee7!important; border-radius:0 0 26px 26px!important; background:#fff!important; box-shadow:none!important; box-sizing:border-box!important; }
+.ai-trip-form-workspace--single .ai-trip-form > fieldset { display:flex!important; flex-direction:column!important; width:100%!important; min-width:0!important; margin:0!important; padding:0!important; border:0!important; gap:20px!important; box-sizing:border-box!important; }
+.ai-trip-form-workspace--single .ai-form-section-heading { display:flex; align-items:center; gap:12px; margin:0 0 2px; }
+.ai-trip-form-workspace--single .ai-form-section-heading h3 { margin:0; color:#173c31; font-size:23px; font-weight:750; letter-spacing:-.025em; }
+.ai-trip-form-workspace--single .ai-form-section-heading p { margin:4px 0 0; color:#75877e; font-size:14px; line-height:1.5; }
+.ai-trip-form-workspace--single .ai-form-heading-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:14px; color:#16845b; background:#eaf5ee; }
+.ai-trip-form-workspace--single .ai-form-heading-icon svg { width:21px; height:21px; }
+.ai-trip-form-workspace--single .ai-trip-route-grid { display:grid!important; grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important; gap:18px!important; align-items:end!important; width:100%; min-width:0; }
+.ai-trip-form-workspace--single .ai-trip-date-grid { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:18px!important; width:100%; min-width:0; }
+.ai-trip-form-workspace--single .ai-trip-options-grid { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:16px!important; width:100%; min-width:0; }
+.ai-trip-form-workspace--single .ai-route-swap { align-self:center; justify-self:center; margin:0 0 12px; color:#20815c; font-size:24px; font-weight:700; }
+.ai-trip-form-workspace--single .ai-trip-route-grid > *,
+.ai-trip-form-workspace--single .ai-trip-date-grid > *,
+.ai-trip-form-workspace--single .ai-trip-options-grid > * { width:100%!important; min-width:0!important; box-sizing:border-box!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field { display:grid!important; grid-template-columns:30px minmax(0,1fr)!important; align-items:start!important; gap:8px!important; width:100%!important; min-width:0!important; min-height:0!important; padding:0!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; box-sizing:border-box!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field:focus-within { border:0!important; background:transparent!important; box-shadow:none!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-symbol { display:grid!important; place-items:center; width:28px!important; height:28px!important; flex:0 0 28px!important; margin-top:24px; border-radius:9px!important; color:#16845b!important; background:#eaf5ee!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-symbol svg { width:17px!important; height:17px!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field > span:last-child,
+.ai-trip-form-workspace--single .ai-trip-form .ai-field > .ai-place-combobox { display:flex!important; flex-direction:column!important; justify-content:flex-start; gap:7px!important; width:100%!important; min-width:0!important; color:#304a3d!important; font-size:13px!important; font-weight:700!important; line-height:1.35; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-place-combobox > label { display:block; margin:0; min-height:28px; color:#304a3d!important; font-size:13px!important; font-weight:700!important; line-height:28px; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field :is(input,select,textarea) { display:block; width:100%!important; min-width:0!important; min-height:46px!important; padding:10px 14px!important; border:1px solid #dce8e0!important; border-radius:12px!important; background:#fbfdfb!important; box-shadow:0 1px 2px #193b3010!important; color:#1d3d31!important; font-family:inherit!important; font-size:15px!important; font-weight:500!important; line-height:1.4!important; box-sizing:border-box!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field :is(input,select,textarea):focus { outline:0!important; border-color:#65ad83!important; background:#fff!important; box-shadow:0 0 0 3px #2e9b6418!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field input::placeholder,
+.ai-trip-form-workspace--single .ai-trip-form .ai-field textarea::placeholder { color:#9aa9a0!important; font-weight:400!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-place-input-wrap { display:flex; align-items:center; gap:6px; width:100%; min-width:0; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-place-input-wrap input { flex:1; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-place-combobox > small { margin-top:0; font-size:11px; line-height:1.3; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-people-stepper { display:flex; align-items:center; gap:8px; min-height:46px; padding:4px 8px; border:1px solid #dce8e0; border-radius:12px; background:#fbfdfb; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-people-stepper button { width:32px; height:32px; min-height:32px; border:0; border-radius:9px; background:#eaf5ee; color:#18764f; font-size:19px; cursor:pointer; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-people-stepper input { min-height:32px!important; padding:2px!important; border:0!important; background:transparent!important; box-shadow:none!important; text-align:center; }
+.ai-trip-form-workspace--single .ai-trip-interests { display:grid; gap:10px; }
+.ai-trip-form-workspace--single .ai-trip-interests-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; }
+.ai-trip-form-workspace--single .ai-trip-interests-heading strong { color:#29483b; font-size:15px; }
+.ai-trip-form-workspace--single .ai-trip-interests-heading small { color:#87978e; font-size:12px; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests { align-items:start!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests .ai-field-symbol { margin-top:5px; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests textarea { min-height:76px!important; resize:vertical; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-extra-options { border-top:1px solid #edf2ee; padding-top:10px; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-extra-options summary { color:#47745d; font-size:13px; font-weight:700; cursor:pointer; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-auto-schedule-note { margin:0; padding:12px 15px; border:1px solid #dceee2; border-radius:13px; background:#f2faf4; color:#527260; font-size:13px; line-height:1.5; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit { display:flex; align-items:center; justify-content:center; gap:10px; width:min(620px,100%)!important; min-height:58px!important; align-self:center; margin:4px auto 0!important; padding:12px 24px!important; border:0!important; border-radius:999px!important; background:linear-gradient(105deg,#16865b,#39a66d 72%,#a5c94b)!important; box-shadow:0 10px 22px #25845135!important; color:#fff!important; font-size:17px!important; font-weight:750!important; transition:transform .18s ease,box-shadow .18s ease; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 14px 26px #25845145!important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit:disabled { opacity:.55; cursor:not-allowed; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit svg { width:20px; height:20px; }
+
+/* Full-screen presentation when the form is opened inside a trip-detail card. */
+.ai-trip-form-overlay { position:fixed!important; inset:0!important; z-index:1200!important; display:flex!important; align-items:flex-start!important; justify-content:center!important; overflow-y:auto!important; padding:24px!important; background:rgba(18,38,31,.58)!important; backdrop-filter:blur(7px); box-sizing:border-box!important; }
+.ai-trip-form-overlay .ai-trip-form-modal-card { width:min(1240px,100%)!important; max-width:1240px!important; margin:auto!important; overflow:hidden; border-radius:26px; background:#fff; box-shadow:0 24px 80px #102d2240; }
+.ai-trip-form-modal-top { display:flex; align-items:center; justify-content:space-between; min-height:54px; padding:8px 28px; background:#fff; border-bottom:1px solid #edf2ee; color:#176d58; font-size:16px; font-weight:800; }
+.ai-trip-form-modal-top b { color:#819188; font-size:12px; font-weight:600; }
+.ai-trip-form-modal-top button { width:34px; height:34px; border:0; border-radius:50%; background:#f1f6f2; color:#38584a; font-size:22px; cursor:pointer; }
+.ai-trip-form-modal-hero { min-height:178px; display:flex; flex-direction:column; justify-content:center; padding:28px 6%; background:linear-gradient(90deg,#183f32d9,#183f3240),url('/images/ai-planner-sunrise.webp') center 48%/cover no-repeat,#467b62; color:#fff; }
+.ai-trip-form-eyebrow { align-self:flex-start; margin-bottom:10px; padding:6px 12px; border:1px solid #ffffff70; border-radius:999px; background:#ffffff25; color:#fff; font-size:11px; font-weight:800; letter-spacing:.09em; }
+.ai-trip-form-modal-hero h1 { margin:0 0 8px; color:#fff; font-size:clamp(28px,3vw,40px); line-height:1.15; font-weight:800; letter-spacing:-.035em; }
+.ai-trip-form-modal-hero p { max-width:650px; margin:0; color:#f5fff8; font-size:14px; line-height:1.55; }
+@media(max-width:760px) {
+ .ai-trip-form-workspace--single .ai-trip-form { padding:22px 20px 24px!important; }
+ .ai-trip-form-workspace--single .ai-trip-route-grid { grid-template-columns:minmax(0,1fr)!important; gap:12px!important; }
+ .ai-trip-form-workspace--single .ai-route-swap { display:none!important; }
+ .ai-trip-form-workspace--single .ai-trip-date-grid,.ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important; }
+ .ai-trip-form-overlay { padding:10px!important; }
+ .ai-trip-form-overlay .ai-trip-form-modal-card { border-radius:20px; }
+ .ai-trip-form-modal-top { padding:8px 16px; }
+ .ai-trip-form-modal-hero { min-height:150px; padding:22px 20px; }
+}
+@media(max-width:520px) {
+ .ai-trip-form-workspace--single .ai-trip-date-grid,.ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:minmax(0,1fr)!important; }
+ .ai-trip-form-workspace--single .ai-trip-form .ai-field-symbol { margin-top:22px; }
+ .ai-trip-form-workspace--single .ai-trip-form .ai-create-submit { min-height:52px!important; font-size:15px!important; }
+}
+
+
+/* FINAL POLISH 04 - stable label/input alignment and balanced modal form */
+.ai-trip-form-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1200 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  padding: 28px !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-overlay > .ai-trip-form-modal-card {
+  width: min(1320px, calc(100vw - 56px)) !important;
+  max-width: 1320px !important;
+  min-width: 0 !important;
+  margin: auto !important;
+  border-radius: 26px !important;
+  overflow: hidden !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 30px clamp(24px, 4vw, 58px) 34px !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form > fieldset {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.ai-trip-form-workspace--single .ai-form-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  margin: 0 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-route-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr) !important;
+  align-items: end !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+.ai-trip-form-workspace--single .ai-trip-date-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+.ai-trip-form-workspace--single .ai-trip-options-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+.ai-trip-form-workspace--single .ai-trip-route-grid > *,
+.ai-trip-form-workspace--single .ai-trip-date-grid > *,
+.ai-trip-form-workspace--single .ai-trip-options-grid > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Each field is a vertical label + control group. The icon occupies its own
+   narrow column and can no longer steal width from the label/control. */
+.ai-trip-form-workspace--single .ai-trip-form .ai-field {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 26px minmax(0,1fr) !important;
+  align-items: start !important;
+  column-gap: 9px !important;
+  row-gap: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-symbol {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 27px 0 0 !important;
+  border-radius: 8px !important;
+  background: #edf6ef !important;
+  color: #21815b !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-symbol svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field > span:last-child,
+.ai-trip-form-workspace--single .ai-trip-form .ai-field > .ai-place-combobox {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  color: #29483b !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field .ai-place-combobox > label {
+  display: block !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  line-height: 24px !important;
+  color: #29483b !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field :is(input,select,textarea) {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  padding: 11px 14px !important;
+  border: 1px solid #dce8e0 !important;
+  border-radius: 13px !important;
+  background: #fbfdfb !important;
+  box-shadow: 0 1px 2px rgba(25,59,48,.05) !important;
+  color: #1d3d31 !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field :is(input,select,textarea):focus {
+  outline: 0 !important;
+  border-color: #65ad83 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(46,155,100,.12) !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-field input::placeholder,
+.ai-trip-form-workspace--single .ai-trip-form .ai-field textarea::placeholder { color: #9aa9a0 !important; font-weight: 400 !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-place-input-wrap { display:flex !important; align-items:center !important; gap:7px !important; width:100% !important; min-width:0 !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-place-input-wrap input { flex:1 1 auto !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-place-combobox > small { margin: 2px 0 0 !important; font-size: 11px !important; line-height: 1.3 !important; }
+.ai-trip-form-workspace--single .ai-route-swap { align-self:end !important; justify-self:center !important; margin:0 0 13px !important; color:#25835d !important; font-size:22px !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-people-stepper { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:8px !important; width:100% !important; min-height:48px !important; padding:5px 8px !important; border:1px solid #dce8e0 !important; border-radius:13px !important; background:#fbfdfb !important; box-sizing:border-box !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-people-stepper button { width:32px !important; height:32px !important; min-height:32px !important; border:0 !important; border-radius:9px !important; background:#eaf5ee !important; color:#18764f !important; font-size:19px !important; cursor:pointer !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-people-stepper input { width:48px !important; min-height:32px !important; padding:2px !important; border:0 !important; background:transparent !important; box-shadow:none !important; text-align:center !important; }
+.ai-trip-form-workspace--single .ai-trip-interests { display:grid !important; gap:10px !important; }
+.ai-trip-form-workspace--single .ai-trip-interests-heading { display:flex !important; align-items:baseline !important; flex-wrap:wrap !important; gap:8px !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests { min-height:0 !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests .ai-field-symbol { margin-top:4px !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-field-interests textarea { min-height:76px !important; resize:vertical !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  width:min(620px,100%) !important;
+  min-height:58px !important;
+  align-self:center !important;
+  margin:4px auto 0 !important;
+  padding:12px 24px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:linear-gradient(105deg,#16865b,#39a66d 72%,#a5c94b) !important;
+  box-shadow:0 10px 22px rgba(37,132,81,.2) !important;
+  color:#fff !important;
+  font-size:17px !important;
+  font-weight:750 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit span { display:none !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit svg { width:20px !important; height:20px !important; }
+@media(max-width:760px) {
+  .ai-trip-form-overlay { align-items:flex-start !important; padding:12px !important; }
+  .ai-trip-form-overlay > .ai-trip-form-modal-card { width:100% !important; }
+  .ai-trip-form-workspace--single .ai-trip-form { padding:22px 20px 24px !important; }
+  .ai-trip-form-workspace--single .ai-trip-route-grid { grid-template-columns:minmax(0,1fr) !important; gap:14px !important; }
+  .ai-trip-form-workspace--single .ai-route-swap { display:none !important; }
+  .ai-trip-form-workspace--single .ai-trip-date-grid,
+  .ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:14px !important; }
+}
+@media(max-width:520px) {
+  .ai-trip-form-workspace--single .ai-trip-date-grid,
+  .ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+
+/* TravelCommunity AI planner - clean, balanced approved form layout */
+.ai-trip-form-workspace--single .ai-trip-form-modal-card {
+  width: min(1440px, calc(100vw - 48px));
+  max-width: 1440px;
+  border-radius: 28px;
+}
+.ai-trip-form-modal-top {
+  min-height: 64px;
+  padding: 8px 34px;
+}
+.ai-trip-form-modal-hero {
+  min-height: 190px;
+  padding: 34px clamp(28px, 5vw, 76px);
+  background-image: linear-gradient(90deg, rgba(9,75,58,.82), rgba(9,75,58,.38) 55%, rgba(9,75,58,.08)), url('/images/ai-planner-sunrise.webp');
+  background-position: center 48%;
+  background-size: cover;
+}
+.ai-trip-form-modal-hero .ai-trip-form-eyebrow { display:none; }
+.ai-trip-form-modal-hero h1 { font-size: clamp(30px, 3vw, 44px); letter-spacing:-.035em; }
+.ai-trip-form-modal-hero p { max-width: 690px; font-size:15px; }
+.ai-trip-form-workspace--single .ai-trip-form {
+  padding: 28px clamp(24px, 4.5vw, 64px) 32px !important;
+  background:#fff !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form > fieldset {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:20px !important;
+}
+.ai-trip-form-workspace--single .ai-form-section-heading {
+  display:block !important;
+  margin:0 0 2px !important;
+}
+.ai-trip-form-workspace--single .ai-form-section-heading .ai-form-heading-icon,
+.ai-trip-form-workspace--single .ai-form-section-heading p { display:none !important; }
+.ai-trip-form-workspace--single .ai-form-section-heading h3 {
+  margin:0; color:#173f32; font-size:23px; font-weight:800; letter-spacing:-.025em;
+}
+.ai-trip-form-workspace--single .ai-trip-route-grid {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr) !important;
+  gap:16px !important; align-items:end !important;
+}
+.ai-trip-form-workspace--single .ai-route-field,
+.ai-trip-form-workspace--single .ai-simple-field {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  gap:8px !important; min-width:0 !important; color:#243c34 !important;
+  font-size:14px !important; font-weight:700 !important;
+}
+.ai-trip-form-workspace--single .ai-route-field > label,
+.ai-trip-form-workspace--single .ai-route-field > span,
+.ai-trip-form-workspace--single .ai-simple-field > span:first-child {
+  display:block; margin:0; color:#243c34; font-size:14px; font-weight:750; line-height:1.3;
+}
+.ai-trip-form-workspace--single .ai-route-field > input,
+.ai-trip-form-workspace--single .ai-route-field .ai-place-input-wrap input,
+.ai-trip-form-workspace--single .ai-simple-field > input,
+.ai-trip-form-workspace--single .ai-simple-field > select,
+.ai-trip-form-workspace--single .ai-simple-field > .ai-people-stepper {
+  width:100% !important; min-width:0 !important; height:50px !important; min-height:50px !important;
+  box-sizing:border-box !important; padding:0 16px !important; border:1px solid #dce7e2 !important;
+  border-radius:14px !important; background:#fff !important; color:#193d31 !important;
+  box-shadow:0 2px 7px rgba(25,66,48,.035) !important; font-size:15px !important; font-weight:550 !important;
+}
+.ai-trip-form-workspace--single .ai-route-field .ai-place-combobox { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-combobox > label { margin:0; color:#243c34; font-size:14px; font-weight:750; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-input-wrap { position:relative; display:block; min-width:0; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-input-wrap input { height:50px !important; padding:0 16px !important; border:1px solid #dce7e2 !important; border-radius:14px !important; background:#fff !important; font-size:15px !important; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-combobox > small { margin:0; font-size:10px; line-height:1.1; color:#7c9287; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-combobox > small a { color:#638477; text-decoration:underline; }
+.ai-trip-form-workspace--single .ai-route-field .ai-place-results { z-index:1400; }
+.ai-trip-form-workspace--single .ai-route-swap {
+  width:42px; height:42px; margin:0 0 4px !important; display:grid; place-items:center;
+  border-radius:50%; background:#e9f7ef; color:#087c57; font-size:22px; font-weight:700;
+}
+.ai-trip-form-workspace--single .ai-trip-date-grid {
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important;
+}
+.ai-trip-form-workspace--single .ai-simple-field > input,
+.ai-trip-form-workspace--single .ai-simple-field > select { appearance:auto; }
+.ai-trip-form-workspace--single .ai-simple-field > input:focus,
+.ai-trip-form-workspace--single .ai-simple-field > select:focus,
+.ai-trip-form-workspace--single .ai-route-field input:focus {
+  outline:none; border-color:#70b894 !important; box-shadow:0 0 0 3px rgba(32,151,94,.10) !important;
+}
+.ai-trip-form-workspace--single .ai-trip-options-grid {
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:16px !important;
+}
+.ai-trip-form-workspace--single .ai-trip-options-grid > .ai-simple-field {
+  padding:14px 16px !important; border:1px solid #e2f0e7 !important; border-radius:16px !important;
+  background:#f2faf5 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-options-grid > .ai-simple-field:nth-child(2) { background:#f7faf5 !important; }
+.ai-trip-form-workspace--single .ai-trip-options-grid > .ai-simple-field:nth-child(3) { background:#f1f8f8 !important; }
+.ai-trip-form-workspace--single .ai-simple-field > .ai-people-stepper {
+  display:flex !important; align-items:center; justify-content:space-between; padding:4px 8px !important;
+}
+.ai-trip-form-workspace--single .ai-people-stepper button { width:32px; height:32px; min-height:32px; border:0; border-radius:10px; background:#e8f5ed; color:#16734f; font-size:19px; cursor:pointer; }
+.ai-trip-form-workspace--single .ai-people-stepper input { width:48px !important; min-height:30px !important; height:30px !important; padding:0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; text-align:center; }
+.ai-trip-form-workspace--single .ai-trip-interests { display:flex !important; flex-direction:column; gap:12px !important; }
+.ai-trip-form-workspace--single .ai-trip-interests-heading strong { color:#243c34; font-size:17px; font-weight:800; }
+.ai-trip-form-workspace--single .ai-interest-chips { display:flex; flex-wrap:wrap; gap:10px; }
+.ai-trip-form-workspace--single .ai-interest-chips button {
+  min-height:42px; padding:8px 18px; border:1px solid #dfe9e4; border-radius:999px;
+  background:#fff; color:#334b40; font-size:14px; font-weight:650; cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.ai-trip-form-workspace--single .ai-interest-chips button:hover { border-color:#8cc7a5; transform:translateY(-1px); }
+.ai-trip-form-workspace--single .ai-interest-chips button[aria-pressed="true"] { border-color:#16966b; background:#e7f7ee; color:#08734f; box-shadow:inset 0 0 0 1px #16966b; }
+.ai-trip-form-workspace--single .ai-extra-options { border-top:1px solid #edf2ee !important; padding-top:12px !important; }
+.ai-trip-form-workspace--single .ai-extra-options summary { color:#365e4c; font-size:14px; font-weight:700; }
+.ai-trip-form-workspace--single .ai-extra-options label { display:block; margin-top:10px; }
+.ai-trip-form-workspace--single .ai-extra-options textarea {
+  width:100%; min-height:76px; box-sizing:border-box; padding:13px 15px;
+  border:1px solid #dce7e2; border-radius:14px; background:#fbfdfb; color:#193d31;
+  font:inherit; font-size:14px; resize:vertical;
+}
+.ai-trip-form-workspace--single .ai-auto-schedule-note { display:none !important; }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit {
+  width:min(520px,100%) !important; min-height:58px !important; align-self:center !important;
+  margin:4px auto 0 !important; border:0 !important; border-radius:999px !important;
+  background:linear-gradient(100deg,#07865c,#13a66d) !important; color:#fff !important;
+  box-shadow:0 9px 22px rgba(8,134,92,.20) !important; font-size:17px !important; font-weight:750 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit:hover:not(:disabled) { background:#087d59 !important; transform:translateY(-1px); }
+.ai-trip-form-workspace--single .ai-trip-form .ai-create-submit svg { width:19px !important; height:19px !important; }
+@media(max-width:760px) {
+  .ai-trip-form-workspace--single .ai-trip-form { padding:22px 20px 26px !important; }
+  .ai-trip-form-workspace--single .ai-trip-route-grid { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+  .ai-trip-form-workspace--single .ai-route-swap { display:none !important; }
+  .ai-trip-form-workspace--single .ai-trip-date-grid,
+  .ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+}
+@media(max-width:540px) {
+  .ai-trip-form-overlay { padding:8px !important; }
+  .ai-trip-form-overlay > .ai-trip-form-modal-card { width:100% !important; border-radius:18px !important; }
+  .ai-trip-form-modal-top { min-height:52px; padding:8px 16px; }
+  .ai-trip-form-modal-hero { min-height:145px; padding:22px 20px; }
+  .ai-trip-form-modal-hero h1 { font-size:27px; }
+  .ai-trip-form-workspace--single .ai-trip-form { padding:18px 16px 22px !important; }
+  .ai-trip-form-workspace--single .ai-trip-date-grid,
+  .ai-trip-form-workspace--single .ai-trip-options-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .ai-trip-form-workspace--single .ai-interest-chips button { flex:1 1 calc(50% - 8px); }
+}
+
+
+/* Stable route layout: the two fields share one equal-column grid;
+   the swap button is an overlay in the center gutter, not a grid column. */
+.ai-trip-form-workspace--single .ai-trip-form .ai-trip-route-grid {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 48px !important;
+  align-items: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row > .ai-route-field {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-combobox {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-combobox > label,
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row > .ai-route-field > span:first-child {
+  display: block !important;
+  width: 100% !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 20px !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-input-wrap,
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-input-wrap > input,
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row > .ai-route-field > input {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-input-wrap {
+  display: flex !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row .ai-place-input-wrap > input {
+  flex: 1 1 auto !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-route-swap {
+  position: absolute !important;
+  z-index: 5 !important;
+  left: 50% !important;
+  top: 30px !important;
+  transform: translateX(-50%) !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #dceee5 !important;
+  border-radius: 50% !important;
+  background: #e9f7ef !important;
+  color: #087c57 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-origin-attribution {
+  display: block !important;
+  width: 100% !important;
+  margin: 6px 0 0 !important;
+  padding: 0 !important;
+  line-height: 14px !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-trip-date-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 48px !important;
+  align-items: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-trip-date-grid > .ai-simple-field {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-trip-date-grid > .ai-simple-field > span:first-child {
+  height: 20px !important;
+  min-height: 20px !important;
+  line-height: 20px !important;
+  margin: 0 !important;
+}
+.ai-trip-form-workspace--single .ai-trip-form .ai-trip-date-grid > .ai-simple-field > input {
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .ai-trip-form-workspace--single .ai-trip-form .ai-route-fields-row,
+  .ai-trip-form-workspace--single .ai-trip-form .ai-trip-date-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 14px !important;
+  }
+  .ai-trip-form-workspace--single .ai-trip-form .ai-route-swap {
+    display: none !important;
+  }
+}
+

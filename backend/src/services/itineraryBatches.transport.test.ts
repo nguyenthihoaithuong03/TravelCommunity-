@@ -124,3 +124,77 @@ test('CSV from Excel preserves quoted addresses, null price and source fields',(
  assert.throws(()=>parseTransportFile('operator\n"unfinished',true));
  assert.throws(()=>parseTransportFile('operator\nFoo',true));
 });
+
+
+test('7-day evening coach return keeps the whole return day in the final batch',()=>{
+ const p=samplePlan();
+ p.input.start='2026-12-01T00:00';
+ p.input.end='2026-12-07T23:59';
+ p.input.coach={
+  outbound:{...leg,departureAt:'2026-12-01T22:00',arrivalAt:'2026-12-02T06:00'},
+  inbound:{...leg,departureAt:'2026-12-06T22:00',arrivalAt:'2026-12-07T06:00'}
+ };
+ const windows=batchWindows(p.input);
+ assert.ok(windows.length>1);
+ // The final batch must include the morning/afternoon before the 22:00 bus.
+ assert.equal(windows.at(-1)!.start,'2026-12-05T12:00');
+ assert.equal(windows.at(-2)!.end,'2026-12-05T12:00');
+ assert.ok(windows.slice(0,-1).every(w=>w.end<=p.input.coach!.inbound.departureAt));
+ assert.ok(windows.at(-1)!.start<=p.input.coach.inbound.departureAt);
+ assert.ok(windows.at(-1)!.end>=p.input.coach.inbound.arrivalAt);
+});
+
+test('return-day morning activities are within final batch before an overnight return coach',()=>{
+ const p=samplePlan();
+ p.input.start='2026-12-01T00:00';
+ p.input.end='2026-12-07T23:59';
+ p.input.coach={
+  outbound:{...leg,departureAt:'2026-12-01T22:00',arrivalAt:'2026-12-02T06:00'},
+  inbound:{...leg,departureAt:'2026-12-06T22:00',arrivalAt:'2026-12-07T06:00'}
+ };
+ const windows=batchWindows(p.input);
+ const finalWindow=windows.at(-1)!;
+ assert.equal(finalWindow.start,'2026-12-05T12:00');
+ assert.ok('2026-12-06T07:00'>=finalWindow.start);
+ assert.ok('2026-12-06T13:00'<p.input.coach.inbound.departureAt);
+ assert.ok(p.input.coach.inbound.departureAt>=finalWindow.start);
+ assert.ok(p.input.coach.inbound.arrivalAt<=finalWindow.end);
+});
+
+
+test('return-day checkout belongs to final batch, not the preceding midnight-ended batch',()=>{
+ const p=samplePlan();
+ p.input.start='2026-12-01T00:00';
+ p.input.end='2026-12-07T23:59';
+ p.input.coach={
+  outbound:{...leg,departureAt:'2026-12-01T22:00',arrivalAt:'2026-12-02T06:00'},
+  inbound:{...leg,departureAt:'2026-12-06T22:00',arrivalAt:'2026-12-07T06:00'}
+ };
+ const windows=batchWindows(p.input);
+ const finalWindow=windows.at(-1)!;
+ const previousWindow=windows.at(-2)!;
+ assert.equal(previousWindow.end,'2026-12-05T12:00');
+ assert.equal(finalWindow.start,'2026-12-05T12:00');
+ assert.ok('2026-12-06T10:00'>=finalWindow.start);
+ assert.ok('2026-12-06T10:30'<=p.input.coach.inbound.departureAt);
+ assert.ok(p.input.coach.inbound.arrivalAt<=finalWindow.end);
+});
+
+
+test('retainBoundaryTransports keeps first/last transport even when meal and rest bookend the day', () => {
+  const plan = {
+    input: {} as any,
+    activities: [
+      { id: 'meal-before', kind: 'food', start: '2026-12-15T18:00', end: '2026-12-15T19:00' },
+      { id: 'outbound', kind: 'transport', start: '2026-12-15T22:00', end: '2026-12-16T06:00' },
+      { id: 'local', kind: 'sightseeing', start: '2026-12-16T10:00', end: '2026-12-16T11:00' },
+      { id: 'inbound', kind: 'transport', start: '2026-12-18T20:00', end: '2026-12-19T05:00' },
+      { id: 'rest-after', kind: 'rest', start: '2026-12-19T05:00', end: '2026-12-19T06:00' }
+    ],
+    costs: []
+  } as any;
+  const result = retainBoundaryTransports(plan, { outbound: true, inbound: true });
+  assert.deepEqual(result.activities.filter((a: any) => a.kind === 'transport').map((a: any) => a.id), ['outbound', 'inbound']);
+  assert.ok(result.activities.some((a: any) => a.id === 'meal-before'));
+  assert.ok(result.activities.some((a: any) => a.id === 'rest-after'));
+});

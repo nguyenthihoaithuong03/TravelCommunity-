@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import {randomUUID} from 'node:crypto';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {generateBatch, inputFromTrip, batchWindows} from './itineraryBatches.js';
+import { retainBoundaryTransports,generateBatch, inputFromTrip, batchWindows} from './itineraryBatches.js';
 import {samplePlan} from './groupItinerary.fixture.js';
 import {requestGroupPlan, validateGenerated} from './groupItineraryGemini.js';
 import AIItinerary from '../models/AIItinerary.js';
@@ -186,8 +186,8 @@ for(const days of [3,7])test(`coach ${days} days: overnight round trip, batches 
  const end=`2026-12-${String(days).padStart(2,'0')}`,previous=`2026-12-${String(days-1).padStart(2,'0')}`;
  const bounds={start:'2026-12-01',end};
  const input=inputFromTrip({...samplePlan(3).input,transport:'Xe khách',departureTime:'22:00',returnTime:'06:00'},bounds);
- const leg={operator:'Nhà xe mock',pickupName:'Bến thử nghiệm A',pickupAddress:'Địa chỉ thử nghiệm A',dropoffName:'Bến thử nghiệm B',dropoffAddress:'Địa chỉ thử nghiệm B',departureAt:input.start,arrivalAt:'2026-12-02T06:00',fareVnd:180000,sourceUrl:'https://example.com/coach'};
- input.coach=parseCoachSelection({outbound:leg,inbound:{...leg,pickupName:leg.dropoffName,pickupAddress:leg.dropoffAddress,dropoffName:leg.pickupName,dropoffAddress:leg.pickupAddress,departureAt:previous+'T22:00',arrivalAt:input.end}},input);
+ const leg={operator:'Nhà xe mock',pickupName:'Bến thử nghiệm A',pickupAddress:'Địa chỉ thử nghiệm A',dropoffName:'Bến thử nghiệm B',dropoffAddress:'Địa chỉ thử nghiệm B',departureAt:'2026-12-01T22:00',arrivalAt:'2026-12-02T06:00',fareVnd:180000,sourceUrl:'https://example.com/coach'};
+ input.coach=parseCoachSelection({outbound:leg,inbound:{...leg,pickupName:leg.dropoffName,pickupAddress:leg.dropoffAddress,dropoffName:leg.pickupName,dropoffAddress:leg.pickupAddress,departureAt:previous+'T22:00',arrivalAt:end+'T06:00'}},input);
  const windows=batchWindows(input);let calls=0;
  const nearby=catalog.map(p=>({...p,latitude:11}));
  t.mock.method(globalThis,'fetch',async(_url:unknown,options?:RequestInit)=>{
@@ -239,4 +239,18 @@ for(const days of [3,7])test(`coach ${days} days: overnight round trip, batches 
    await connection.close();
   }
  }
+});
+
+
+test('coach boundary legs are retained even when meals/rest are first or last activities',()=>{
+ const base=samplePlan(3);
+ const outbound={id:'coach-out',kind:'transport' as const,start:'2026-12-01T22:00',end:'2026-12-02T06:00',title:'Xe đi',location:'Bến A',description:'',details:'',accommodationId:''};
+ const inbound={id:'coach-in',kind:'transport' as const,start:'2026-12-03T20:00',end:'2026-12-04T05:00',title:'Xe về',location:'Bến B',description:'',details:'',accommodationId:''};
+ const mealBefore={id:'meal-before',kind:'food' as const,start:'2026-12-01T18:00',end:'2026-12-01T19:00',title:'Ăn tối trước giờ xe',location:'Nhà hàng',description:'',details:'',accommodationId:''};
+ const restAfter={id:'rest-after',kind:'rest' as const,start:'2026-12-04T06:00',end:'2026-12-04T07:00',title:'Nghỉ ngơi sau khi về',location:'Nhà',description:'',details:'',accommodationId:''};
+ const plan={...base,activities:[mealBefore,outbound,inbound,restAfter]};
+ const retained=retainBoundaryTransports(plan,{outbound:true,inbound:true});
+ assert.deepEqual(retained.activities.filter(a=>a.kind==='transport').map(a=>a.id),['coach-out','coach-in']);
+ assert.ok(retained.activities.some(a=>a.id==='meal-before'));
+ assert.ok(retained.activities.some(a=>a.id==='rest-after'));
 });

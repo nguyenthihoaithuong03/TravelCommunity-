@@ -1,5 +1,5 @@
 import {autocompleteOrigin} from '../services/itineraryPlaceSelection.js';
-import { applyCoachSelection, parseCoachSelection, searchCoachSchedules } from '../services/coachTrips.js';
+import { applyCoachSelection, autoSelectCoachSchedule, parseCoachSelection, searchCoachSchedules } from '../services/coachTrips.js';
 import { selectOriginPin, searchOriginAddress, routeOptions, lockedTripRoute, resolveTripPlace } from '../services/itineraryPlaceSelection.js';
 import { assertTripDates, generateBatch, inputFromTrip } from "../services/itineraryBatches.js";
 import { createHash, randomUUID } from "node:crypto";
@@ -86,6 +86,9 @@ async function ai(req: AuthRequest, res: Response, revising: boolean) {
     const lockedIds = Array.isArray(body.lockedIds) ? body.lockedIds.filter((v): v is string => typeof v === "string").slice(0, 140) : [];
     release = throttle(userId);
     if (!current) {
+      if (/xe khách|coach|bus/i.test(input.transport) && !input.coach) {
+        input.coach = await autoSelectCoachSchedule(input);
+      }
       const batch = await generateBatch(userId, tripId, input, body.fresh === true);
       if (batch.pending) return res.json({ success: true, ...batch });
       return res.json({ success: true, pending: false, plan: batch.plan, totals: calculatePlan(batch.plan), revisionId: randomUUID(), diff: null });
@@ -221,8 +224,13 @@ export async function placeOptions(req: AuthRequest, res: Response) {
     const query=typeof req.query.q==='string'?req.query.q.trim().slice(0,200):'';
     const page=typeof req.query.page==='string' && /^\d+$/.test(req.query.page)?Math.min(Number(req.query.page),2000):0;
     if(kind==='origin' && req.query.pin==='1')return res.json(await selectOriginPin(Number(req.query.lat),Number(req.query.lon)));
-    if(kind==='origin' && req.query.autocomplete==='1')return res.json(await autocompleteOrigin(query));
     if(kind==='origin' && req.query.addressSearch==='1')return res.json(await searchOriginAddress(query));
+    // Every typed origin search must use the strict Photon/OSM autocomplete pipeline.
+    // Never fall back to the broad MongoDB origin catalog when autocomplete=1 is omitted.
+    if(kind==='origin' && query.length>=3) {
+      console.info('[ORIGIN_AUTOCOMPLETE_ROUTE]', { query, endpoint: 'trip-place-options' });
+      return res.json(await autocompleteOrigin(query));
+    }
     return res.json(await routeOptions(trip.destination,kind,query,page));
 
 } catch (error) {
@@ -246,8 +254,18 @@ export async function publicPlaceOptions(req: AuthRequest, res: Response) {
       return res.json({ place: await resolveTripPlace({ id: req.query.selectedId }) });
     }
     const q=typeof req.query.q==='string'?req.query.q.slice(0,200):'';
-    const page=typeof req.query.page==='string'&&/^\d+$/.test(req.query.page)?Math.min(Number(req.query.page),2000):0;
-    return res.json(await routeOptions('', 'destination',q,page));
+    const kind=req.query.kind==='origin'?'origin':'destination';
+    // The origin autocomplete must use the dedicated Photon + OSM-tag search.
+    // Previously this endpoint ignored kind/autocomplete and always returned destination catalog rows.
+    if(kind==='origin' && req.query.addressSearch==='1') {
+      return res.json(await searchOriginAddress(q));
+    }
+    if(kind==='origin' && q.length>=3) {
+      console.info('[ORIGIN_AUTOCOMPLETE_ROUTE]', { query: q, endpoint: 'public-place-options' });
+      return res.json(await autocompleteOrigin(q));
+    }
+    const page=typeof req.query.page==='string'&&/^\\d+$/.test(req.query.page)?Math.min(Number(req.query.page),2000):0;
+    return res.json(await routeOptions('',kind,q,page));
   }catch(error){return failure(res,error);}
 }
 

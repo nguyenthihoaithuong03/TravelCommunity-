@@ -12,7 +12,7 @@ import { parseGroupInput, validatePlan, calculatePlan, PlanError, type GroupInpu
 import { generateBatch } from '../services/itineraryBatches.js';
 import { requestGroupPlan, validateGenerated } from '../services/groupItineraryGemini.js';
 import { groundDraft, loadItineraryPlaces, requireConcretePlaces } from '../services/itineraryGrounding.js';
-import { searchCoachSchedules, parseCoachSelection, applyCoachSelection } from '../services/coachTrips.js';
+import { searchCoachSchedules, autoSelectCoachSchedule, parseCoachSelection, applyCoachSelection } from '../services/coachTrips.js';
 const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 export async function standalonePlaces(req:AuthRequest,res:Response){
  try {
@@ -50,6 +50,9 @@ export async function standaloneAction(req:AuthRequest,res:Response){
   if(action==='coach-schedules')return res.json(await searchCoachSchedules(parsed));
   if(action==='generate'){
    release=throttle(userId);
+   if(/xe khách|coach|bus/i.test(parsed.transport) && !parsed.coach) {
+    parsed.coach=await autoSelectCoachSchedule(parsed);
+   }
    const result=await generateBatch(userId,`draft:${hash(JSON.stringify(parsed))}`,parsed,body.fresh===true);
    return res.json({...result,revisionId:randomUUID()});
   }

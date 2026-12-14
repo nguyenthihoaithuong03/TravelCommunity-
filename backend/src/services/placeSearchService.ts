@@ -60,8 +60,8 @@ export function canonicalOriginQuery(value:string){
  return q.replace(/\bthu dau 1\b/g,'thu dau mot').replace(/^dh\s+/,'dai hoc ');
 }
 // Photon supports search-as-you-type; keep a bounded, serialized provider queue.
-export async function searchPhoton(query:string, osmTag?:string) {
- const q=canonicalOriginQuery(query).slice(0,200),key='photon:v2:'+q+(osmTag?':tag='+osmTag:'');
+export async function searchPhoton(query:string, osmTag?:string|string[], limit=20) {
+ const q=canonicalOriginQuery(query).slice(0,200),safeLimit=Math.max(1,Math.min(50,Math.floor(limit))),tags=(Array.isArray(osmTag)?osmTag:osmTag?[osmTag]:[]).filter(Boolean).sort(),key='photon:v6:'+q+(tags.length?':tags='+tags.join('|'):'')+':limit='+safeLimit;
  if(q.length<3)return {data:[],checkedAt:new Date().toISOString()};
  const cached=placeCache.get(key);if(cached&&cached.expires>Date.now())return cached;
  const existing=pending.get(key);if(existing)return existing;
@@ -72,7 +72,7 @@ export async function searchPhoton(query:string, osmTag?:string) {
   try {
    await new Promise(resolve=>setTimeout(resolve,Math.max(0,nextRequest-Date.now())));nextRequest=Date.now()+1100;
    const url=new URL(process.env.PHOTON_SEARCH_URL || 'https://photon.komoot.io/api/');
-   url.search=new URLSearchParams({q,limit:'20',countrycode:'vn',...(osmTag?{osm_tag:osmTag}:{})}).toString();
+   const params=new URLSearchParams({q,limit:String(safeLimit),countrycode:'vn'});for(const tag of tags)params.append('osm_tag',tag);url.search=params.toString();
    const raw=await placeProviderRequest('Photon',url,{headers:{'User-Agent':'TravelCommunity/1.0 (origin search)',Accept:'application/json'}},6000,true) as {features?:unknown[]};
    if(!Array.isArray(raw.features))throw new Error('Invalid Photon response');
    const result={data:raw.features,checkedAt:new Date().toISOString(),expires:Date.now()+86400000};

@@ -60,3 +60,15 @@ test('node/way duplicates merge nearby; branches and separate addresses remain d
  assert.equal(sameOriginPlace(a,{...a,id:'osm-way-4',name:'Đại học Thủ Dầu Một CS2'}),false);
  assert.equal(sameOriginPlace({...a,address:'12 Lê Lợi'},{...a,id:'osm-way-5',address:'14 Lê Lợi'}),false);
 });
+
+
+import { originCategorySearch } from './itineraryPlaceSelection.js';
+test('origin category search expands bus station terms into OSM tags and removes category words for area matching',()=>{
+ const bus=originCategorySearch('Bến xe Tây Ninh');
+ assert.deepEqual(bus?.tags,['amenity:bus_station','highway:bus_stop','public_transport:station']);
+ assert.deepEqual(bus?.words,['tay','ninh']);
+ const cafe=originCategorySearch('Quán cà phê Đà Lạt');
+ assert.deepEqual(cafe?.tags,['amenity:cafe']);
+ assert.deepEqual(cafe?.words,['da','lat']);
+ assert.equal(originCategorySearch('Đại học Thủ Dầu Một'),null);
+});

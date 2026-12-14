@@ -549,7 +549,7 @@ function TripsPage() {
       <TripsCommunityShell>
       <section className="trips-container">
         {aiSelection ? <section className="ai-travel-page">
-          <header className="ai-planner-banner"><h1><span aria-hidden="true">✧</span> Lịch trình AI <svg className="ai-banner-flight" viewBox="0 0 150 45" fill="none" aria-hidden="true"><path d="M2 38C30 2 60 44 84 23S115 7 129 16" stroke="white" strokeWidth="1.4" strokeDasharray="5 4"/><path d="m115 12 32-10-17 30-3-15-12-5Z" fill="white"/></svg></h1><p>Lên kế hoạch du lịch nhanh và phù hợp cho bạn</p></header>
+          <header className="ai-planner-banner"><div className="ai-planner-banner-copy"><span className="ai-planner-eyebrow">AI TRIP PLANNER ✨</span><h1>Tạo lịch trình du lịch bằng AI</h1><p>Nhập thông tin chuyến đi, để AI tự động gợi ý lịch trình chi tiết, tối ưu chi phí và phù hợp với sở thích của bạn.</p></div></header>
           <nav className="ai-planner-tabs" aria-label="Chế độ lập lịch trình">
             <button type="button" aria-pressed={plannerMode==='new'} onClick={()=>switchPlannerTab('new')}>＋ Tạo lịch trình mới</button>
             <button type="button" aria-pressed={plannerMode==='existing'} onClick={()=>switchPlannerTab('existing')}><CommunityIcon name="calendar"/> Chuyến đi của bạn</button>
